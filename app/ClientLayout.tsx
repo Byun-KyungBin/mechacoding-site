@@ -115,7 +115,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             </p>
 
             <p className="text-gray-400 text-sm text-center">
-              메카코딩학원 | 수원 로봇코딩학원
+              메카코딩학원
             </p>
 
             <p className="text-gray-600 text-sm text-center">
