@@ -21,7 +21,7 @@ const slides = [
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1580584126903-c17d41830450?w=1920&h=1080&fit=crop')",
     label: 'VEX Robotics Competition',
-    title: '세계로 뻗어나가는\n로봇 경쟁력',
+    title: '메카코딩학원\n한국 1등해서 미국 가자!',
     desc: 'VEX World Championship 진출을 향한 체계적인 트레이닝',
     sub: [],
   },
