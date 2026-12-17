@@ -7,7 +7,7 @@ const siteTitle =
   "메카코딩학원 | 수원 광교·호매실 로봇코딩·AI 교육";
 
 const siteDescription =
-  "수원 광교·호매실에서 5세부터 고등학생까지 직접 로봇을 설계하고 코딩합니다. 원장 지도 아래 진행하는 Python·AI 프로젝트와 로봇대회 준비 과정을 살펴보세요.";
+  "수원 광교·호매실에서 5세부터 고등학생까지 로봇을 직접 설계하고 코딩합니다. 원장이 커리큘럼과 기준을 설계하고 전담 코치와 함께 이끄는 Python·AI 프로젝트와 로봇대회 준비 과정을 살펴보세요.";
 
 const siteUrl = "https://www.mechacoding.kr";
 
@@ -124,7 +124,6 @@ export default function RootLayout({
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="preconnect" href="https://images.unsplash.com" />
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
           rel="stylesheet"
