@@ -5,35 +5,35 @@ import Link from 'next/link';
 
 const slides = [
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-robotics-lab.webp')",
     label: 'Robotics · Software · AI',
     title: "우리는 학생의 로봇을\n대신 만들어주지 않습니다.",
     desc: "시간이 걸려도 원리는 함께 짚고, 설계와 조립은 학생이 직접 합니다.",
     sub: ['5세~고3 · Pre-K–Grade 12', 'VEX Robotics · Python · Arduino · AI', "체험 수업 · 레벨 진단"],
   },
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-debugging.webp')",
     label: 'Project-Based Learning',
     title: "어제는 못하던 것을\n오늘은 스스로 해냅니다.",
     desc: "어제는 선생님과 찾았던 오류를 오늘은 학생이 먼저 찾아 고칩니다.",
     sub: [],
   },
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1580584126903-c17d41830450?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-competition.webp')",
     label: 'VEX Robotics Competition',
     title: "실력만으로는\n좋은 팀원이 될 수 없습니다.",
     desc: "내가 맡은 코드를 팀원이 이해하고 이어서 고칠 수 있도록 설명합니다.",
     sub: [],
   },
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-explaining.webp')",
     label: 'Software & AI',
     title: "자신이 만든 것은 스스로\n설명할 수 있어야 합니다.",
     desc: "“왜 여기서 속도를 줄였니?” 코드가 작동한 뒤에 묻는 질문입니다.",
     sub: [],
   },
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-desk.webp')",
     label: 'Study Habits',
     title: "로봇과 코딩은 도구입니다.",
     desc: "우리가 가르치는 것은 공부하는 방법입니다.",
