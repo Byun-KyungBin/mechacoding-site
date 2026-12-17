@@ -6,7 +6,7 @@ export default function ProgramsPage() {
     { num: 2, color: 'text-blue-600', checkColor: 'text-blue-500', age: '초1~초3 · Grades 1–3', title: 'FOUNDATION', sub: '로보틱스 · 코딩 기초', items: ['VEX IQ 기초 조립', '센서 활용', '텍스트 코딩 입문', '팀 프로젝트'], goal: "센서 입력에 따라 동작을 바꾸는 로봇을 설계합니다.", img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop', right: true },
     { num: 3, color: 'text-red-500', checkColor: 'text-red-500', age: '초1~중3 · Grades 1–9', title: 'VEX IQ COMPETITION', sub: "VEX IQ 설계와 경기 전략", items: ["구동 구조와 동력 전달", "경기 규칙 분석", '팀 전략 수립', '대회 참가'], goal: "팀의 경기 전략을 로봇 설계에 반영하고 반복 주행으로 검증합니다.", img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&h=600&fit=crop', right: false },
     { num: 4, color: 'text-red-700', checkColor: 'text-red-600', age: '중1~고3 · Grades 7–12', title: 'VEX V5 COMPETITION', sub: "VEX V5 설계와 자율 제어", items: ['기구 설계', 'CAD', '프로그래밍 (C++)', '대회 참가'], goal: "기구 설계와 C++ 제어를 결합해 자율주행의 정밀도를 높입니다.", img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop', right: true },
-    { num: 5, color: 'text-purple-600', checkColor: 'text-purple-500', age: '초5~고3 · Grades 5–12', title: 'SOFTWARE & AI', sub: "소프트웨어와 인공지능", items: ['Python', 'AI 활용', '데이터 분석', '자동화 프로젝트'], goal: "데이터로 가설을 검증하고 분석 과정을 코드로 자동화합니다.", img: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=600&fit=crop', right: false },
+    { num: 5, color: 'text-purple-600', checkColor: 'text-purple-500', age: '초5~고3 · Grades 5–12', title: 'SOFTWARE & AI', sub: "코딩 로직과 생성형 AI", items: ['Python · C++', '조건문과 반복문으로 로봇 제어', '프롬프트 설계와 코드 검증', 'Python 데이터 분석과 자동화'], goal: "문제를 작은 단계로 나누고 AI에 필요한 조건을 정확히 전달합니다. 답이 틀렸을 때는 학생이 직접 원인을 찾아 수정합니다.", img: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=600&fit=crop', right: false },
     { num: 6, color: 'text-orange-600', checkColor: 'text-orange-500', age: '초5~고3 · Grades 5–12', title: 'MAKER & INNOVATION', sub: "디지털 제작과 시제품 설계", items: ['Arduino', 'IoT', '3D Printing', '센서 제어'], goal: "직접 설계한 부품에 센서와 제어 회로를 결합해 시제품을 제작합니다.", img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&h=600&fit=crop', right: true },
     { num: 7, color: 'text-indigo-600', checkColor: 'text-indigo-500', age: '중1~고3 · Grades 7–12', title: 'FUTURE READY', sub: "연구 프로젝트와 진학 준비", items: ['알고리즘 심화', "공학 포트폴리오 작성", '입시 준비', 'AI 융합 프로젝트'], goal: "연구 질문과 실험 결과를 정리해 설계 판단의 근거를 제시합니다.", img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop', right: false },
   ];
@@ -72,6 +72,17 @@ export default function ProgramsPage() {
                   <div className="bg-gray-50 rounded-lg p-4">
                     <p className="text-sm font-medium text-gray-900">목표: <span className="text-gray-500 font-normal">{s.goal}</span></p>
                   </div>
+                  {s.num === 5 && (
+                    <details className="mt-5 border-t pt-4 text-sm leading-relaxed break-keep [text-wrap:pretty]">
+                      <summary className="cursor-pointer font-semibold text-purple-700">AI 프로젝트 예시 · 로봇의 정지 조건 설계</summary>
+                      <h4 className="font-semibold mt-4 mb-1">먼저 학생이 정합니다</h4>
+                      <p className="text-gray-600">센서가 10cm를 읽었을 때도 정지 명령을 보낼지 먼저 정합니다. 그런 다음 입력값과 원하는 결과를 적습니다.</p>
+                      <h4 className="font-semibold mt-4 mb-1">학생이 직접 쓰는 프롬프트</h4>
+                      <p className="text-gray-600">“거리(cm)를 입력받아 10 이하면 STOP, 10보다 크면 GO를 반환하는 Python 함수를 작성해 줘. 9, 10, 11을 넣었을 때 결과와 이유를 표로 보여 줘.”</p>
+                      <h4 className="font-semibold mt-4 mb-1">실행하고 다시 묻습니다</h4>
+                      <p className="text-gray-600">예상한 결과는 STOP, STOP, GO입니다. 직접 실행해 비교한 뒤, 10에서 오류가 나면 “10일 때 어떤 조건이 거짓이 되는지 힌트만 줘”라고 요청합니다. 수정은 학생이 맡습니다.</p>
+                    </details>
+                  )}
                 </div>
               </>
             )}

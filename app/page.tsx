@@ -106,22 +106,22 @@ export default function HomePage() {
         <div className="max-w-3xl mx-auto text-center mb-16 break-keep [text-wrap:balance]">
           <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Why MechaCoding</p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 leading-tight">
-            <span className="block">한 번은 성공했습니다.</span>
-            <span className="block">열 번도 될까요?</span>
+            <span className="block">AI가 짠 코드,</span>
+            <span className="block">틀린 줄은 누가 찾을까요?</span>
           </h2>
           <p className="text-base sm:text-lg text-gray-500 leading-relaxed mb-6">
-            로봇이 정지선에 정확히 멈췄습니다. 다음 주행에서는 5cm를 지나쳤습니다.{' '}<br className="hidden sm:inline" />
-            코드는 그대로인데, 무엇이 달라졌을까요?
+            “장애물까지 10cm 이하면 멈춰.”{' '}<br className="hidden sm:inline" />
+            AI가 ‘10cm 미만’으로 코드를 짰다면, 정확히 10cm일 때 로봇은 어떻게 할까요?
           </p>
           <p className="text-base sm:text-lg text-gray-500 leading-relaxed">
-            원장은 먼저 학생의 예상을 듣습니다. 학생은 직접 실험하고 기록을 근거로 답합니다.
+            학생이 먼저 판단합니다. 조건을 말로 정리하고, AI에 요청하고, 결과를 직접 검증합니다.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>, title: "문제 정의", desc: "출발점을 맞추고 열 번 주행합니다. 매번 정지선에서 얼마나 앞서거나 지나쳐 멈췄는지 적습니다." },
-            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>, title: "설계와 실험", desc: "속도를 낮추면 더 정확히 멈출까요? 다른 조건은 그대로 두고 속도만 바꿔 다시 달립니다." },
-            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>, title: "검증과 개선", desc: "각 속도에서 정지선 앞뒤 2cm 안에 멈춘 횟수를 비교하고, 어느 속도를 쓸지 결정합니다." },
+            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>, title: "로직부터 설계합니다", desc: "거리를 반복해서 읽고, 10cm 이하면 정지 명령을, 그보다 멀면 전진 명령을 내리도록 순서를 정합니다." },
+            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>, title: "AI에 정확히 요청합니다", desc: "“거리는 cm 단위야. 10cm도 정지에 포함해. 파이썬 함수로 작성하고 각 조건을 설명해 줘.”" },
+            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>, title: "답을 직접 검증합니다", desc: "9, 10, 11을 차례로 입력합니다. 10에서 전진 명령이 나오면 ‘미만’을 ‘이하’로 고치고 다시 시험합니다." },
           ].map((item, i) => (
             <div key={i} className="why-card text-center">
               <div className="w-14 h-14 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-5">
@@ -148,7 +148,7 @@ export default function HomePage() {
             { img: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=800&fit=crop', badge: 'bg-green-500', badgeText: '입문', age: '5~7세 · Pre-K–K', label: 'DISCOVERY', title: '로보틱스 · 코딩 입문', desc: "블록 명령의 순서를 바꾸며 로봇의 움직임을 관찰합니다.", color: 'text-green-400' },
             { img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=800&fit=crop', badge: 'bg-blue-600', badgeText: '기초', age: '초1~초3 · Grades 1–3', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: "센서가 읽은 거리에 따라 로봇의 속도와 방향을 제어합니다.", color: 'text-blue-400' },
             { img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=800&fit=crop', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3 · Grades 1–9', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: "팀원과 역할을 나누고 경기 전략에 맞춰 로봇의 구조와 코드를 조정합니다.", color: 'text-red-400' },
-            { img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=800&fit=crop', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: "Python으로 데이터를 분석하고 AI 모델의 예측을 실제 결과와 비교합니다.", color: 'text-purple-400' },
+            { img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=800&fit=crop', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: "로봇의 동작을 논리로 설계하고 AI가 작성한 코드를 직접 검증합니다.", color: 'text-purple-400' },
           ].map((card, i) => (
             <div key={i} className="course-card aspect-[3/4]">
               <img src={card.img} className="w-full h-full object-cover" alt={card.title} />
@@ -194,7 +194,7 @@ export default function HomePage() {
               { age: '초1~초3 · Grades 1–3', title: 'Foundation', desc: '로보틱스 · 코딩 기초', groups: [2], example: "거리 센서의 측정값을 기준으로 로봇의 정지 조건을 설계합니다." },
               { age: '초1~중3 · Grades 1–9', title: 'VEX IQ Competition', desc: "VEX IQ 설계와 경기 전략", groups: [2,3,4,5], example: "경기 경로별 주행 시간과 성공률을 비교해 팀의 전략을 정합니다." },
               { age: '중1~고3 · Grades 7–12', title: 'VEX V5 Competition', desc: "VEX V5 정밀 설계와 제어", groups: [5,6], example: "기어비에 따른 회전 속도와 인양 능력의 변화를 측정합니다." },
-              { age: '초5~고3 · Grades 5–12', title: 'Software & AI', desc: 'Python · AI · 알고리즘', groups: [4,5,6], example: "Python으로 센서 데이터를 분석해 로봇의 제동 시점을 결정합니다." },
+              { age: '초5~고3 · Grades 5–12', title: 'Software & AI', desc: '코딩 로직 · AI 프롬프트 설계', groups: [4,5,6], example: "센서 값을 바꿔 가며 AI가 만든 코드에서 잘못된 정지 조건을 찾아 고칩니다." },
               { age: '초5~고3 · Grades 5–12', title: 'Maker & Innovation', desc: "디지털 제작과 시제품 설계", groups: [4,5,6], example: "센서와 3D 프린팅 부품을 결합해 물체를 감지하는 장치를 제작합니다." },
               { age: '중1~고3 · Grades 7–12', title: 'Future Ready', desc: "연구 프로젝트와 포트폴리오", groups: [5,6], example: "실험 기록과 설계 도면으로 주요 설계 변경의 근거를 설명합니다." },
             ].map((item,i)=>grade && !item.groups.includes(grade) ? null : (
