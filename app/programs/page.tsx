@@ -20,7 +20,7 @@ export default function ProgramsPage() {
       </div>
 
       {stages.map((s) => (
-        <div key={s.num} className="stage-card bg-white rounded-2xl overflow-hidden mb-8">
+        <div id={"stage-"+s.num} style={{scrollMarginTop:96}} key={s.num} className="stage-card bg-white rounded-2xl overflow-hidden mb-8">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {s.right ? (
               <>

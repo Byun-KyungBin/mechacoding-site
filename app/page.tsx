@@ -42,6 +42,7 @@ const slides = [
 ];
 
 export default function HomePage() {
+  const [grade,setGrade] = useState(0);
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -177,30 +178,36 @@ export default function HomePage() {
 
       {/* Recommended Path */}
       <div className="bg-gray-50">
-        <div className="max-w-4xl mx-auto px-6 py-20 lg:py-28">
-          <div className="text-center mb-16">
-            <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Recommended Path</p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">내 아이는 어떤 과정을<br className="hidden sm:inline" />선택하면 될까요?</h2>
+        <div className="mcGuide mx-auto px-5 py-16 lg:py-20">
+          <div className="text-center">
+            <p className="text-sm font-medium text-black/50 uppercase tracking-[0.3em] mb-3">Recommended Path</p>
+            <h2 className="text-3xl md:text-4xl font-bold">내 아이는 어떤 과정을{' '}<br className="md:hidden"/>선택하면 될까요?</h2>
+            <p className="mt-4 text-gray-600">학년을 선택하면 해당하는 과정과 수업 예시를 볼 수 있어요.</p>
           </div>
-          <div className="relative pl-4">
+          <div className="mcGrades">
+            {['전체','5~7세','초1~3','초4','초5~6','중1~3','고1~3'].map((g,i)=>
+              <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}>{g}</button>)}
+          </div>
+          <div aria-live="polite" className="mcPaths">
             {[
-              { age: '5~7세 · Pre-K–K', title: 'Discovery', desc: '로보틱스 · 코딩 입문' },
-              { age: '초1~초3 · Grades 1–3', title: 'Foundation', desc: '로보틱스 · 코딩 기초' },
-              { age: '초4~초6 · Grades 4–6', title: 'Foundation + VEX IQ', desc: '기초 심화 + 대회 준비' },
-              { age: '초5~중3 · Grades 5–9', title: 'VEX IQ Competition', desc: 'VEX IQ 대회 트레이닝' },
-              { age: '중1~고3 · Grades 7–12', title: 'VEX V5 Competition', desc: 'VEX V5 고급 대회 트레이닝' },
-              { age: '초5~고3 · Grades 5–12', title: 'Software & AI', desc: 'Python · AI · 알고리즘' },
-              { age: '중1~고3 · Grades 7–12', title: 'Future Ready', desc: '포트폴리오 · 입시 준비' },
-            ].map((item, i, arr) => (
-              <div key={i} className="path-card">
-                {i < arr.length - 1 && <div className="path-connector" />}
-                <span className="path-age">{item.age}</span>
-                <h3 className="text-lg font-bold mb-1">{item.title}</h3>
-                <p className="text-sm text-gray-500">{item.desc}</p>
-              </div>
+              { age: '5~7세 · Pre-K–K', title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: '블록 명령을 순서대로 놓아 로봇을 목적지까지 움직여요.' },
+              { age: '초1~초3 · Grades 1–3', title: 'Foundation', desc: '로보틱스 · 코딩 기초', groups: [2], example: '센서로 장애물을 발견하면 멈추는 로봇을 만들어요.' },
+              { age: '초4~초6 · Grades 4–6', title: 'Foundation + VEX IQ', desc: '기초 심화 + 대회 준비', groups: [3,4], example: '집게의 길이를 바꿔 가며 물체를 안정적으로 옮기는 방법을 찾아요.' },
+              { age: '초5~중3 · Grades 5–9', title: 'VEX IQ Competition', desc: 'VEX IQ 대회 트레이닝', groups: [4,5], example: '팀원들과 경기 경로를 나누어 연습하고 주행 시간을 비교해요.' },
+              { age: '중1~고3 · Grades 7–12', title: 'VEX V5 Competition', desc: 'VEX V5 고급 대회 트레이닝', groups: [5,6], example: '기어비를 바꿔 속도와 들어 올리는 힘이 어떻게 달라지는지 측정해요.' },
+              { age: '초5~고3 · Grades 5–12', title: 'Software & AI', desc: 'Python · AI · 알고리즘', groups: [4,5,6], example: '파이썬으로 센서 기록을 분석해 로봇이 멈출 기준을 정해요.' },
+              { age: '중1~고3 · Grades 7–12', title: 'Future Ready', desc: '포트폴리오 · 입시 준비', groups: [5,6], example: '설계가 달라진 이유를 실험 기록으로 설명하는 포트폴리오를 만들어요.' },
+            ].map((item,i)=>grade && !item.groups.includes(grade) ? null : (
+              <Link key={item.title} href={"/programs#stage-"+(i+1)}>
+                <span className="mcStage">0{i+1}</span>
+                <div><small>{item.age}</small><h3>{item.title}</h3></div>
+                <div><strong>{item.desc}</strong><p>{item.example}</p></div>
+                <span className="mcMore">과정 보기 <span aria-hidden="true">↗</span></span>
+              </Link>
             ))}
           </div>
-          <div className="text-center mt-12">
+          <p className="text-center mt-6 text-sm text-gray-600">학년은 참고 기준이며, 경험과 관심사에 따라 시작 과정이 달라질 수 있어요.</p>
+          <div className="text-center mt-6">
             <Link href="/contact" className="hero-cta-btn hero-cta-btn--black">
               체험수업 및 레벨진단 신청
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>

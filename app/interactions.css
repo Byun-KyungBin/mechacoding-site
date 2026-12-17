@@ -63,3 +63,27 @@ main[lang=en] .course-card .course-info{padding:16px}
  @media(hover:hover){.stage-card:hover{transform:translateY(-3px)}.campusMobile a:hover{background:#f3f6f5}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::after,*::before{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+.mcGuide{max-width:1080px;word-break:keep-all;text-wrap:pretty}
+.mcGrades{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:30px auto 20px}
+.mcGrades button{padding:0 17px;min-height:44px;border-radius:30px;background:white;border:1px solid #ddd;font-size:14px;font-weight:600;transition:background .18s,color .18s}
+.mcGrades button[aria-pressed=true]{background:#141414;color:white;border-color:#141414}
+.mcPaths{border-radius:20px;overflow:hidden;background:white;border:1px solid #e7e7e7}
+.mcPaths a{display:grid;grid-template-columns:38px 29% 1fr auto;align-items:center;gap:16px;padding:20px 26px;transition:background .2s;outline-offset:-4px}
+.mcPaths a+a{border-top:1px solid #eee}
+.mcStage{font:500 16px monospace;color:#626971}
+.mcPaths small{color:#58616b}
+.mcPaths h3{font-size:19px;font-weight:700;line-height:1.3}
+.mcPaths strong,.mcMore{font-size:14px;font-weight:600}
+.mcPaths p{font-size:14px;color:#545960;margin-top:3px}
+.mcMore span{display:inline-block;transition:transform .2s}
+@media(hover:hover){.mcPaths a:hover{background:#f1f4f6}.mcPaths a:hover .mcMore span{transform:translate(2px,-2px)}.mcGrades button:hover{border-color:black}}
+@media(max-width:760px){
+.mcGuide .mcGrades{gap:5px;margin-top:20px}
+.mcGrades button{padding:0 11px;font-size:13px}
+.mcPaths a{grid-template-columns:1fr auto;gap:10px;padding:18px}
+.mcStage{display:none}.mcMore{grid-area:1/2;font-size:12px}
+.mcPaths a>div:last-of-type{grid-column:1/-1}
+.mcGuide h2{font-size:clamp(22px,6.6vw,30px)}
+.mcGuide p{font-size:14px}
+}

@@ -497,5 +497,22 @@
   "같은 네모를 비스듬하게 그려 보세요. 비교할 예시의 방향을 늘리면 결과가 달라질 수 있습니다.": "Draw a tilted square. See what changes when you include examples at other angles.",
   "그림의 여백을 잘라 크기를 맞춘 뒤 24×24 격자에서 픽셀 차이의 제곱합이 가장 작은 예시를 고릅니다. 가장 가까운 이웃 하나를 찾는 분류 방식입니다. 세 종류 외의 그림도 하나로 분류되며, 그린 내용은 이 기기에만 남습니다.": "The model crops and resizes your drawing, then compares 24×24 grids using the sum of squared pixel differences. It always selects the nearest example.",
   "로봇 코딩 실험실 | 메카코딩학원 Robotics Lab": "Robotics Lab · MechaCoding Academy",
-  "연령별 24과목의 미션과 정지 거리, 라인 트레이싱, 기어비, 로봇팔, PID 제어, 이미지 분류를 직접 실험해 보세요.": "Explore 24 subjects, stopping distance, line following, gears, robot arms, PID and image classification."
+  "연령별 24과목의 미션과 정지 거리, 라인 트레이싱, 기어비, 로봇팔, PID 제어, 이미지 분류를 직접 실험해 보세요.": "Explore 24 subjects, stopping distance, line following, gears, robot arms, PID and image classification.",
+  "학년을 선택하면 해당하는 과정과 수업 예시를 볼 수 있어요.": "Choose a grade to see matching programs and sample projects.",
+  "전체": "All",
+  "5~7세": "Pre-K–K",
+  "초1~3": "Grades 1–3",
+  "초4": "Grade 4",
+  "초5~6": "Grades 5–6",
+  "중1~3": "Grades 7–9",
+  "고1~3": "Grades 10–12",
+  "블록 명령을 순서대로 놓아 로봇을 목적지까지 움직여요.": "Arrange blocks to guide a robot to its destination.",
+  "센서로 장애물을 발견하면 멈추는 로봇을 만들어요.": "Build a robot that stops when it detects an obstacle.",
+  "집게의 길이를 바꿔 가며 물체를 안정적으로 옮기는 방법을 찾아요.": "Test how gripper length affects a robot’s ability to carry objects.",
+  "팀원들과 경기 경로를 나누어 연습하고 주행 시간을 비교해요.": "Practice routes with teammates and compare run times.",
+  "기어비를 바꿔 속도와 들어 올리는 힘이 어떻게 달라지는지 측정해요.": "Change gear ratios and measure speed and lifting force.",
+  "파이썬으로 센서 기록을 분석해 로봇이 멈출 기준을 정해요.": "Use Python to analyze sensor data and decide when a robot should stop.",
+  "설계가 달라진 이유를 실험 기록으로 설명하는 포트폴리오를 만들어요.": "Build a portfolio that uses test results to explain design decisions.",
+  "과정 보기": "View program",
+  "학년은 참고 기준이며, 경험과 관심사에 따라 시작 과정이 달라질 수 있어요.": "Grade ranges are a guide. Prior experience and interests also help determine where to start."
 }

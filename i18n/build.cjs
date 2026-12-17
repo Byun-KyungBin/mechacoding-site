@@ -23,6 +23,7 @@ function translate(file){
  visit(sf)
  for(const [a,b,v] of edits.reverse())s=s.slice(0,a)+v+s.slice(b)
  s=s.replace(/href="\/(contact|about|programs|robotics-lab)"/g,'href="/en/$1"')
+   .replace('"/programs#stage-"','"/en/programs#stage-"')
    .replace('src="/track.html"','src="/track-en.html"')
    .replace("import '../path.css'","import '../../app/path.css'")
    .replaceAll("from './motion'","from '../../app/robotics-lab/motion'")
