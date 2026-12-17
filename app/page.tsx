@@ -7,36 +7,36 @@ const slides = [
   {
     bg: "linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&h=1080&fit=crop')",
     label: 'Robotics · Software · AI',
-    title: "생각을 현실로 만드는 힘",
-    desc: "학생이 직접 로봇을 설계하고, 코드로 움직임을 제어하며, 실험으로 설계를 검증합니다.",
+    title: "스스로 만들어 낸\n첫 움직임",
+    desc: "내가 설계한 로봇이 내 코드로 움직이는 순간, 다음 도전이 시작됩니다.",
     sub: ['5세~고3 · Pre-K–Grade 12', 'VEX Robotics · Python · Arduino · AI', "체험 수업 · 레벨 진단"],
   },
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&h=1080&fit=crop')",
     label: 'Project-Based Learning',
-    title: "질문에서 설계까지",
-    desc: "학생이 직접 해결할 문제를 정하고, 시제품을 만들어 자신의 가설을 시험합니다.",
+    title: "학생의 로봇을\n대신 만들지 않습니다",
+    desc: "시간이 걸려도 원리는 함께 짚고, 설계와 조립은 학생의 손에 맡깁니다.",
     sub: [],
   },
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1580584126903-c17d41830450?w=1920&h=1080&fit=crop')",
     label: 'VEX Robotics Competition',
-    title: "팀의 전략을\n로봇의 움직임으로",
-    desc: "경기 규칙을 분석하고 주행 기록을 비교하며 VEX 로보틱스 대회를 준비합니다.",
+    title: "함께 만든 로봇,\n함께 지키는 약속",
+    desc: "경기를 준비하며 각자 맡은 코드를 팀원에게 설명하고 함께 점검합니다.",
     sub: [],
   },
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1920&h=1080&fit=crop')",
     label: 'Software & AI',
-    title: "코드로 읽는\n로봇의 움직임",
-    desc: "Python과 C++로 센서 데이터를 분석하고 로봇의 동작을 제어합니다.",
+    title: "실패도 기록합니다",
+    desc: "로봇이 멈춰야 할 선을 넘었다면, 몇 cm를 지나쳤는지부터 적습니다.",
     sub: [],
   },
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&h=1080&fit=crop')",
-    label: 'Portfolio & Admissions',
-    title: "설계의 과정을\n기록하는 힘",
-    desc: "설계 도면과 실험 기록을 바탕으로 학생이 내린 판단과 그 근거를 포트폴리오에 담습니다.",
+    label: 'Study Habits',
+    title: "로봇을 만들며\n공부하는 법을 익힙니다",
+    desc: "질문하고, 기록하고, 다시 검증하는 습관은 수학과 과학을 공부할 때도 이어집니다.",
     sub: [],
   },
 ];
@@ -66,7 +66,7 @@ export default function HomePage() {
             <div className="slide-inner">
               <div className="slide-content slide-text-content">
                 <p className="text-white/50 text-sm uppercase tracking-[0.3em] mb-4">{slide.label}</p>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight whitespace-pre-line">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight whitespace-pre-line break-keep">
                   {slide.title}
                 </h1>
                 <p className="text-base sm:text-lg md:text-xl text-white/60 max-w-2xl mx-auto font-light leading-relaxed px-4">
