@@ -2,21 +2,21 @@ import Link from 'next/link';
 
 export default function ProgramsPage() {
   const stages = [
-    { num: 1, color: 'text-green-600', checkColor: 'text-green-500', age: '5~7세 · Pre-K–K', title: 'DISCOVERY', sub: '로보틱스 · 코딩 입문', items: ['블록 코딩', '기초 로봇 조립', '센서 체험', '창의 프로젝트'], goal: '만들기의 즐거움 경험', img: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&h=600&fit=crop', right: false },
-    { num: 2, color: 'text-blue-600', checkColor: 'text-blue-500', age: '초1~초3 · Grades 1–3', title: 'FOUNDATION', sub: '로보틱스 · 코딩 기초', items: ['VEX IQ 기초 조립', '센서 활용', '텍스트 코딩 입문', '팀 프로젝트'], goal: '스스로 만들고 완성하는 경험', img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop', right: true },
-    { num: 3, color: 'text-red-500', checkColor: 'text-red-500', age: '초1~중3 · Grades 1–9', title: 'VEX IQ COMPETITION', sub: 'VEX IQ 대회 트레이닝', items: ['고급 메커니즘 설계', '대회 룰 분석', '팀 전략 수립', '대회 참가'], goal: '협업과 문제해결 능력 향상', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&h=600&fit=crop', right: false },
-    { num: 4, color: 'text-red-700', checkColor: 'text-red-600', age: '중1~고3 · Grades 7–12', title: 'VEX V5 COMPETITION', sub: 'VEX V5 대회 트레이닝', items: ['기구 설계', 'CAD', '프로그래밍 (C++)', '대회 참가'], goal: '실제 엔지니어링 경험', img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop', right: true },
-    { num: 5, color: 'text-purple-600', checkColor: 'text-purple-500', age: '초5~고3 · Grades 5–12', title: 'SOFTWARE & AI', sub: '소프트웨어 · AI 융합', items: ['Python', 'AI 활용', '데이터 분석', '자동화 프로젝트'], goal: '소프트웨어 역량 강화', img: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=600&fit=crop', right: false },
-    { num: 6, color: 'text-orange-600', checkColor: 'text-orange-500', age: '초5~고3 · Grades 5–12', title: 'MAKER & INNOVATION', sub: '메이커 · 혁신 프로젝트', items: ['Arduino', 'IoT', '3D Printing', '센서 제어'], goal: '아이디어를 현실로 구현', img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&h=600&fit=crop', right: true },
-    { num: 7, color: 'text-indigo-600', checkColor: 'text-indigo-500', age: '중1~고3 · Grades 7–12', title: 'FUTURE READY', sub: '진학 · 미래 준비', items: ['알고리즘 심화', '포트폴리오 개발', '입시 준비', 'AI 융합 프로젝트'], goal: '진학과 미래 준비', img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop', right: false },
+    { num: 1, color: 'text-green-600', checkColor: 'text-green-500', age: '5~7세 · Pre-K–K', title: 'DISCOVERY', sub: '로보틱스 · 코딩 입문', items: ['블록 코딩', '기초 로봇 조립', '센서 체험', '창의 프로젝트'], goal: "명령의 순서와 로봇의 움직임을 연결합니다.", img: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&h=600&fit=crop', right: false },
+    { num: 2, color: 'text-blue-600', checkColor: 'text-blue-500', age: '초1~초3 · Grades 1–3', title: 'FOUNDATION', sub: '로보틱스 · 코딩 기초', items: ['VEX IQ 기초 조립', '센서 활용', '텍스트 코딩 입문', '팀 프로젝트'], goal: "센서 입력에 따라 동작을 바꾸는 로봇을 설계합니다.", img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop', right: true },
+    { num: 3, color: 'text-red-500', checkColor: 'text-red-500', age: '초1~중3 · Grades 1–9', title: 'VEX IQ COMPETITION', sub: "VEX IQ 설계와 경기 전략", items: ["구동 구조와 동력 전달", "경기 규칙 분석", '팀 전략 수립', '대회 참가'], goal: "팀의 경기 전략을 로봇 설계에 반영하고 반복 주행으로 검증합니다.", img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&h=600&fit=crop', right: false },
+    { num: 4, color: 'text-red-700', checkColor: 'text-red-600', age: '중1~고3 · Grades 7–12', title: 'VEX V5 COMPETITION', sub: "VEX V5 설계와 자율 제어", items: ['기구 설계', 'CAD', '프로그래밍 (C++)', '대회 참가'], goal: "기구 설계와 C++ 제어를 결합해 자율주행의 정밀도를 높입니다.", img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop', right: true },
+    { num: 5, color: 'text-purple-600', checkColor: 'text-purple-500', age: '초5~고3 · Grades 5–12', title: 'SOFTWARE & AI', sub: "소프트웨어와 인공지능", items: ['Python', 'AI 활용', '데이터 분석', '자동화 프로젝트'], goal: "데이터로 가설을 검증하고 분석 과정을 코드로 자동화합니다.", img: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=600&fit=crop', right: false },
+    { num: 6, color: 'text-orange-600', checkColor: 'text-orange-500', age: '초5~고3 · Grades 5–12', title: 'MAKER & INNOVATION', sub: "디지털 제작과 시제품 설계", items: ['Arduino', 'IoT', '3D Printing', '센서 제어'], goal: "직접 설계한 부품에 센서와 제어 회로를 결합해 시제품을 제작합니다.", img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&h=600&fit=crop', right: true },
+    { num: 7, color: 'text-indigo-600', checkColor: 'text-indigo-500', age: '중1~고3 · Grades 7–12', title: 'FUTURE READY', sub: "연구 프로젝트와 진학 준비", items: ['알고리즘 심화', "공학 포트폴리오 작성", '입시 준비', 'AI 융합 프로젝트'], goal: "연구 질문과 실험 결과를 정리해 설계 판단의 근거를 제시합니다.", img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop', right: false },
   ];
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
       <div className="mb-12">
         <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Programs</p>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">7단계 성장 로드맵</h1>
-        <p className="text-black/50 text-base sm:text-lg">5세부터 고3까지 (Pre-K–Grade 12), 단계별 맞춤 로보틱스 & 소프트웨어 교육</p><p className="mt-3 text-sm text-gray-500">미국식 학년은 참고 기준입니다. 국제학교는 현재 재학 중인 학년과 수업 경험을 함께 고려합니다.</p>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">일곱 가지 교육과정</h1>
+        <p className="text-black/50 text-base sm:text-lg">로봇을 처음 조립하는 수업부터 독립 연구까지, 과정별 학습 목표와 주요 주제를 소개합니다.</p><p className="mt-3 text-sm text-gray-500">국제학교 학생은 현재 재학 중인 학년을 기준으로 살펴보세요. 수강 과정은 프로젝트 경험과 학습 목표를 함께 고려해 안내합니다.</p>
       </div>
 
       {stages.map((s) => (
@@ -80,9 +80,9 @@ export default function ProgramsPage() {
       ))}
 
       <div className="text-center mt-12">
-        <p className="text-gray-500 mb-6">아이에게 맞는 단계가 궁금하시다면 체험수업에서 확인해 보세요</p>
+        <p className="text-gray-500 mb-6">학생의 경험과 목표에 맞는 과정을 상담에서 함께 검토합니다.</p>
         <Link href="/contact" className="hero-cta-btn hero-cta-btn--black">
-          체험수업 및 레벨진단 신청
+          교육 상담 및 레벨 진단
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </Link>
       </div>

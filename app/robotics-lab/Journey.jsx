@@ -74,7 +74,7 @@ function Play({id,save,done}){
  <h1>{courses[id][0]}</h1><p>{courses[id][1]}</p>
  <div className="jrow progress">{['원리 익히기','적용하기','도전하기'].map((n,i)=><button key={i} disabled={i>done} className={k===i?'active':''} onClick={()=>{step(i);finish(false)}}>{i<done?'✓ ':i+1+'. '}{n}</button>)}</div>
  <div className="game" key={k}><div style={{display:'contents'}} {...(success?{inert:''}:{})}><Game id={id} k={k} win={win}/></div>{success&&<div role="status" className={id===3?"won assembled":"won"}><small>★　MISSION COMPLETE　★</small><h2>{k===2?'세 단계 모두 성공!':(k+1)+'단계 성공!'}</h2><p>{courses[id][2]}</p>{k===2?<a className="go" href={'#age-'+Math.floor(id/4)}>다른 과목 체험하기　→</a>:<button autoFocus className="go" onClick={()=>{step(k+1);finish(false)}}>다음 단계　→</button>}<button onClick={()=>finish(false)}>결과 다시 보기</button></div>}</div></>}
- <div className="note"><b>학부모 관찰 포인트</b><p>{courses[id][2]} {goals[Math.floor(id/4)].split('. ')[1]}</p></div></>
+ <div className="note"><b>학부모를 위한 관찰 안내</b><p>{courses[id][2]} {goals[Math.floor(id/4)].split('. ')[1]}</p></div></>
 }
 export default function Journey(){
  const [hash,set]=state(''),[scores,update]=state({}),[local,offline]=state(true)
@@ -86,13 +86,13 @@ export default function Journey(){
  function save(n){const next={...scores,[id]:Math.max(n,scores[id]||0)};update(next);try{localStorage.setItem('mc-lab-1',JSON.stringify(next))}catch{offline(false)}}
  return <><nav className="jswitch"><a href={'#age-'+age} className={!eng?'sel':''}>연령별 미션</a><a href="#stop" className={eng?'sel':''}>공학 실험실</a></nav>
  {eng?<Lab/>:<section className="journey">{id>=0?<Play key={id} id={id} save={save} done={scores[id]||0}/>:<>
- <div className="hero"><div><small>ROBOTICS LAB　 /　 LEARNING JOURNEY</small><h1>우리 아이는 무엇을 배울까요?</h1><p>연령을 선택하고, 한 과목씩 세 단계에 도전해 보세요.</p></div><svg viewBox="0 0 240 130" width="230" aria-hidden="true"><path d="M5 99H100V35H206" fill="none" stroke="#79f4cd" strokeDasharray="6 6" strokeWidth="3"/><Robot x={58} y={99}/><text x="182" y="49" fontSize="40" fill="#ffbf46">★</text></svg></div>
+ <div className="hero"><div><small>ROBOTICS LAB　 /　 LEARNING JOURNEY</small><h1>학년별 로보틱스 탐구</h1><p>학년을 선택하면 과목별로 원리 탐구, 적용, 도전의 세 단계를 체험할 수 있습니다.</p></div><svg viewBox="0 0 240 130" width="230" aria-hidden="true"><path d="M5 99H100V35H206" fill="none" stroke="#79f4cd" strokeDasharray="6 6" strokeWidth="3"/><Robot x={58} y={99}/><text x="182" y="49" fontSize="40" fill="#ffbf46">★</text></svg></div>
  <nav className="ages">{ages.map((a,i)=><a key={a} className={age===i?'active':''} href={'#age-'+i}>{a}<span style={{display:"block",fontSize:12,fontWeight:500,marginTop:3}}>{grades[i]}</span></a>)}</nav>
  <div className="jrow"><h2>{ages[age]} 학습 목표</h2><small>{[0,1,2,3].reduce((sum,i)=>sum+(scores[age*4+i]||0),0)} / 12 완료</small></div>
  <p>{goals[age]}</p>
  <div className="cards">{courses.slice(age*4,age*4+4).map(([title,desc],j)=>{
  let i=age*4+j
  return <a key={i} href={'#course-'+i}><small>0{j+1}　 /　{scores[i]||0} OF 3</small><h2>{title}</h2><p>{desc}</p><strong>{scores[i]===3?'다시 도전':'체험하기'}　↗</strong></a>})}</div>
- <p>{local?'진행 기록은 이 브라우저에만 저장됩니다.':'이 브라우저에서는 진행 기록이 유지되지 않을 수 있어요.'} 미국식 학년은 체험 난이도를 선택하기 위한 참고 기준이며 실제 수업은 학생의 경험에 따라 달라집니다.</p></>}
+ <p>{local?'진행 기록은 이 브라우저에만 저장됩니다.':"현재 브라우저에서는 진행 기록이 저장되지 않을 수 있습니다."} 미국식 학년은 미션 난이도를 선택하기 위한 기준입니다. 실제 수업은 학생의 경험과 이해도를 함께 고려합니다.</p></>}
  <div className="jrow bottom"><a href="/programs">교육과정 보기　↗</a><a href="/contact">체험수업 상담　↗</a></div></section>}</>
 }
