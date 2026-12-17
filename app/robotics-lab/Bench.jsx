@@ -1,3 +1,4 @@
+import {useMotion} from './motion'
 import {useState} from 'react'
 import {pidRun,tip,gear} from './models'
 const mint='#79f4cd',gold='#ffc457',round=n=>Math.round(n*100)/100
@@ -11,13 +12,13 @@ export function model(id,k,a,b){
  let t=pick(6,16,35),n=a*b
  task='약 '+round(t*Math.PI)+' cm 이동하세요. 한 바퀴는 지름의 약 3.14배예요.'
  read=round(n*Math.PI)+' cm 이동';ok=n===t;hint=n<t?'더 멀리 가려면 지름이나 회전 수를 늘려요.':'너무 멀어요. 더 작은 바퀴를 써 보세요.'
- art=<>{scale(t,n,50)}<circle cx={30+8.4*n} cy="90" r={a*3} fill="none" stroke="#fff" strokeWidth="5"/></>
+ art=<>{scale(t,n,50)}<circle cx={30+8.4*n} cy="90" r={a*3} fill="none" stroke="#fff" strokeWidth="5"/><path d={`M${30+8.4*n} 90l${a*3*Math.sin(2*Math.PI*b)} ${-a*3*Math.cos(2*Math.PI*b)}`} stroke="white" strokeWidth="3"/></>
  }else if(id===9){
  pair(['입력 톱니',12,36,6],['출력 톱니',12,36,6])
  let t=pick(2,1.5,3),r=b/a
  task='토크 '+t+'배 이상, 속도 '+60/t+' rpm 이상을 동시에 맞추세요. 입력은 60 rpm입니다.'
  read=round(r)+'배 · '+round(60/r)+' rpm';ok=r===t;hint=r<t?'출력 기어 비율을 키워 힘을 늘려요.':'출력 기어 비율을 줄여 속도를 높여요.'
- art=[a,b].map((n,j)=><g key={j} transform={'translate('+(240+(j?a:-b)*2.7)+' 145) scale(.806)'}><polygon points={gear(n)} fill={j?mint:gold}><animateTransform attributeName="transform" type="rotate" from={'0'} to={j?'-360':'360'} dur={(j?r:1)*4+'s'} repeatCount="indefinite"/></polygon><circle r="12" fill="#15262d"/></g>)
+ art=[a,b].map((n,j)=><g className="gearc" key={j} transform={'translate('+(240+(j?a:-b)*2.7)+' 145) scale(.806)'}><polygon key={n} className="teeth" points={gear(n)} fill={j?mint:gold}><animateTransform attributeName="transform" type="rotate" from={'0'} to={j?'-360':'360'} dur={(j?r:1)*4+'s'} repeatCount="indefinite"/></polygon><circle r="12" fill="#15262d"/></g>)
  }else if(id===10){
  pair(['반복 횟수',3,8],['회전각 (°)',30,120,5])
  let t=pick(4,6,8),x=174,y=72,pts=[[x,y]]
@@ -57,13 +58,13 @@ export function model(id,k,a,b){
  let t=pick(6,20,42),n=a*b
  task='왼쪽 '+t/2+' N × 2 m와 균형을 맞추세요.'
  read='오른쪽 '+n+' N·m';ok=t===n;hint='오른쪽 힘과 거리의 곱을 왼쪽과 같게 만들어요.'
- art=<><path d="M240 146l-30 65h60Z" fill="white"/><g transform={'rotate('+Math.sign(n-t)*13+' 240 146)'}><path d="M45 146H435" stroke="white" strokeWidth="8"/><circle cx="196" cy="118" r="22" fill={mint}/><circle cx={240+22*b} cy={140-3*a} r={3*a} fill={gold}/></g></>
+ art=<><path d="M240 146l-30 65h60Z" fill="white"/><g transform={'rotate('+Math.tanh((n-t)/3)*13+' 240 146)'}><path d="M45 146H435" stroke="white" strokeWidth="8"/><circle cx="196" cy="118" r="22" fill={mint}/><circle cx={240+22*b} cy={140-3*a} r={3*a} fill={gold}/></g></>
  }else if(id===19){
  pair(['밝기 기준',0,255,5])
  let low=pick(30,90,150),hi=pick(200,155,175)
  task='기준 이상인 픽셀만 켜서 오른쪽에 십자 모양을 만드세요. 배경 최대 '+low+', 물체 최소 '+hi+'.'
  ok=a>low&&a<=hi;read='밝기 ≥ '+a;hint=a<=low?'배경도 켜졌어요. 기준을 올리세요.':'물체의 어두운 부분이 빠졌어요.'
- art=[0,1].map(j=>Array.from({length:25},(_,i)=>{let n=i%5===2||Math.floor(i/5)===2?hi+i%3*10:low-i%3*10;if(j)n=n>=a?255:0;return <rect key={i} x={35+j*225+i%5*36} y={50+Math.floor(i/5)*36} width="34" height="34" fill={'rgb('+[n,n,n]+')'}/>} ))
+ art=[0,1].map(j=>Array.from({length:25},(_,i)=>{let n=i%5===2||Math.floor(i/5)===2?hi+i%3*10:low-i%3*10;if(j)n=n>=a?255:0;return <rect className="pixel" key={i} x={35+j*225+i%5*36} y={50+Math.floor(i/5)*36} width="34" height="34" fill={'rgb('+[n,n,n]+')'}/>} ))
  }else if(id===22){
  pair(['A 비중 (%)',0,100,5])
  let v=pick(1,4,1),w=pick(1,1,9),p=a/100
@@ -84,7 +85,9 @@ export function model(id,k,a,b){
 export function Bench({id,k,win}){
  const init=model(id,k,10,10).controls.map(([_,min])=>min)
  const [vals,set]=useState(init),[msg,say]=useState('')
- const {controls,art,ok,read,task,hint}=model(id,k,...vals)
+ const {controls,art:raw,ok,read,task,hint}=model(id,k,...vals)
+ const [a,b]=useMotion(vals[0],vals[1])
+ const art=[9,19].includes(id)?raw:model(id,k,id===10?vals[0]:a,b).art
  return <><div className="stage"><svg viewBox="0 0 480 290">{art}</svg><p>{read}</p></div><div className="tools"><b>{task}</b>
  {controls.map(([name,min,max,step=1],i)=><label key={name}>{name}　<strong>{vals[i]}</strong><input type="range" min={min} max={max} step={step} value={vals[i]} onChange={e=>{set(vals.map((n,j)=>i===j?+e.target.value:n));say('')}}/></label>)}
  <button className="go" onClick={()=>ok?win():say(hint)}>결과 확인　→</button><p aria-live="polite">{msg}</p></div></>

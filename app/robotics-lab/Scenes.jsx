@@ -1,3 +1,4 @@
+import {useMotion} from './motion'
 import {defs,chassis} from './art'
 import {pathY,tip,goal,gear,rad} from './models'
 const mint='#8bffd3',metal='url(#body)'
@@ -12,6 +13,8 @@ function Cog({x,n,angle,accent}){
 }
 function joint(cx,cy,r){return <g><circle cx={cx} cy={cy} r={r} fill={metal}/><circle cx={cx} cy={cy} r={r*.66} fill="#23282d"/><circle cx={cx} cy={cy} r={r*.3} fill="#b7c0c7"/></g>}
 export default function Scene({id,a,b,t,dist,f,points}){
+ const eased=useMotion(id===3?a:0,id===3?b:0)
+ if(id===3)[a,b]=eased
  const x=680-8*dist,rot=(x-200)/31/rad,center=380+(a-b)*3.35;
  const [u,v]=tip(a,b),X=350+u*6.3,Y=178-v*6.3,elbow=[350+94.5*Math.cos(a*rad),178-94.5*Math.sin(a*rad)]
  const hi=id===4?Math.max(2,Math.ceil(Math.max(...points)*2)/2):2,lo=id===4?Math.min(0,Math.floor(Math.min(...points)*2)/2):0

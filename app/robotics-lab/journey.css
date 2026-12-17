@@ -15,3 +15,16 @@
 .journey .tools,.journey .won{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px}.journey .won{position:absolute;inset:0;background:#102027f7;color:white;align-items:center;text-align:center;overflow:auto}.journey .won p{color:white;max-width:510px}.journey .won .go{background:#79f4cd!important;color:#102027!important;border:none}
 .journey input{accent-color:#08735f;width:100%;height:26px}.journey .blocks{background:#f0f4f3;border-radius:9px;padding:10px;min-height:60px;font-size:14px;justify-content:flex-start}.journey .blocks button{padding:7px}.journey .hot{background:#ffbf46}.journey .keys button{flex:1;font-size:18px}.journey .note{margin-top:18px}.journey .note p{margin-bottom:0}
 @media(max-width:850px){.journey .cards{grid-template-columns:1fr 1fr}.journey .ages{grid-template-columns:repeat(3,1fr)}.hero svg{display:none}.journey .game{grid-template-columns:1fr}.journey .stage svg{max-height:275px}.journey .tools{padding:15px;gap:10px}.journey,.jswitch{padding:16px 14px 0}.journey .ages a,.journey .progress button{padding:10px 2px;font-size:13px}.journey .ages{gap:6px}.journey .cards a{padding:14px}.journey h2{font-size:18px}.journey .hero{padding:22px 18px}.journey small{font-size:10px}.journey .cards p{font-size:14px}.journey .won{justify-content:flex-start;padding-top:56px}}
+@keyframes labShow{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes labDrop{from{opacity:0;transform:translateY(-42px)}to{opacity:1;transform:translateY(0)}}
+@keyframes labFade{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .journey .game,.journey .cards,.journey .won,.journey .blocks button{animation:labShow .26s ease-out both}
+ .journey .won.assembled{animation-delay:.35s}
+ .journey .placed,.journey .incoming{animation:labDrop .31s cubic-bezier(.22,.7,.24,1) both}
+ .journey .rover{transition:transform 325ms cubic-bezier(.31,.12,.38,1)}
+ .journey .gearc,.lab button,.journey button,.journey .cards a,.journey .ages a{transition:transform .24s ease,background-color .2s,border-color .2s}
+ .journey .pixel{transition:fill .18s}
+ .journey .teeth,.lab .field{animation:labFade .22s ease-out}
+ .journey button:active:not(:disabled){transform:scale(.97)}
+}
