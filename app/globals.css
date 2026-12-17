@@ -78,3 +78,6 @@ html { scroll-behavior: smooth; }
 .process-step::after { content: ''; position: absolute; top: 50%; right: -20px; width: 0; height: 0; border-left: 8px solid #ccc; border-top: 6px solid transparent; border-bottom: 6px solid transparent; transform: translateY(-50%); }
 @media (max-width: 768px) { .process-step::after { top: auto; bottom: -16px; right: 50%; transform: translateX(50%) rotate(90deg); } }
 .process-step:last-child::after { display: none; }
+
+:root { --site-header: 80px; }
+@media (max-width: 767px) { :root { --site-header: 64px; } }

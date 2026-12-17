@@ -19,16 +19,16 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   return (
     <>
       {/* Fixed Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/5 transition-all" style={{ height: '80px' }}>
-        <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-          <button aria-label="메뉴 열기" className="lg:hidden p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(true)}>
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/5 transition-all" style={{ height: 'var(--site-header)' }}>
+        <div className="max-w-7xl mx-auto px-3 md:px-6 h-full flex items-center justify-between">
+          <button aria-label="메뉴 열기" className="lg:hidden p-2.5 md:p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(true)}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <div className="absolute left-1/2 transform -translate-x-1/2 lg:static lg:transform-none">
+          <div className="absolute w-[clamp(150px,47vw,188px)] md:w-auto left-1/2 transform -translate-x-1/2 lg:static lg:transform-none">
             <Link href="/">
-              <img src="/images/MechaCoding-logo-black.png" alt="MechaCoding Academy" className="h-[72px] w-auto" />
+              <img src="/images/MechaCoding-logo-black.png" alt="MechaCoding Academy" className="w-full h-auto md:w-auto md:h-[72px]" />
             </Link>
           </div>
           <nav className="hidden lg:flex items-center space-x-8 ml-auto">
@@ -50,7 +50,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <div aria-hidden={!mobileOpen} className={`mobile-menu overflow-y-auto fixed inset-0 z-50 bg-white lg:hidden ${mobileOpen ? 'open' : ''}`}>
         <div className="p-6">
           <div className="flex justify-between items-center mb-12">
-            <img src="/images/MechaCoding-logo-black.png" alt="MechaCoding Academy" className="h-16 w-auto" />
+            <img src="/images/MechaCoding-logo-black.png" alt="MechaCoding Academy" className="w-[min(47vw,188px)] h-auto md:h-16 md:w-auto" />
             <button aria-label="메뉴 닫기" className="p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(false)}>
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
@@ -68,7 +68,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       </div>
 
       {/* Page Content */}
-      <main className="pt-[80px]">{children}</main>
+      <main style={{paddingTop:'var(--site-header)'}}>{children}</main>
 
       {/* Footer */}
       <footer className="footer-dark mt-auto">

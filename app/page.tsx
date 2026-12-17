@@ -54,7 +54,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero Slider */}
-      <div className="relative overflow-hidden bg-black" style={{ height: 'calc(100vh - 80px)' }}>
+      <div className="relative overflow-hidden bg-black" style={{ height: 'calc(100vh - var(--site-header))' }}>
         {slides.map((slide, i) => (
           <div
             key={i}
