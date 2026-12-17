@@ -4,9 +4,15 @@ export default function ContactPage() {
       <div className="mb-12">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">캠퍼스별 수강 상담</h1>
         <p className="text-black/50 text-base sm:text-lg">아이의 나이와 관심사, 만들어 본 것이 있다면 함께 알려주세요. 처음이라도 괜찮습니다.</p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <a className="rounded-xl bg-black px-5 py-3 text-white" href="tel:031-895-5774">광교 전화 상담 · 031-895-5774</a>
-          <a className="rounded-xl bg-black px-5 py-3 text-white" href="tel:031-292-2697">호매실 전화 상담 · 031-292-2697</a>
+        <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-8">
+          <div className="grid gap-2 sm:grid-cols-2 text-center font-semibold text-sm">
+            <a className="rounded-xl bg-black px-2 py-4 text-white hover:bg-gray-800" href="tel:031-895-5774">광교 전화 · 031-895-5774</a>
+            <a href="https://talk.naver.com/WDB4QP1" target="_blank" rel="noopener noreferrer" className="rounded-xl bg-emerald-800 px-2 py-4 text-white hover:bg-emerald-900">광교 네이버 톡톡</a>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2 text-center font-semibold text-sm">
+            <a className="rounded-xl bg-black px-2 py-4 text-white hover:bg-gray-800" href="tel:031-292-2697">호매실 전화 · 031-292-2697</a>
+            <a href="https://talk.naver.com/W4AS88" target="_blank" rel="noopener noreferrer" className="rounded-xl bg-emerald-800 px-2 py-4 text-white hover:bg-emerald-900">호매실 네이버 톡톡</a>
+          </div>
         </div>
       </div>
 

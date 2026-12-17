@@ -100,11 +100,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                   <p className="text-white font-medium mb-1">광교 캠퍼스</p>
                   <p>수원시 영통구 에듀타운로 84, 3층</p>
                   <a href="tel:031-895-5774" className="text-red-500 font-bold hover:text-red-400 transition-colors">031-895-5774</a>
+                  <a href="https://talk.naver.com/WDB4QP1" target="_blank" rel="noopener noreferrer" className="block py-2 text-sm font-medium text-emerald-300 hover:underline">광교 네이버 톡톡</a>
                 </div>
                 <div>
                   <p className="text-white font-medium mb-1">호매실 캠퍼스</p>
                   <p>수원시 권선구 금곡로196번길 61, 3층</p>
                   <a href="tel:031-292-2697" className="text-red-500 font-bold hover:text-red-400 transition-colors">031-292-2697</a>
+                  <a href="https://talk.naver.com/W4AS88" target="_blank" rel="noopener noreferrer" className="block py-2 text-sm font-medium text-emerald-300 hover:underline">호매실 네이버 톡톡</a>
                 </div>
               </div>
             </div>
@@ -126,10 +128,16 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         </div>
       </footer>
 
-      <div className="lg:hidden h-20" />
-      <nav aria-label="캠퍼스별 전화 상담" className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-black text-white flex text-sm font-bold" style={{paddingBottom:"env(safe-area-inset-bottom)"}}>
-        <a className="flex-1 py-4 text-center border-r border-white/30" href="tel:031-895-5774">광교 전화 상담</a>
-        <a className="flex-1 py-4 text-center" href="tel:031-292-2697">호매실 전화 상담</a>
+      <div className="lg:hidden" style={{height:"calc(100px + env(safe-area-inset-bottom))"}} />
+      <nav aria-label="캠퍼스별 상담" className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-black text-white grid grid-cols-2 gap-px text-sm font-bold text-center" style={{paddingBottom:"env(safe-area-inset-bottom)"}}>
+        <div className="grid">
+          <a className="py-3" href="tel:031-895-5774">광교 전화 상담</a>
+          <a href="https://talk.naver.com/WDB4QP1" target="_blank" rel="noopener noreferrer" className="bg-emerald-800 py-3">광교 네이버 톡톡</a>
+        </div>
+        <div className="grid">
+          <a className="py-3" href="tel:031-292-2697">호매실 전화 상담</a>
+          <a href="https://talk.naver.com/W4AS88" target="_blank" rel="noopener noreferrer" className="bg-emerald-800 py-3">호매실 네이버 톡톡</a>
+        </div>
       </nav>
     </>
   );
