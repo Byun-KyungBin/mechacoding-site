@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./path.css";
 import ClientLayout from "./ClientLayout";
 
 const siteTitle =

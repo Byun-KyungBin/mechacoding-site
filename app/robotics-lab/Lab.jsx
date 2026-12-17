@@ -2,6 +2,8 @@
 import {useEffect,useMemo,useState} from 'react'
 import Link from 'next/link'
 import {topics,lineRun,pidRun,tip,goal} from './models'
+import Arm from '../Arm'
+import '../path.css'
 import Scene from './Scenes'
 import Vision from './Vision'
 
@@ -55,6 +57,7 @@ export default function Lab(){
  <small>ROBOTICS LAB　/　0{id+1}　·　{category.toUpperCase()}</small>
  <div className="labtop"><div><h1>{title}</h1><p>{description}</p></div><Link href="/programs">교육과정 살펴보기　↗</Link></div>
  <div key={key}><div className="console">{id===5?<Vision/>:<Experiment id={id}/>}</div>
+ {id===3&&<details><summary>입체 로봇팔 움직여 보기</summary><p>받침을 돌리고 어깨를 들어 집게가 닿는 위치를 비교해 보세요.</p><Arm/></details>}
  <details><summary>원장님의 힌트</summary><p>{hint}</p></details>
  <details><summary>{id===5?'그림을 어떻게 구분하나요?':'실험 원리와 실제 로봇의 차이'}</summary><p>{why}</p></details></div>
  <div className="contact"><div><b>직접 만든 로봇으로도 실험해 보고 싶다면</b><p>광교·호매실에서 학생의 경험에 맞는 첫 프로젝트를 안내합니다.</p></div><Link href="/contact">체험수업 및 레벨진단 신청　→</Link></div>

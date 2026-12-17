@@ -1,38 +1,6 @@
-#finder,#note,.stage-card{scroll-margin-top:100px}
-.slide:not(.active){pointer-events:none;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
-.slide.active{z-index:1}.slide~.absolute{z-index:2}
-.featureMC,.pathbox,.splitMC{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px);align-items:center}
-.featureMC,.projectsMC,.directorMC,.pathbox,.briefMC,.recordMC{word-break:keep-all;letter-spacing:-.025em;color:#112126}
-.featureMC,.projectsMC{max-width:1200px;margin:0 auto;padding:clamp(42px,6vw,90px) 24px}
-.featureMC{border-bottom:1px solid #dedede}
-.featureMC h2,.projectsMC h1,.projectsMC h2,.directorMC h2,.pathbox h2{font-weight:800;letter-spacing:-.055em;line-height:1.27;font-size:clamp(26px,3vw,40px);margin:14px 0}
-.projectsMC h1{font-size:clamp(34px,5vw,58px)}
-.featureMC small,.projectsMC small,.directorMC small,.pathbox small{display:block;font:bold 12px/1.65 monospace;letter-spacing:1.3px;color:#08765b}
-.featureMC p,.projectsMC p,.directorMC p,.pathbox p{font-size:16px;line-height:1.85;color:#46565a;margin:12px 0}
-.actionsMC{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:25px;font-size:14px;font-weight:700}
-.actionsMC .ink,.briefMC button,.journey .actionsMC .ink{padding:14px 21px;background:#101c20;color:white;border-radius:28px}
 .armMC{border-radius:22px;background:radial-gradient(ellipse at 70% 15%,#285051,#0a151c 81%);overflow:hidden}
 .armMC svg{width:100%;max-height:345px}
 .armMC>div{background:#102026;color:white;padding:18px 22px;display:flex;gap:20px;font-size:14px}
 .armMC label{flex:1}.armMC input{display:block;accent-color:#76ebcb;width:100%;height:30px}
-.pathbox{padding:clamp(21px,4vw,48px);background:#f1f5f3;border-radius:22px;margin:24px 0;grid-template-columns:4fr 5fr}
-.pathpick h3{font-size:22px;font-weight:750;margin:8px 0 12px}
-.pathlead button,.stageLinkMC,.projectsMC a:not(.ink),.directorMC a{color:#006851;font-size:15px;font-weight:700;display:inline-block;padding:12px 0}
-.optiongrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.optiongrid button{background:white;border-radius:10px;padding:14px;font-weight:600;border:1px solid transparent}
-.optiongrid button:hover,.optiongrid button:focus-visible{border-color:#007559;color:#00654c}
-.splitMC{padding:44px 0;border-bottom:1px solid #ddd}
-.splitMC img{width:100%;max-height:520px;object-fit:cover;border-radius:19px}
-.splitMC details{border-top:1px solid #ddd;padding:18px 0}.splitMC summary{font-weight:700;font-size:21px;cursor:pointer;list-style:none}.splitMC summary:after{content:'+';float:right}.splitMC details[open] summary:after{content:'−'}
-.directorMC{max-width:760px;margin:70px auto;padding:42px 0;border-top:2px solid #102126}.directorMC p{margin:22px 0;line-height:2;font-size:17px}
-.briefMC,.recordMC{padding:clamp(18px,3vw,36px);background:#f3f6f4;margin:24px 0;border-radius:18px}
-.briefMC textarea{width:100%;display:block;margin:12px 0;padding:12px;border-radius:8px;line-height:1.6}.briefMC span{font-size:14px}
-.recordMC progress{width:100%;accent-color:#00785d}.recordMC h2{font-size:30px;margin:12px 0}
-.recordMC>a{display:block;padding:17px 0;border-top:1px solid #ced8d4}.recordMC span{display:block;font-size:15px;color:#455658;margin-top:5px}
-@media(max-width:1023px){.slide-buttons{bottom:125px}.slide~.absolute{bottom:102px}.slide-inner{padding-bottom:140px}.slide-text-content h1{margin-bottom:12px}.slide-text-content div{margin-top:10px}}
-@media(max-width:760px){.featureMC,.pathbox,.splitMC{grid-template-columns:1fr}.featureMC,.projectsMC{padding-inline:18px}.splitMC img{max-height:265px}.optiongrid button{font-size:14px;padding:12px 6px}.pathpick h3{font-size:19px}.actionsMC{gap:12px}.armMC>div{padding:14px}.slide-inner{padding-inline:12px}.slide-content p{font-size:14px}.slide-content h1{font-size:29px}}
-@media print{body:has(.recordMC) :is(header,footer,nav,.bottom,.actionsMC,.recordMC+*,.journey>a,.recordMC>p:last-child){display:none!important}body:has(.recordMC) main{padding:0}.recordMC{border:2px solid #132528;break-inside:avoid}}
-
-
-.splitMC img[src$="arena.jpg"]{aspect-ratio:16/9;object-position:center}
-.pathlead button{margin-top:0}
-@media(max-width:760px){.pathbox{gap:12px}.pathlead p{margin:6px 0}.pathlead button{padding:5px 0}}
+@media(max-width:760px){.armMC>div{padding:14px}}
+.lab .armMC{max-width:560px;margin:20px auto}

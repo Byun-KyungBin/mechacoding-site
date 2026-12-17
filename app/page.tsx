@@ -1,16 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Arm from './Arm'
 import Link from 'next/link';
 
 const slides = [
   {
-    bg: "linear-gradient(rgba(0,0,0,0.52), rgba(0,0,0,0.79)), url('/images/studio.jpg')",
+    bg: "linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&h=1080&fit=crop')",
     label: 'Robotics · Software · AI',
     title: '생각을 현실로 만드는 힘',
     desc: '학생이 직접 만들고, 실험하고, 문제를 해결하며 성장하는 프로젝트 기반 교육',
-    sub: ['5세~고3 맞춤 교육', 'VEX Robotics · Python · Arduino · AI', '체험수업 및 레벨진단 운영'],
+    sub: ['5세~고3 · Pre-K–Grade 12', 'VEX Robotics · Python · Arduino · AI', '체험수업 및 레벨진단 운영'],
   },
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&h=1080&fit=crop')",
@@ -47,7 +46,7 @@ export default function HomePage() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      if (!document.activeElement?.closest('.slide')) setCurrent(prev => (prev + 1) % slides.length);
+      setCurrent(prev => (prev + 1) % slides.length);
     }, 6000);
     return () => clearInterval(timer);
   }, []);
@@ -55,24 +54,24 @@ export default function HomePage() {
   return (
     <>
       {/* Hero Slider */}
-      <div className="relative overflow-hidden bg-black" style={{ minHeight: '510px', height: 'calc(94svh - 80px)' }}>
+      <div className="relative overflow-hidden bg-black" style={{ height: 'calc(100vh - 80px)' }}>
         {slides.map((slide, i) => (
           <div
-            aria-hidden={i!==current} key={i}
+            key={i}
             className={`slide ${i === current ? 'active' : ''}`}
             style={{ backgroundImage: slide.bg }}
           >
             <div className="slide-inner">
               <div className="slide-content slide-text-content">
-                <p className="text-white/80 text-sm uppercase tracking-[0.3em] mb-4">{slide.label}</p>
+                <p className="text-white/50 text-sm uppercase tracking-[0.3em] mb-4">{slide.label}</p>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight whitespace-pre-line">
                   {slide.title}
                 </h1>
-                <p className="text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mx-auto font-light leading-relaxed px-4">
+                <p className="text-base sm:text-lg md:text-xl text-white/60 max-w-2xl mx-auto font-light leading-relaxed px-4">
                   {slide.desc}
                 </p>
                 {slide.sub.length > 0 && (
-                  <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/80">
+                  <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/40">
                     {slide.sub.map((s, j) => (
                       <span key={j}>{s}</span>
                     ))}
@@ -81,8 +80,8 @@ export default function HomePage() {
               </div>
             </div>
             <div className="slide-buttons">
-              <Link href="/programs#finder" className="hero-cta-btn hero-cta-btn--white">
-                우리 아이 과정 찾기
+              <Link href="/contact" className="hero-cta-btn hero-cta-btn--white">
+                체험수업 및 레벨진단 신청
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
               </Link>
             </div>
@@ -93,23 +92,23 @@ export default function HomePage() {
           {slides.map((_, i) => (
             <button
               key={i}
-              aria-label={(i+1)+"번째 소개"} onClick={() => setCurrent(i)}
+              onClick={() => setCurrent(i)}
               className={`slider-dot w-8 h-1 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/30'}`}
             />
           ))}
         </div>
       </div>
 
-      <section className="featureMC"><div><small>ROBOTICS LAB　 /　 01</small><h2>로봇팔을 움직여 보세요</h2><p>받침을 돌리고 어깨를 들어 보세요. 같은 집게도 두 관절의 각도에 따라 닿는 곳이 달라집니다.</p><div className="actionsMC"><a className="ink" href="/robotics-lab">연령별 미션 72개　→</a><a href="/projects">프로젝트 둘러보기　↗</a></div></div><Arm/></section>
       {/* Why MechaCoding */}
       <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Why MechaCoding</p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 leading-tight">
-            <span className="block">문제를 발견하고</span>
-            <span className="block">스스로 답을 찾는 힘</span>
+            <span className="block">우리가 가르치고 싶은 것은</span>
+            <span className="block">로봇이 아닙니다</span>
           </h2>
           <p className="text-base sm:text-lg text-gray-500 leading-relaxed mb-6">
+            중요한 것은 로봇 자체가 아닙니다.<br className="hidden sm:inline" />
             문제를 발견하고, 해결책을 고민하고, 직접 만들고, 실패를 개선하며, 끝까지 완성하는 경험입니다.
           </p>
           <p className="text-base sm:text-lg text-gray-500 leading-relaxed">
@@ -144,10 +143,10 @@ export default function HomePage() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { img: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=800&fit=crop', badge: 'bg-green-500', badgeText: '입문', age: '5~7세', label: 'DISCOVERY', title: '로보틱스 · 코딩 입문', desc: '블록코딩과 기초 로봇 제작으로 만들기의 즐거움을 경험합니다.', color: 'text-green-400' },
-            { img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=800&fit=crop', badge: 'bg-blue-600', badgeText: '기초', age: '초1~초3', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: '로봇 설계와 센서 활용, 기초 프로그래밍으로 스스로 만들고 완성하는 경험을 쌓습니다.', color: 'text-blue-400' },
-            { img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=800&fit=crop', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: 'VEX IQ로 협업과 문제해결 능력을 키우고 대회에 참가합니다.', color: 'text-red-400' },
-            { img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=800&fit=crop', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: 'Python, AI 활용, 데이터 분석으로 소프트웨어 역량을 강화합니다.', color: 'text-purple-400' },
+            { img: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=800&fit=crop', badge: 'bg-green-500', badgeText: '입문', age: '5~7세 · Pre-K–K', label: 'DISCOVERY', title: '로보틱스 · 코딩 입문', desc: '블록코딩과 기초 로봇 제작으로 만들기의 즐거움을 경험합니다.', color: 'text-green-400' },
+            { img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=800&fit=crop', badge: 'bg-blue-600', badgeText: '기초', age: '초1~초3 · Grades 1–3', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: '로봇 설계와 센서 활용, 기초 프로그래밍으로 스스로 만들고 완성하는 경험을 쌓습니다.', color: 'text-blue-400' },
+            { img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=800&fit=crop', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3 · Grades 1–9', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: 'VEX IQ로 협업과 문제해결 능력을 키우고 대회에 참가합니다.', color: 'text-red-400' },
+            { img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=800&fit=crop', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: 'Python, AI 활용, 데이터 분석으로 소프트웨어 역량을 강화합니다.', color: 'text-purple-400' },
           ].map((card, i) => (
             <div key={i} className="course-card aspect-[3/4]">
               <img src={card.img} className="w-full h-full object-cover" alt={card.title} />
@@ -159,7 +158,7 @@ export default function HomePage() {
                 <h3 className="text-lg font-bold mb-1">{card.title}</h3>
                 <div className="course-desc">
                   <p className="text-sm text-white/70 leading-relaxed">{card.desc}</p>
-                  <Link href={"/programs#stage-"+[1,2,3,5][i]} className={`mt-3 ${card.color} text-sm font-medium flex items-center gap-1`}>
+                  <Link href="/programs" className={`mt-3 ${card.color} text-sm font-medium flex items-center gap-1`}>
                     자세히 보기 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
                   </Link>
                 </div>
@@ -172,6 +171,40 @@ export default function HomePage() {
             전체 커리큘럼 보기
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
           </Link>
+        </div>
+      </div>
+
+      {/* Recommended Path */}
+      <div className="bg-gray-50">
+        <div className="max-w-4xl mx-auto px-6 py-20 lg:py-28">
+          <div className="text-center mb-16">
+            <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Recommended Path</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">내 아이는 어떤 과정을<br className="hidden sm:inline" />선택하면 될까요?</h2>
+          </div>
+          <div className="relative pl-4">
+            {[
+              { age: '5~7세 · Pre-K–K', title: 'Discovery', desc: '로보틱스 · 코딩 입문' },
+              { age: '초1~초3 · Grades 1–3', title: 'Foundation', desc: '로보틱스 · 코딩 기초' },
+              { age: '초4~초6 · Grades 4–6', title: 'Foundation + VEX IQ', desc: '기초 심화 + 대회 준비' },
+              { age: '초5~중3 · Grades 5–9', title: 'VEX IQ Competition', desc: 'VEX IQ 대회 트레이닝' },
+              { age: '중1~고3 · Grades 7–12', title: 'VEX V5 Competition', desc: 'VEX V5 고급 대회 트레이닝' },
+              { age: '초5~고3 · Grades 5–12', title: 'Software & AI', desc: 'Python · AI · 알고리즘' },
+              { age: '중1~고3 · Grades 7–12', title: 'Future Ready', desc: '포트폴리오 · 입시 준비' },
+            ].map((item, i, arr) => (
+              <div key={i} className="path-card">
+                {i < arr.length - 1 && <div className="path-connector" />}
+                <span className="path-age">{item.age}</span>
+                <h3 className="text-lg font-bold mb-1">{item.title}</h3>
+                <p className="text-sm text-gray-500">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <Link href="/contact" className="hero-cta-btn hero-cta-btn--black">
+              체험수업 및 레벨진단 신청
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </Link>
+          </div>
         </div>
       </div>
 

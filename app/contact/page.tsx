@@ -1,11 +1,10 @@
-import {Consult} from '../Path'
 export default function ContactPage() {
   return (
     <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
       <div className="mb-12">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">캠퍼스별 수강 상담</h1>
         <p className="text-black/50 text-base sm:text-lg">아이의 나이와 관심사, 만들어 본 것이 있다면 함께 알려주세요. 처음이라도 괜찮습니다.</p>
-        <Consult/><div className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-8">
+        <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-8">
           <div className="grid gap-2 sm:grid-cols-2 text-center font-semibold text-sm">
             <a className="rounded-xl bg-black px-2 py-4 text-white hover:bg-gray-800" href="tel:031-895-5774">광교 전화 · 031-895-5774</a>
             <a href="https://talk.naver.com/WDB4QP1" target="_blank" rel="noopener noreferrer" className="rounded-xl flex px-2 py-3 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2"><span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>광교 네이버 톡톡</a>
@@ -87,7 +86,7 @@ export default function ContactPage() {
       <div className="mt-16 bg-gray-50 rounded-2xl p-8 lg:p-12 text-center">
         <h3 className="text-xl sm:text-2xl font-bold mb-3">어떤 수업이 맞을지 모르겠다면?</h3>
         <p className="text-gray-500 mb-2 text-sm sm:text-base">상담을 통해 자녀의 나이, 경험, 목표에 맞는 프로그램을 안내해 드립니다.</p>
-        <p className="text-gray-400 text-sm mb-8">5세부터 고3까지 모든 연령대의 학생을 위한 맞춤 프로그램이 준비되어 있습니다.</p>
+        <p className="text-gray-400 text-sm mb-8">5세부터 고3까지 (Pre-K–Grade 12) 모든 연령대의 학생을 위한 맞춤 프로그램이 준비되어 있습니다.</p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a href="tel:031-895-5774" className="inline-flex items-center gap-3 bg-gray-900 text-white px-8 py-4 rounded-full font-medium hover:bg-gray-800 transition-colors w-full sm:w-auto justify-center">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
