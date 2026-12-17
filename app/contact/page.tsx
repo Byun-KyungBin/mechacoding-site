@@ -7,11 +7,11 @@ export default function ContactPage() {
         <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-8">
           <div className="grid gap-2 sm:grid-cols-2 text-center font-semibold text-sm">
             <a className="rounded-xl bg-black px-2 py-4 text-white hover:bg-gray-800" href="tel:031-895-5774">광교 전화 · 031-895-5774</a>
-            <a href="https://talk.naver.com/WDB4QP1" target="_blank" rel="noopener noreferrer" className="rounded-xl bg-emerald-800 px-2 py-4 text-white hover:bg-emerald-900">광교 네이버 톡톡</a>
+            <a href="https://talk.naver.com/WDB4QP1" target="_blank" rel="noopener noreferrer" className="rounded-xl flex px-2 py-3 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2"><span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>광교 네이버 톡톡</a>
           </div>
           <div className="grid gap-2 sm:grid-cols-2 text-center font-semibold text-sm">
             <a className="rounded-xl bg-black px-2 py-4 text-white hover:bg-gray-800" href="tel:031-292-2697">호매실 전화 · 031-292-2697</a>
-            <a href="https://talk.naver.com/W4AS88" target="_blank" rel="noopener noreferrer" className="rounded-xl bg-emerald-800 px-2 py-4 text-white hover:bg-emerald-900">호매실 네이버 톡톡</a>
+            <a href="https://talk.naver.com/W4AS88" target="_blank" rel="noopener noreferrer" className="rounded-xl flex px-2 py-3 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2"><span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>호매실 네이버 톡톡</a>
           </div>
         </div>
       </div>
