@@ -15,7 +15,7 @@ export default function ProgramsPage() {
     <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
       <div className="mb-12">
         <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Programs</p>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">7단계 성장 로드맵</h2>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">7단계 성장 로드맵</h1>
         <p className="text-black/50 text-base sm:text-lg">5세부터 고3까지, 단계별 맞춤 로보틱스 & 소프트웨어 교육</p>
       </div>
 

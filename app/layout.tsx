@@ -3,10 +3,10 @@ import "./globals.css";
 import ClientLayout from "./ClientLayout";
 
 const siteTitle =
-  "메카코딩학원 | 수원 로봇코딩·AI·VEX Robotics 전문교육";
+  "메카코딩학원 | 수원 광교·호매실 로봇코딩·AI 교육";
 
 const siteDescription =
-  "5세~고등학생 대상 로봇코딩·AI·Python 교육. VEX Robotics 대회준비반 운영. 광교·호매실 캠퍼스.";
+  "수원 광교·호매실에서 5세부터 고등학생까지 직접 로봇을 설계하고 코딩합니다. 원장 지도 아래 진행하는 Python·AI 프로젝트와 로봇대회 준비 과정을 살펴보세요.";
 
 const siteUrl = "https://www.mechacoding.kr";
 

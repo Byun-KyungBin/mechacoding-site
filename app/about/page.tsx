@@ -5,7 +5,7 @@ export default function AboutPage() {
     <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
       <div className="mb-12">
         <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">About</p>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">메카코딩을 소개합니다</h2>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">메카코딩을 소개합니다</h1>
         <p className="text-black/50 text-base sm:text-lg">결과로 증명하는 로보틱스 & 소프트웨어 교육</p>
       </div>
 
