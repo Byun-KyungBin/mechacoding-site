@@ -8,4 +8,7 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
 };
-module.exports = nextConfig;
+module.exports = phase => {
+  if (phase === 'phase-development-server' || phase === 'phase-production-build') require('./i18n/build.cjs')
+  return nextConfig
+};

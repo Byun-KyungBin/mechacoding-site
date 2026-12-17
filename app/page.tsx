@@ -45,8 +45,9 @@ export default function HomePage() {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const timer = setInterval(() => {
-      setCurrent(prev => (prev + 1) % slides.length);
+      if(!document.activeElement?.closest(".slide"))setCurrent(prev => (prev + 1) % slides.length);
     }, 6000);
     return () => clearInterval(timer);
   }, []);
@@ -57,7 +58,7 @@ export default function HomePage() {
       <div className="relative overflow-hidden bg-black" style={{ height: 'calc(100vh - var(--site-header))' }}>
         {slides.map((slide, i) => (
           <div
-            key={i}
+            aria-hidden={i!==current} key={i}
             className={`slide ${i === current ? 'active' : ''}`}
             style={{ backgroundImage: slide.bg }}
           >
@@ -92,7 +93,7 @@ export default function HomePage() {
           {slides.map((_, i) => (
             <button
               key={i}
-              onClick={() => setCurrent(i)}
+              aria-label={"Slide "+(i+1)} aria-pressed={i===current} onClick={() => setCurrent(i)}
               className={`slider-dot w-8 h-1 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/30'}`}
             />
           ))}
@@ -294,16 +295,16 @@ function FaqSection() {
     <div>
       {faqs.map((faq, i) => (
         <div key={i} className="faq-item">
-          <div
-            className="faq-question flex items-center justify-between py-5 text-gray-600"
+          <button
+            aria-expanded={open===i} className="faq-question flex items-center justify-between py-5 text-gray-600"
             onClick={() => setOpen(open === i ? null : i)}
           >
             <span className="font-medium pr-4">{faq.q}</span>
             <svg className={`faq-icon w-5 h-5 flex-shrink-0 ${open === i ? 'open' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7"/>
             </svg>
-          </div>
-          <div className={`faq-answer ${open === i ? 'open' : ''}`}>
+          </button>
+          <div aria-hidden={open!==i} className={`faq-answer ${open === i ? 'open' : ''}`}>
             <p className="text-gray-500 text-sm leading-relaxed">{faq.a}</p>
           </div>
         </div>

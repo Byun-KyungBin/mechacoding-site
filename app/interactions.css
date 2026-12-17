@@ -1,0 +1,65 @@
+.languageMC{display:flex;gap:0;align-items:center;justify-content:center;color:#727272;min-height:44px;font:600 12px/1 Inter,Arial,sans-serif}
+.languageMC button{min-width:30px;height:44px}.languageMC [aria-pressed=true]{color:#101010;font-weight:800}.languageMC i{width:1px;height:10px;background:#ccc}
+@media(min-width:1024px){.languageMC{margin-left:30px}.campusMobile{display:none}}
+@media(max-width:370px){.languageMC{font-size:11px;gap:0}}
+.campusMobile{height:calc(56px + env(safe-area-inset-bottom))}
+.campusMobile nav{position:fixed;inset:auto 0 0;display:flex;background:#101111;color:white;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+.campusMobile nav button{width:50%;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;height:56px}
+.campusMobile nav button+button:before{position:absolute;content:'';left:50%;width:1px;height:21px;background:#ffffff44}
+.campusMobile nav span{color:#aaa;transform:translateY(3px);font-size:16px}
+.campusMobile dialog{position:fixed;inset:auto 0 0;margin:0 auto;background:white;color:#101818;max-width:580px;width:100%;max-height:90dvh;border-radius:24px 24px 0 0;overscroll-behavior:contain}
+.campusMobile dialog::backdrop{background:rgb(0 12 16 / .48)}
+.campusMobile section{padding:30px 24px calc(16px + env(safe-area-inset-bottom))}
+.campusMobile small{letter-spacing:2px;font-size:11px;color:#586562;font-weight:700}
+.campusMobile h2{margin:6px 0;font-size:25px;font-weight:750}
+.campusMobile p{font-size:14px;color:#535f63;margin-bottom:25px;word-break:keep-all}
+.campusMobile a,.campusMobile a span{display:flex;align-items:center;gap:9px}
+.campusMobile a{border-top:1px solid #e8e8e8;height:58px;justify-content:space-between;font-size:16px;font-weight:600}
+.closeSheet{position:absolute;top:16px;right:15px;width:44px;height:44px;font-size:28px}
+body:has(.campusMobile dialog[open]){overflow:hidden}
+@media(max-width:1023px){body:has(.mobile-menu.open){overflow:hidden}}
+.mobile-menu:not(.open){visibility:hidden;transition:transform .32s,visibility 0s .32s}
+.slide:not(.active){pointer-events:none;visibility:hidden;transition:opacity 1.2s, visibility 0s 1.2s}
+.slide.active{z-index:1}.slide~.absolute{z-index:2}
+body :is(button,a,summary,select,input):focus-visible{outline:3px solid #299681;outline-offset:3px}
+.faq-question{text-align:left;width:100%;gap:12px}
+body .faq-answer.open{max-height:560px}
+main[lang=en] :is(h1,h2,h3,p,.tools,.jrow,.journey button,.lab button){word-break:normal;overflow-wrap:anywhere}
+main[lang=en] .journey .won{overflow:auto}
+main[lang=en] .lab .readout{flex-wrap:wrap}
+main[lang=en] .course-card .course-info{padding:16px}
+@media(max-width:1023px){
+ .slide-buttons{bottom:102px}.slide~.absolute{bottom:76px}
+ .slide-inner{padding-bottom:118px}
+ .slide-text-content h1{margin-bottom:12px}
+ .slide-text-content div{margin-top:10px}
+ .slide-text-content p{font-size:14px}
+ .slide-text-content .text-white\/40{color:#ddd}
+ .slide-text-content .text-white\/60{color:#eee}
+ main:has(.slide)>div:first-child{min-height:530px}
+ .slide-buttons a{max-width:min(100%,300px);white-space:normal;line-height:1.3}
+ html:lang(en) .campusMobile nav button{font-size:13px;gap:6px}
+}
+@media(max-width:600px){
+ main[lang=en] .slide-text-content h1{font-size:clamp(25px,7.2vw,32px)}
+ main[lang=en] .slide-text-content p{padding-inline:0}
+ main[lang=en] .course-card h3{font-size:16px}
+ main[lang=en] .journey .cards{gap:8px}
+ main[lang=en] .journey .cards h2{font-size:17px}
+ main[lang=en] .journey .ages a{font-size:12px}
+ main[lang=en] .journey .keys button{font-size:14px;padding:10px 8px}
+ main[lang=en] .journey .progress button{font-size:12px}
+ main[lang=en] .lab .modules a{font-size:12px;padding:7px 2px}
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .campusMobile dialog[open]{animation:sheetUp .28s cubic-bezier(.22,.8,.3,1)}
+ .campusMobile dialog.leaving{animation:sheetUp .17s ease-in reverse both}
+
+ .campusMobile :is(button,a),.languageMC,.stage-card,.faq-question,.mobile-menu a,footer a{transition:background-color .2s,color .2s,transform .2s}
+ .campusMobile nav button:active{background:#333}
+ .campusMobile a:active{background:#f3f6f5}
+ :is(.languageMC,.hero-cta-btn,.mobile-menu a,.campusMobile a,.faq-question):active{transform:scale(.98)}
+ @media(hover:hover){.stage-card:hover{transform:translateY(-3px)}.campusMobile a:hover{background:#f3f6f5}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::after,*::before{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
