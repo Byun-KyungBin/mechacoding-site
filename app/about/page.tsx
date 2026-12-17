@@ -64,12 +64,12 @@ export default function AboutPage() {
       {/* Philosophy */}
       <section id="philosophy" className="mb-20 break-keep scroll-mt-24">
         <h3 className="text-2xl font-bold mb-3 text-center">원장의 교육 철학</h3>
-        <p className="text-gray-600 leading-relaxed mb-8 text-center [text-wrap:balance]">로봇과 코딩은 도구입니다. 제가 가르치고 싶은 것은 스스로 공부하는 습관입니다.</p>
+        <p className="text-gray-600 leading-relaxed mb-8 text-center [text-wrap:balance]">우리는 학생의 로봇을 대신 만들어 주지 않습니다.</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { title: "막힌 곳부터 찾습니다", desc: "“선생님, 안 돼요.” 그럴 때 저는 묻습니다. “어디까지는 네가 생각한 대로 움직였니?” 그 지점부터 함께 살펴봅니다." },
-            { title: "실패한 실험도 적습니다", desc: "“실패”라고만 쓰면 다음 시간에 또 처음부터 시작해야 합니다. 바꾼 값과 실제 결과를 나란히 적으면 다음에 확인할 것이 보입니다." },
-            { title: "자기 말로 설명합니다", desc: "로봇이 정확히 멈춰도 한 가지 더 묻습니다. “속도를 높이면 어디서 멈추라는 명령을 내려야 할까?” 답을 듣고 다시 달려 봅니다." },
+            { title: "직접 만듭니다", desc: "원리는 제가 설명합니다. 부품을 조립하고 코드를 작성하고 고치는 일은 학생이 합니다." },
+            { title: "기록을 남깁니다", desc: "지난번과 같은 문제가 생기면 공책부터 펼칩니다. 무엇을 바꿨고 결과가 어땠는지 확인합니다." },
+            { title: "이유를 설명합니다", desc: "로봇이 움직여도 수업은 끝나지 않습니다. 학생은 직접 작성한 코드가 왜 그렇게 작동하는지 설명합니다." },
           ].map((item, i) => (
             <div key={i} className="why-card [text-wrap:pretty]">
               <h4 className="text-lg font-bold mb-3">{item.title}</h4>
@@ -78,25 +78,26 @@ export default function AboutPage() {
           ))}
         </div>
         <article className="max-w-2xl mx-auto [text-wrap:pretty] [overflow-wrap:anywhere]">
-          <h4 className="text-xl sm:text-2xl font-bold leading-snug mb-5 mt-12 sm:mt-16 [text-wrap:balance]">“이제 재미없어.” 그다음에 어떤 질문을 건네시나요?</h4>
-          <p className="text-gray-700 leading-[1.85] mb-4">처음엔 로봇을 움직이는 것만으로도 신이 납니다. 그런데 선 앞에 정확히 멈추는 과제가 주어지면 이야기가 달라집니다. 어제는 잘되던 로봇이 오늘은 자꾸 선을 넘습니다.</p>
-          <p className="text-gray-700 leading-[1.85] mb-4">이때 아이가 “재미없어”라고 말하면, 저는 그 말 뒤에 어떤 일이 있었는지부터 듣고 싶습니다.</p>
-          <blockquote className="border-l-4 border-black pl-4 sm:pl-6 my-6 text-lg font-semibold leading-relaxed [text-wrap:balance]">“언제부터 그랬어? 그때 뭘 해 보려고 했는데?”</blockquote>
-          <p className="text-gray-700 leading-[1.85] mb-4">로봇에 대한 관심이 달라진 아이와, 꼭 해내고 싶은데 같은 자리에서 몇 번이나 막힌 아이가 똑같은 말을 할 수 있습니다. 어른이 먼저 결론을 내리면 그 차이를 놓치기 쉽습니다.</p>
-          <h4 className="text-xl sm:text-2xl font-bold leading-snug mb-5 mt-12 sm:mt-16 [text-wrap:balance]">기다려 주는 동안, 선생님은 무엇을 할까요?</h4>
-          <p className="text-gray-700 leading-[1.85] mb-4">제가 코드를 몇 줄 고치면 로봇은 금방 멈출지도 모릅니다. 그런데 다음 주에 바퀴가 바뀌면, 아이는 또 저를 불러야 합니다.</p>
-          <p className="text-gray-700 leading-[1.85] mb-4">그래서 먼저 공책을 펼칩니다. 예를 들어 ‘실패’라고 적은 옆에 ‘같은 속도로 세 번 주행. 정지선을 각각 3cm, 5cm, 4cm 지나침’이라고 써 봅니다.</p>
-          <blockquote className="border-l-4 border-black pl-4 sm:pl-6 my-6 text-lg font-semibold leading-relaxed [text-wrap:balance]">“세 번 다 선을 넘었네. 다음엔 무엇을 하나 바꿔 볼까?”</blockquote>
-          <p className="text-gray-700 leading-[1.85] mb-4">필요한 원리는 제가 설명합니다. 과제가 너무 크면 작은 단계로 나눕니다. 그러고 나서 어떤 값을 바꾸고 무엇을 확인할지는 학생이 직접 정하도록 기다립니다.</p>
-          <p className="text-gray-700 leading-[1.85] mb-4">수학 문제를 틀렸을 때도 마찬가지입니다. 풀이의 어느 줄부터 생각이 어긋났는지 찾아 표시해 두면, 다음 공부를 어디서 시작할지 스스로 알 수 있습니다.</p>
-          <h4 className="text-xl sm:text-2xl font-bold leading-snug mb-5 mt-12 sm:mt-16 [text-wrap:balance]">그만두는 순간에도 아이는 무언가를 배웁니다.</h4>
-          <p className="text-gray-700 leading-[1.85] mb-4">어려워질 때마다 어른이 먼저 “그럼 그만하자”고 말한다면, 아이는 막힌 문제를 조금 다르게 풀어 볼 기회를 몇 번이나 가질 수 있을까요?</p>
-          <p className="text-gray-700 leading-[1.85] mb-4">반대로 수업이 버거운 이유를 듣지 않고 끝까지 하라고만 한다면, 다음에도 아이가 힘들다고 솔직하게 말해 줄까요?</p>
-          <p className="text-gray-700 leading-[1.85] mb-4">수업 방식이 맞지 않으면 제가 먼저 바꾸겠습니다. 충분히 이야기한 뒤 그만두기로 했다면, 마무리하는 과정에도 아이가 참여했으면 합니다.</p>
-          <p className="text-gray-700 leading-[1.85] mb-4">특히 대회를 준비하는 팀에서는 한 학생이 만든 코드에 다른 학생의 설계가 맞물려 있습니다. 그동안 해 본 방법과 아직 풀지 못한 문제를 적어 팀원에게 직접 설명하는 일도 책임을 배우는 기회입니다.</p>
-          <h4 className="text-xl sm:text-2xl font-bold leading-snug mb-5 mt-12 sm:mt-16 [text-wrap:balance]">오늘 수업이 끝나면, 이렇게 물어봐 주세요.</h4>
-          <blockquote className="border-l-4 border-black pl-4 sm:pl-6 my-6 text-lg font-semibold leading-relaxed [text-wrap:balance]">“오늘 네가 직접 바꿔 본 건 뭐야? 그랬더니 어떻게 됐어?”</blockquote>
-          <p className="text-gray-700 leading-[1.85] mb-4">아직 로봇이 선을 넘더라도, 아이가 공책을 펴고 “다음엔 이렇게 해 보려고”라고 말할 수 있다면 저는 그날의 수업에 분명히 남은 것이 있다고 생각합니다.</p>
+          <h4 className="text-xl sm:text-2xl font-bold leading-snug mb-5 mt-12 sm:mt-16 [text-wrap:balance]">“재미없어”라는 말만 듣고 그만두기로 결정하지 마세요.</h4>
+          <p className="text-gray-700 leading-[1.85] mb-4">로봇을 처음 움직인 날은 신이 납니다. 그런데 정해진 선에 멈추는 연습을 열 번씩 반복하는 날도 있습니다. 모든 수업이 재미있을 수는 없습니다.</p>
+          <p className="text-gray-700 leading-[1.85] mb-4">아이가 재미없다고 하면 먼저 물어봐 주세요.</p>
+          <blockquote className="border-l-4 border-black pl-4 sm:pl-6 my-6 text-lg font-semibold leading-relaxed [text-wrap:balance]">“뭘 해 보려고 했어? 어디서부터 잘 안 됐어?”</blockquote>
+          <p className="text-gray-700 leading-[1.85] mb-4">흥미가 달라졌다면 다른 관심사를 함께 살펴보세요. 해내고 싶은데 자꾸 실패해서 지쳤다면, 어른이 먼저 도울 일은 아이가 다시 해볼 수 있도록 과제를 줄여 주는 겁니다.</p>
+          <h4 className="text-xl sm:text-2xl font-bold leading-snug mb-5 mt-12 sm:mt-16 [text-wrap:balance]">제가 답을 고쳐 주면, 다음에도 제가 필요합니다.</h4>
+          <p className="text-gray-700 leading-[1.85] mb-4">로봇이 정지선을 넘었습니다. 제가 숫자 하나를 고치면 금방 해결될 수도 있습니다. 하지만 다음에 속도가 달라지면 학생은 또 저를 찾게 됩니다.</p>
+          <p className="text-gray-700 leading-[1.85] mb-4">그래서 저는 정지 명령을 내려도 로봇이 조금 더 움직이는 이유를 설명합니다. 그다음에는 학생이 직접 거리를 재고 공책에 적습니다.</p>
+          <blockquote className="border-l-4 border-black pl-4 sm:pl-6 my-6 text-lg font-semibold leading-relaxed [text-wrap:balance]">“세 번 모두 선을 넘었다. 3cm, 5cm, 4cm. 다음에는 속도는 그대로 두고 지금보다 4cm 일찍 정지 명령을 내려 보자.”</blockquote>
+          <p className="text-gray-700 leading-[1.85] mb-4">4cm는 학생이 세운 예상입니다. 맞는지는 다시 달려 봐야 압니다. 예상과 다르면 그 차이를 적고 다음 시도를 정합니다.</p>
+          <p className="text-gray-700 leading-[1.85] mb-4">수학도 마찬가지입니다. 틀린 문제 옆에 정답만 적으면 다음에 어디를 고쳐야 할지 모릅니다. 내 풀이에서 처음 틀린 줄을 찾고, 그 이유를 적고, 다시 풀어 봐야 합니다.</p>
+          <h4 className="text-xl sm:text-2xl font-bold leading-snug mb-5 mt-12 sm:mt-16 [text-wrap:balance]">그만두는 순간에도 아이는 배웁니다.</h4>
+          <p className="text-gray-700 leading-[1.85] mb-4">제가 걱정하는 건 학원 한 곳을 그만두는 일이 아닙니다. 어려워질 때마다 어른이 먼저 “그럼 그만하자”고 결정해 주는 일이 반복되는 겁니다.</p>
+          <p className="text-gray-700 leading-[1.85] mb-4">그럴 때마다 아이는 방법을 바꿔 다시 시도하거나, 필요한 도움을 구하거나, 자기 결정을 직접 설명할 기회를 잃습니다.</p>
+          <p className="text-gray-700 leading-[1.85] mb-4">수업 방식이 맞지 않으면 제가 먼저 바꾸겠습니다. 그래도 그만두는 게 옳다면, 마무리까지 아이와 함께해 주세요.</p>
+          <p className="text-gray-700 leading-[1.85] mb-4">대회를 준비하던 팀에서 빠지면 남은 친구들이 그 역할을 나눠 맡아야 합니다. 가능한 범위에서 학생이 직접 팀원에게 알리고, 완성한 코드와 아직 해결하지 못한 문제를 설명하도록 지도합니다.</p>
+          <h4 className="text-xl sm:text-2xl font-bold leading-snug mb-5 mt-12 sm:mt-16 [text-wrap:balance]">로봇과 코딩은 도구입니다.</h4>
+          <p className="text-gray-700 leading-[1.85] mb-4">“오늘 뭐 만들었어?”에 한마디만 더 보태 주세요.</p>
+          <blockquote className="border-l-4 border-black pl-4 sm:pl-6 my-6 text-lg font-semibold leading-relaxed [text-wrap:balance]">“잘 안 됐을 때 네가 직접 바꿔 본 건 뭐야?”</blockquote>
+          <p className="text-gray-700 leading-[1.85] mb-4">모르는 것을 적고, 막힌 이유를 찾고, 자기 힘으로 다시 풀어 보는 습관. 제가 학생들에게 가르치고 싶은 건 이렇게 스스로 공부하는 법입니다.</p>
           <footer className="mt-8 pt-5 border-t border-gray-200 text-right text-sm font-medium text-gray-600">변경빈 대표원장 · 메카코딩학원</footer>
         </article>
       </section>
