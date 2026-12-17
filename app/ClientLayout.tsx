@@ -11,6 +11,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   const navLinks = [
     { href: '/', label: 'HOME', page: 'main' },
     { href: '/programs', label: 'PROGRAMS', page: 'programs' },
+    { href: '/robotics-lab', label: 'ROBOTICS LAB', page: 'lab' },
     { href: '/about', label: 'ABOUT', page: 'about' },
     { href: '/contact', label: 'CONTACT', page: 'contact' },
   ];
@@ -20,7 +21,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       {/* Fixed Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/5 transition-all" style={{ height: '80px' }}>
         <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-          <button className="lg:hidden p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(true)}>
+          <button aria-label="메뉴 열기" className="lg:hidden p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(true)}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -46,11 +47,11 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       </header>
 
       {/* Mobile Menu */}
-      <div className={`mobile-menu fixed inset-0 z-50 bg-white lg:hidden ${mobileOpen ? 'open' : ''}`}>
+      <div aria-hidden={!mobileOpen} className={`mobile-menu overflow-y-auto fixed inset-0 z-50 bg-white lg:hidden ${mobileOpen ? 'open' : ''}`}>
         <div className="p-6">
           <div className="flex justify-between items-center mb-12">
             <img src="/images/MechaCoding-logo-black.png" alt="MechaCoding Academy" className="h-16 w-auto" />
-            <button className="p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(false)}>
+            <button aria-label="메뉴 닫기" className="p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(false)}>
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -100,13 +101,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                   <p className="text-white font-medium mb-1">광교 캠퍼스</p>
                   <p>수원시 영통구 에듀타운로 84, 3층</p>
                   <a href="tel:031-895-5774" className="text-red-500 font-bold hover:text-red-400 transition-colors">031-895-5774</a>
-                  <a href="https://talk.naver.com/WDB4QP1" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex rounded-lg px-3 py-2 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2"><span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>광교 네이버 톡톡</a>
+                  <a href="https://talk.naver.com/WDB4QP1" target="_blank" rel="noopener noreferrer" className="mt-2 flex w-fit items-center gap-1.5 text-[13px] text-gray-300 hover:text-white hover:underline"><img src="/images/naver-talk.png" width="17" height="17" alt="" />광교 네이버 톡톡</a>
                 </div>
                 <div>
                   <p className="text-white font-medium mb-1">호매실 캠퍼스</p>
                   <p>수원시 권선구 금곡로196번길 61, 3층</p>
                   <a href="tel:031-292-2697" className="text-red-500 font-bold hover:text-red-400 transition-colors">031-292-2697</a>
-                  <a href="https://talk.naver.com/W4AS88" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex rounded-lg px-3 py-2 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2"><span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>호매실 네이버 톡톡</a>
+                  <a href="https://talk.naver.com/W4AS88" target="_blank" rel="noopener noreferrer" className="mt-2 flex w-fit items-center gap-1.5 text-[13px] text-gray-300 hover:text-white hover:underline"><img src="/images/naver-talk.png" width="17" height="17" alt="" />호매실 네이버 톡톡</a>
                 </div>
               </div>
             </div>
@@ -128,7 +129,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         </div>
       </footer>
 
-      <div className="lg:hidden" style={{height:"calc(100px + env(safe-area-inset-bottom))"}} />
+{pathname !== '/robotics-lab' && <>      <div className="lg:hidden" style={{height:"calc(100px + env(safe-area-inset-bottom))"}} />
       <nav aria-label="캠퍼스별 상담" className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-black text-white grid grid-cols-2 gap-px text-sm font-bold text-center" style={{paddingBottom:"env(safe-area-inset-bottom)"}}>
         <div className="grid">
           <a className="py-3" href="tel:031-895-5774">광교 전화 상담</a>
@@ -138,7 +139,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
           <a className="py-3" href="tel:031-292-2697">호매실 전화 상담</a>
           <a href="https://talk.naver.com/W4AS88" target="_blank" rel="noopener noreferrer" className="flex py-2.5 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2"><span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>호매실 네이버 톡톡</a>
         </div>
-      </nav>
+      </nav></>}
     </>
   );
 }
