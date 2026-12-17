@@ -11,6 +11,49 @@ const siteDescription =
 
 const siteUrl = "https://www.mechacoding.kr";
 
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "메카코딩학원",
+  alternateName: "MechaCoding Academy",
+  url: siteUrl,
+  logo: `${siteUrl}/images/MechaCoding-logo-black.png`,
+  image: `${siteUrl}/images/og-image.png`,
+  description: siteDescription,
+  sameAs: [
+    "https://www.instagram.com/mecha_coding/",
+    "https://blog.naver.com/steamplus_suwon",
+  ],
+  department: [
+    {
+      "@type": "EducationalOrganization",
+      name: "메카코딩학원 광교 캠퍼스",
+      telephone: "+82-31-895-5774",
+      url: `${siteUrl}/contact`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "에듀타운로 84, 세븐스퀘어 3층 304호",
+        addressLocality: "수원시 영통구",
+        addressRegion: "경기도",
+        addressCountry: "KR",
+      },
+    },
+    {
+      "@type": "EducationalOrganization",
+      name: "메카코딩학원 호매실 캠퍼스",
+      telephone: "+82-31-292-2697",
+      url: `${siteUrl}/contact`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "금곡로196번길 61, 에스지프라자 3층 304호",
+        addressLocality: "수원시 권선구",
+        addressRegion: "경기도",
+        addressCountry: "KR",
+      },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   title: siteTitle,
 
@@ -80,9 +123,15 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/images/favicon.ico" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="preconnect" href="https://images.unsplash.com" />
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
         />
       </head>
 

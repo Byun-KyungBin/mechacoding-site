@@ -1,0 +1,21 @@
+import Link from 'next/link';
+
+export default function NotFound() {
+  return (
+    <div className="mx-auto max-w-2xl px-6 py-24 sm:py-32 text-center">
+      <p className="text-sm font-medium uppercase tracking-[0.3em] text-black/40">404</p>
+      <h1 className="mt-4 text-3xl sm:text-4xl font-bold break-keep">페이지를 찾을 수 없습니다</h1>
+      <p className="mt-4 text-gray-500 break-keep">
+        주소가 바뀌었거나 입력한 주소에 오타가 있을 수 있습니다.
+      </p>
+      <p className="mt-1 text-sm text-gray-400 break-keep">
+        This page could not be found. Please use the menu below.
+      </p>
+      <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <Link href="/" className="hero-cta-btn hero-cta-btn--black w-full sm:w-auto">홈으로</Link>
+        <Link href="/programs" className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-gray-300 px-8 py-4 text-sm font-medium hover:border-black transition-colors">교육과정 보기</Link>
+        <Link href="/contact" className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-gray-300 px-8 py-4 text-sm font-medium hover:border-black transition-colors">상담 문의</Link>
+      </div>
+    </div>
+  );
+}

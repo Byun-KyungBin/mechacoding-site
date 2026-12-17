@@ -5,35 +5,35 @@ import Link from 'next/link';
 
 const slides = [
   {
-    bg: "linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&h=1080&fit=crop')",
     label: 'Robotics · Software · AI',
     title: "우리는 학생의 로봇을\n대신 만들어주지 않습니다.",
     desc: "시간이 걸려도 원리는 함께 짚고, 설계와 조립은 학생이 직접 합니다.",
     sub: ['5세~고3 · Pre-K–Grade 12', 'VEX Robotics · Python · Arduino · AI', "체험 수업 · 레벨 진단"],
   },
   {
-    bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&h=1080&fit=crop')",
     label: 'Project-Based Learning',
     title: "어제는 못하던 것을\n오늘은 스스로 해냅니다.",
     desc: "어제는 선생님과 찾았던 오류를 오늘은 학생이 먼저 찾아 고칩니다.",
     sub: [],
   },
   {
-    bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1580584126903-c17d41830450?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1580584126903-c17d41830450?w=1920&h=1080&fit=crop')",
     label: 'VEX Robotics Competition',
     title: "실력만으로는\n좋은 팀원이 될 수 없습니다.",
     desc: "내가 맡은 코드를 팀원이 이해하고 이어서 고칠 수 있도록 설명합니다.",
     sub: [],
   },
   {
-    bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1920&h=1080&fit=crop')",
     label: 'Software & AI',
     title: "자신이 만든 것은 스스로\n설명할 수 있어야 합니다.",
     desc: "“왜 여기서 속도를 줄였니?” 코드가 작동한 뒤에 묻는 질문입니다.",
     sub: [],
   },
   {
-    bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&h=1080&fit=crop')",
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&h=1080&fit=crop')",
     label: 'Study Habits',
     title: "로봇과 코딩은 도구입니다.",
     desc: "우리가 가르치는 것은 공부하는 방법입니다.",
@@ -44,6 +44,12 @@ const slides = [
 export default function HomePage() {
   const [grade,setGrade] = useState(0);
   const [current, setCurrent] = useState(0);
+  const [ready, setReady] = useState<number[]>([0]);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(slides.map((_, i) => i)), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -61,21 +67,23 @@ export default function HomePage() {
           <div
             aria-hidden={i!==current} key={i}
             className={`slide ${i === current ? 'active' : ''}`}
-            style={{ backgroundImage: slide.bg }}
+            style={{ backgroundImage: ready.includes(i) ? slide.bg : 'linear-gradient(180deg, #0b1116 0%, #16202a 100%)' }}
           >
             <div className="slide-inner">
               <div className="slide-content slide-text-content w-full">
-                <p className="text-white/50 text-sm uppercase tracking-[0.3em] mb-4">{slide.label}</p>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight whitespace-pre-line break-keep">
+                <p className="text-white/75 text-xs sm:text-sm uppercase tracking-[0.3em] mb-4 [text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">{slide.label}</p>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-5 sm:mb-6 leading-tight whitespace-pre-line break-keep [text-shadow:0_3px_30px_rgba(0,0,0,0.5)]">
                   {slide.title}
                 </h1>
-                <p className="text-base sm:text-lg md:text-xl text-white/60 max-w-2xl mx-auto font-light leading-relaxed px-4 break-keep [text-wrap:balance]">
+                <p className="text-base sm:text-lg md:text-xl text-white/85 max-w-2xl mx-auto font-light leading-relaxed px-4 break-keep [text-wrap:balance] [text-shadow:0_1px_16px_rgba(0,0,0,0.6)]">
                   {slide.desc}
                 </p>
                 {slide.sub.length > 0 && (
-                  <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/40">
+                  <div className="mt-6 sm:mt-7 flex flex-wrap justify-center gap-2 sm:gap-2.5 text-[12px] sm:text-[13px] font-medium text-white/85">
                     {slide.sub.map((s, j) => (
-                      <span key={j}>{s}</span>
+                      <span key={j} className="rounded-full border border-white/25 bg-white/10 px-3 sm:px-3.5 py-1.5 leading-none backdrop-blur-[2px] [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
+                        {s}
+                      </span>
                     ))}
                   </div>
                 )}
@@ -90,13 +98,15 @@ export default function HomePage() {
           </div>
         ))}
         {/* Dots */}
-        <div className="absolute bottom-24 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2">
+        <div className="absolute bottom-24 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex items-center gap-1">
           {slides.map((_, i) => (
             <button
               key={i}
               aria-label={"Slide "+(i+1)} aria-pressed={i===current} onClick={() => setCurrent(i)}
-              className={`slider-dot w-8 h-1 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/30'}`}
-            />
+              className="p-2"
+            >
+              <span className={`block h-1 w-8 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/35'}`} />
+            </button>
           ))}
         </div>
       </div>
@@ -150,8 +160,8 @@ export default function HomePage() {
             { img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=800&fit=crop', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3 · Grades 1–9', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: "팀원과 역할을 나누고 경기 전략에 맞춰 로봇의 구조와 코드를 조정합니다.", color: 'text-red-400' },
             { img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=800&fit=crop', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: "로봇의 동작을 논리로 설계하고 AI가 작성한 코드를 직접 검증합니다.", color: 'text-purple-400' },
           ].map((card, i) => (
-            <div key={i} className="course-card aspect-[3/4]">
-              <img src={card.img} className="w-full h-full object-cover" alt={card.title} />
+            <Link key={i} href="/programs" className="course-card aspect-[3/4] block">
+              <img src={card.img} loading="lazy" decoding="async" className="w-full h-full object-cover" alt={card.title} />
               <div className={`level-badge ${card.badge} text-white`}>{card.badgeText}</div>
               <div className="age-badge">{card.age}</div>
               <div className="course-overlay" />
@@ -160,12 +170,12 @@ export default function HomePage() {
                 <h3 className="text-lg font-bold mb-1">{card.title}</h3>
                 <div className="course-desc">
                   <p className="text-sm text-white/70 leading-relaxed">{card.desc}</p>
-                  <Link href="/programs" className={`mt-3 ${card.color} text-sm font-medium flex items-center gap-1`}>
+                  <span className={`mt-3 ${card.color} text-sm font-medium flex items-center gap-1`}>
                     자세히 보기 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
-                  </Link>
+                  </span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
         <div className="text-center mt-12">

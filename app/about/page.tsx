@@ -12,7 +12,7 @@ export default function AboutPage() {
       {/* Director Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-20">
         <div>
-          <img src="/images/director.png" alt="변경빈 대표원장" className="director-photo" />
+          <img src="/images/director.jpg" alt="변경빈 대표원장" width={854} height={889} className="director-photo" />
         </div>
         <div className="flex flex-col justify-center">
           <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Director</p>
@@ -50,7 +50,7 @@ export default function AboutPage() {
         <div className="space-y-4">
           {[
             "지도팀 4년 연속 국가대표 선발",
-            '2023 - 2025 VEX Robotics World Championship (Dallas, Texas) 출전 및 지도',
+            '2023–2025 VEX Robotics World Championship (Dallas, Texas) 출전 및 지도',
             '2026 VEX Robotics World Championship (St. Louis, Missouri) 출전 및 지도',
             'VEX Robotics 한국 국가대표 선발전 다수 입상팀 배출',
           ].map((item, i) => (

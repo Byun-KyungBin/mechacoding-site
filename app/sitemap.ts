@@ -1,32 +1,33 @@
 import { MetadataRoute } from "next";
 
+const pages = ["", "/programs", "/robotics-lab", "/about", "/contact"];
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
   return [
-    ...["","/programs","/robotics-lab","/about","/contact"].map(p=>({url:"https://www.mechacoding.kr/en"+p, priority:0.8})),
-    {url:"https://www.mechacoding.kr/robotics-lab", changeFrequency:"monthly", priority:0.9},
-    {
-      url: "https://www.mechacoding.kr",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: "https://www.mechacoding.kr/about",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://www.mechacoding.kr/programs",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://www.mechacoding.kr/contact",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+    ...pages.map((p, i) => ({
+      url: "https://www.mechacoding.kr" + p,
+      lastModified,
+      changeFrequency: i === 0 ? ("weekly" as const) : ("monthly" as const),
+      priority: i === 0 ? 1 : p === "/robotics-lab" ? 0.9 : 0.8,
+      alternates: {
+        languages: {
+          ko: "https://www.mechacoding.kr" + p,
+          en: "https://www.mechacoding.kr/en" + p,
+        },
+      },
+    })),
+    ...pages.map(p => ({
+      url: "https://www.mechacoding.kr/en" + p,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: {
+        languages: {
+          ko: "https://www.mechacoding.kr" + p,
+          en: "https://www.mechacoding.kr/en" + p,
+        },
+      },
+    })),
   ];
 }
