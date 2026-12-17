@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Activity from './Activity'
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -12,6 +13,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     { href: '/', label: 'HOME', page: 'main' },
     { href: '/programs', label: 'PROGRAMS', page: 'programs' },
     { href: '/robotics-lab', label: 'ROBOTICS LAB', page: 'lab' },
+    { href: '/projects', label: 'PROJECTS', page: 'projects' },
     { href: '/about', label: 'ABOUT', page: 'about' },
     { href: '/contact', label: 'CONTACT', page: 'contact' },
   ];
@@ -47,7 +49,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       </header>
 
       {/* Mobile Menu */}
-      <div aria-hidden={!mobileOpen} className={`mobile-menu overflow-y-auto fixed inset-0 z-50 bg-white lg:hidden ${mobileOpen ? 'open' : ''}`}>
+      <div style={{visibility:mobileOpen?'visible':'hidden'}} aria-hidden={!mobileOpen} className={`mobile-menu overflow-y-auto fixed inset-0 z-50 bg-white lg:hidden ${mobileOpen ? 'open' : ''}`}>
         <div className="p-6">
           <div className="flex justify-between items-center mb-12">
             <img src="/images/MechaCoding-logo-black.png" alt="MechaCoding Academy" className="h-16 w-auto" />
@@ -127,7 +129,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
           </div>
         </div>
-      </footer>
+      <div className="max-w-7xl mx-auto px-6 pb-6"><Activity/></div></footer>
 
 {pathname !== '/robotics-lab' && <>      <div className="lg:hidden" style={{height:"calc(100px + env(safe-area-inset-bottom))"}} />
       <nav aria-label="캠퍼스별 상담" className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-black text-white grid grid-cols-2 gap-px text-sm font-bold text-center" style={{paddingBottom:"env(safe-area-inset-bottom)"}}>

@@ -1,3 +1,4 @@
+import {Finder} from '../Path'
 import Link from 'next/link';
 
 export default function ProgramsPage() {
@@ -19,8 +20,10 @@ export default function ProgramsPage() {
         <p className="text-black/50 text-base sm:text-lg">5세부터 고3까지, 단계별 맞춤 로보틱스 & 소프트웨어 교육</p>
       </div>
 
+      <Finder/>
+      <p className="mb-8 text-gray-600">7개 과정은 관심과 경험에 따라 선택합니다. 로보틱스 랩의 6개 연령대는 미션 난이도를 고르는 기준입니다.</p>
       {stages.map((s) => (
-        <div key={s.num} className="stage-card bg-white rounded-2xl overflow-hidden mb-8">
+        <div id={"stage-"+s.num} key={s.num} className="stage-card bg-white rounded-2xl overflow-hidden mb-8">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {s.right ? (
               <>
@@ -40,7 +43,7 @@ export default function ProgramsPage() {
                       </li>
                     ))}
                   </ul>
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <a className="stageLinkMC" href={"/robotics-lab#course-"+[0,4,9,18,16,15,20][s.num-1]}>관련 미션 체험　↗</a><div className="bg-gray-50 rounded-lg p-4">
                     <p className="text-sm font-medium text-gray-900">목표: <span className="text-gray-500 font-normal">{s.goal}</span></p>
                   </div>
                 </div>
@@ -69,7 +72,7 @@ export default function ProgramsPage() {
                       </li>
                     ))}
                   </ul>
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <a className="stageLinkMC" href={"/robotics-lab#course-"+[0,4,9,18,16,15,20][s.num-1]}>관련 미션 체험　↗</a><div className="bg-gray-50 rounded-lg p-4">
                     <p className="text-sm font-medium text-gray-900">목표: <span className="text-gray-500 font-normal">{s.goal}</span></p>
                   </div>
                 </div>

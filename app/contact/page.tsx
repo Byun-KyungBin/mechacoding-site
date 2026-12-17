@@ -1,10 +1,11 @@
+import {Consult} from '../Path'
 export default function ContactPage() {
   return (
     <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
       <div className="mb-12">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">캠퍼스별 수강 상담</h1>
         <p className="text-black/50 text-base sm:text-lg">아이의 나이와 관심사, 만들어 본 것이 있다면 함께 알려주세요. 처음이라도 괜찮습니다.</p>
-        <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-8">
+        <Consult/><div className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-8">
           <div className="grid gap-2 sm:grid-cols-2 text-center font-semibold text-sm">
             <a className="rounded-xl bg-black px-2 py-4 text-white hover:bg-gray-800" href="tel:031-895-5774">광교 전화 · 031-895-5774</a>
             <a href="https://talk.naver.com/WDB4QP1" target="_blank" rel="noopener noreferrer" className="rounded-xl flex px-2 py-3 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2"><span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>광교 네이버 톡톡</a>

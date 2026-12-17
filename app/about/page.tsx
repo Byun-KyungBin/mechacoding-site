@@ -78,6 +78,12 @@ export default function AboutPage() {
         </div>
       </div>
 
+      <article className="directorMC" id="note"><small>DIRECTOR’S NOTE　 /　 01</small><h2>언제 힌트를 주고, 언제 기다릴까요?</h2>
+<p>로봇이 자꾸 선을 지나칩니다. 숫자 하나를 고쳐 주면 금방 멈출 수 있죠. 그때 제가 먼저 묻고 싶은 건 “어디에서 멈출 거라고 생각했어?”입니다.</p>
+<p>아이가 예상한 곳에 테이프를 붙이고, 로봇이 실제로 멈춘 곳에도 하나를 붙여 봅니다. 두 표시의 차이가 눈에 보이면, 막연했던 실패가 다음 실험의 출발점이 됩니다.</p>
+<p>아이가 바꿔 보고 싶은 값이 있다면 기다립니다. 어디부터 살펴볼지 모르겠다면 속도는 그대로 두고 멈추라는 명령을 조금 일찍 보내 보자고 제안합니다.</p>
+<p><b>수업이 끝나고 집에서 이렇게 물어봐 주세요.</b><br/>“두 번째에는 뭘 바꿔 봤어?” 그 대답 속에 오늘 배운 것이 들어 있습니다.</p>
+<a href="/robotics-lab#course-8">정지 거리 미션 직접 해보기　→</a></article>
       {/* CTA */}
       <div className="text-center bg-gray-50 rounded-2xl p-10">
         <h3 className="text-2xl font-bold mb-3">메카코딩을 직접 경험해보세요</h3>

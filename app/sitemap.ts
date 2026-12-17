@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    {url:"https://www.mechacoding.kr/projects", changeFrequency:"monthly", priority:0.8},
     {url:"https://www.mechacoding.kr/robotics-lab", changeFrequency:"monthly", priority:0.9},
     {
       url: "https://www.mechacoding.kr",
