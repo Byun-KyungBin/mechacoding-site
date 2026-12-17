@@ -7,36 +7,36 @@ const slides = [
   {
     bg: "linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&h=1080&fit=crop')",
     label: 'Robotics · Software · AI',
-    title: "스스로 만들어 낸\n첫 움직임",
-    desc: "내가 설계한 로봇이 내 코드로 움직이는 순간, 다음 도전이 시작됩니다.",
+    title: "우리는 학생의 로봇을\n대신 만들어주지 않습니다.",
+    desc: "시간이 걸려도 원리는 함께 짚고, 설계와 조립은 학생이 직접 합니다.",
     sub: ['5세~고3 · Pre-K–Grade 12', 'VEX Robotics · Python · Arduino · AI', "체험 수업 · 레벨 진단"],
   },
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&h=1080&fit=crop')",
     label: 'Project-Based Learning',
-    title: "학생의 로봇을\n대신 만들지 않습니다",
-    desc: "시간이 걸려도 원리는 함께 짚고, 설계와 조립은 학생의 손에 맡깁니다.",
+    title: "어제는 못하던 것을\n오늘은 스스로 해냅니다.",
+    desc: "어제는 선생님과 찾았던 오류를 오늘은 학생이 먼저 찾아 고칩니다.",
     sub: [],
   },
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1580584126903-c17d41830450?w=1920&h=1080&fit=crop')",
     label: 'VEX Robotics Competition',
-    title: "함께 만든 로봇,\n함께 지키는 약속",
-    desc: "경기를 준비하며 각자 맡은 코드를 팀원에게 설명하고 함께 점검합니다.",
+    title: "실력만으로는\n좋은 팀원이 될 수 없습니다.",
+    desc: "내가 맡은 코드를 팀원이 이해하고 이어서 고칠 수 있도록 설명합니다.",
     sub: [],
   },
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1920&h=1080&fit=crop')",
     label: 'Software & AI',
-    title: "실패도 기록합니다",
-    desc: "로봇이 멈춰야 할 선을 넘었다면, 몇 cm를 지나쳤는지부터 적습니다.",
+    title: "자신이 만든 것은 스스로\n설명할 수 있어야 합니다.",
+    desc: "“왜 여기서 속도를 줄였니?” 코드가 작동한 뒤에 묻는 질문입니다.",
     sub: [],
   },
   {
     bg: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&h=1080&fit=crop')",
     label: 'Study Habits',
-    title: "로봇을 만들며\n공부하는 법을 익힙니다",
-    desc: "질문하고, 기록하고, 다시 검증하는 습관은 수학과 과학을 공부할 때도 이어집니다.",
+    title: "로봇과 코딩은 도구입니다.",
+    desc: "우리가 가르치는 것은 공부하는 방법입니다.",
     sub: [],
   },
 ];
@@ -64,12 +64,12 @@ export default function HomePage() {
             style={{ backgroundImage: slide.bg }}
           >
             <div className="slide-inner">
-              <div className="slide-content slide-text-content">
+              <div className="slide-content slide-text-content w-full">
                 <p className="text-white/50 text-sm uppercase tracking-[0.3em] mb-4">{slide.label}</p>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight whitespace-pre-line break-keep">
                   {slide.title}
                 </h1>
-                <p className="text-base sm:text-lg md:text-xl text-white/60 max-w-2xl mx-auto font-light leading-relaxed px-4">
+                <p className="text-base sm:text-lg md:text-xl text-white/60 max-w-2xl mx-auto font-light leading-relaxed px-4 break-keep [text-wrap:balance]">
                   {slide.desc}
                 </p>
                 {slide.sub.length > 0 && (
@@ -103,25 +103,25 @@ export default function HomePage() {
 
       {/* Why MechaCoding */}
       <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="max-w-3xl mx-auto text-center mb-16 break-keep [text-wrap:balance]">
           <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Why MechaCoding</p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 leading-tight">
-            <span className="block">좋은 설계는</span>
-            <span className="block">질문에서 시작됩니다</span>
+            <span className="block">한 번은 성공했습니다.</span>
+            <span className="block">열 번도 될까요?</span>
           </h2>
           <p className="text-base sm:text-lg text-gray-500 leading-relaxed mb-6">
-            같은 코드를 실행해도 로봇은 왜 매번 다른 곳에 멈출까요?{' '}<br className="hidden sm:inline" />
-            바퀴가 미끄러졌는지, 센서가 거리를 다르게 읽었는지 확인하려면 무엇부터 측정해야 할까요?
+            로봇이 정지선에 정확히 멈췄습니다. 다음 주행에서는 5cm를 지나쳤습니다.{' '}<br className="hidden sm:inline" />
+            코드는 그대로인데, 무엇이 달라졌을까요?
           </p>
           <p className="text-base sm:text-lg text-gray-500 leading-relaxed">
-            메카코딩에서는 학생이 원인을 추론하고, 한 번에 한 조건씩 바꾸며, 측정 결과로 자신의 판단을 설명합니다.
+            원장은 먼저 학생의 예상을 듣습니다. 학생은 직접 실험하고 기록을 근거로 답합니다.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>, title: "문제 정의", desc: "목표와 실제 결과의 차이를 측정하고, 확인할 질문을 정합니다." },
-            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>, title: "설계와 실험", desc: "구조나 코드에서 한 가지 조건을 바꾸고 같은 환경에서 다시 시험합니다." },
-            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>, title: "검증과 개선", desc: "여러 차례의 기록을 비교해 개선 효과가 일관되게 나타나는지 확인합니다." },
+            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>, title: "문제 정의", desc: "출발점을 맞추고 열 번 주행합니다. 매번 정지선에서 얼마나 앞서거나 지나쳐 멈췄는지 적습니다." },
+            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>, title: "설계와 실험", desc: "속도를 낮추면 더 정확히 멈출까요? 다른 조건은 그대로 두고 속도만 바꿔 다시 달립니다." },
+            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>, title: "검증과 개선", desc: "각 속도에서 정지선 앞뒤 2cm 안에 멈춘 횟수를 비교하고, 어느 속도를 쓸지 결정합니다." },
           ].map((item, i) => (
             <div key={i} className="why-card text-center">
               <div className="w-14 h-14 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-5">

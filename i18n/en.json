@@ -693,5 +693,22 @@
   "로봇과 코딩은 도구입니다.": "Robots and code are tools.",
   "“오늘 뭐 만들었어?”에 한마디만 더 보태 주세요.": "After “What did you build today?” ask one more question.",
   "“잘 안 됐을 때 네가 직접 바꿔 본 건 뭐야?”": "“When it didn’t work, what did you change yourself?”",
-  "모르는 것을 적고, 막힌 이유를 찾고, 자기 힘으로 다시 풀어 보는 습관. 제가 학생들에게 가르치고 싶은 건 이렇게 스스로 공부하는 법입니다.": "Write down what you don’t understand. Find where you got stuck. Try again on your own. These are the habits I want students to carry into every subject."
+  "모르는 것을 적고, 막힌 이유를 찾고, 자기 힘으로 다시 풀어 보는 습관. 제가 학생들에게 가르치고 싶은 건 이렇게 스스로 공부하는 법입니다.": "Write down what you don’t understand. Find where you got stuck. Try again on your own. These are the habits I want students to carry into every subject.",
+  "우리는 학생의 로봇을\n대신 만들어주지 않습니다.": "We don’t build robots\nfor our students.",
+  "시간이 걸려도 원리는 함께 짚고, 설계와 조립은 학생이 직접 합니다.": "We explain the principles. Students design and build, even when it takes longer.",
+  "어제는 못하던 것을\n오늘은 스스로 해냅니다.": "Yesterday, with help.\nToday, on their own.",
+  "어제는 선생님과 찾았던 오류를 오늘은 학생이 먼저 찾아 고칩니다.": "Yesterday we traced a bug together. Today the student spots it and fixes it independently.",
+  "실력만으로는\n좋은 팀원이 될 수 없습니다.": "It takes more than skill\nto be a good teammate.",
+  "내가 맡은 코드를 팀원이 이해하고 이어서 고칠 수 있도록 설명합니다.": "Each student explains their code so a teammate can pick up where they left off.",
+  "자신이 만든 것은 스스로\n설명할 수 있어야 합니다.": "Build it yourself.\nExplain it yourself.",
+  "“왜 여기서 속도를 줄였니?” 코드가 작동한 뒤에 묻는 질문입니다.": "Once the code works, we ask a question. “Why did you slow the robot down here?”",
+  "우리가 가르치는 것은 공부하는 방법입니다.": "We teach students how to learn.",
+  "한 번은 성공했습니다.": "It worked once.",
+  "열 번도 될까요?": "Will it work ten times?",
+  "로봇이 정지선에 정확히 멈췄습니다. 다음 주행에서는 5cm를 지나쳤습니다.": "The robot stops right on the line. On the next run it goes 5 cm too far.",
+  "코드는 그대로인데, 무엇이 달라졌을까요?": "The code stayed the same. What changed?",
+  "원장은 먼저 학생의 예상을 듣습니다. 학생은 직접 실험하고 기록을 근거로 답합니다.": "The director asks students for a prediction. They test it and use their records to explain the result.",
+  "출발점을 맞추고 열 번 주행합니다. 매번 정지선에서 얼마나 앞서거나 지나쳐 멈췄는지 적습니다.": "Start from the same spot ten times. Record how far short of the line or beyond it the robot stops.",
+  "속도를 낮추면 더 정확히 멈출까요? 다른 조건은 그대로 두고 속도만 바꿔 다시 달립니다.": "Would a slower robot stop more accurately? Repeat the runs, changing only the speed.",
+  "각 속도에서 정지선 앞뒤 2cm 안에 멈춘 횟수를 비교하고, 어느 속도를 쓸지 결정합니다.": "Count how many of the ten runs at each speed ended within 2 cm of the line. Choose a speed based on the results."
 }
