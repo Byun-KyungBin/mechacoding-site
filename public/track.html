@@ -1,0 +1,97 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>메카코딩 · 자율주행 테스트 트랙</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#151e21;background:#f7f8f6;font:15px/1.55 "Malgun Gothic",sans-serif;word-break:keep-all}main,header>div{width:min(1140px,93%);margin:auto}header{background:white;border-bottom:1px solid #ddd}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header>div{height:72px}header img{width:160px}small,.mono{font:bold 11px monospace;letter-spacing:1.4px}button,select{cursor:pointer;font:inherit;font-weight:bold;border:1px solid #dae0dd;border-radius:10px;background:white;color:inherit;padding:10px 14px}button:hover:not(:disabled){border-color:#159273}button:disabled{cursor:default}h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.06em}h2{font-size:21px;letter-spacing:-1px}p{color:#516061;font-size:14px}.intro{margin:28px 0 20px}.tag{color:#007657;font-weight:bold;font-size:13px}.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}.box{background:white;border:1px solid #dfe4e1;border-radius:18px;overflow:hidden}.view{background:#102127;color:white}.hud{padding:15px 20px}.hud b{font: bold 22px monospace;color:#80f5d1}svg{display:block;width:100%}.bar{padding:14px 20px;color:#c9dbde;font-size:14px}.panel{padding:21px;display:flex;flex-direction:column;gap:12px}.rule{background:#f0f4f2;padding:13px;border-radius:12px;font-size:14px}.rule b{color:#00694f}input{width:100%;accent-color:#007c61;margin:13px 0 0;height:22px}select{padding:7px 9px}output{font:bold 19px monospace}.primary{background:#111c20;color:white;flex:1;border:0;padding:14px}.actions{margin-top:auto}.steps{display:flex;gap:6px}.steps span{background:#e4e9e7;width:30px;height:5px;border-radius:3px}.steps .on{background:#00a77c}.feedback{margin:15px 0;padding:19px 23px;border-left:5px solid #00a77c}.feedback p{margin-top:4px}.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 34px}.courses article{padding:17px}.courses strong{display:block;margin:6px 0}.courses .active{background:#102127;color:white}.active p,.active small{color:#94ebd2}details{margin:26px 0}summary{cursor:pointer;font-weight:bold}#curr{margin:12px 0;line-height:2}#curr div{border-bottom:1px solid #ddd;padding:9px}#curr b{display:inline-block;min-width:130px}button:focus-visible,input:focus-visible{outline:3px solid orange}[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:10px}.courses{grid-template-columns:1fr 1fr}.panel{padding:14px;gap:9px}.intro{margin:15px 0}.hud,.bar{padding:9px 13px;font-size:12px}.hud b{font-size:18px}header>div{height:54px}header img{width:118px}.feedback{padding:13px;margin:10px 0}.rule{padding:10px}.courses article{padding:12px}header small{font-size:9px}.intro .row{align-items:end}.steps span{width:17px}#curr b{display:block}}
+body{background:white}main{width:100%}</style>
+
+<main><div class="intro"><div class="row"><span class="tag">초등 3~4학년　 /　센서와 조건문</span><div class="steps"><span></span><span></span><span></span></div></div><h1>스스로 멈추는 자동차</h1><p>거리 센서를 읽고, 자동차가 언제 브레이크를 밟을지 직접 정해 보세요.</p></div>
+<div class="grid"><section class="box view"><div class="row hud"><small id="level"></small><span>남은 거리　<b id="meter"></b></span></div>
+<svg viewBox="0 0 900 400" role="img" aria-label="자동차와 차단기 사이의 거리, 민트색 정차 구역을 보여 주는 시험 도로">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#739eaf"/><stop offset="1" stop-color="#ffe6bd"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff8ac"/><stop offset=".32" stop-color="#ffcb44"/><stop offset=".85" stop-color="#ec8e08"/><stop offset="1" stop-color="#975115"/></linearGradient>
+<linearGradient id="glass" x2=".8" y2=".4"><stop stop-color="#89aabd"/><stop offset=".6" stop-color="#182e3a"/><stop offset="1" stop-color="#061c29"/></linearGradient>
+<pattern id="rail" width="68" height="50" patternUnits="userSpaceOnUse"><path d="M0 0V50" stroke="#344750" stroke-width="7"/></pattern>
+<pattern id="stripe" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="ivory"/><rect width="12" height="24" fill="#e45d35"/></pattern>
+<g id="wheel"><circle r="22" fill="#12171c"/><circle r="15" fill="#bbc4cc"/><circle r="12" fill="#26353a"/><path d="M0-13V13M-13 0H13M-9-9L9 9M-9 9L9-9" stroke="#a9baca" stroke-width="3"/><circle r="5" fill="#152733"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H900V300H0Z"/><circle cx="681" cy="76" r="44" fill="#fff8ce"/>
+<path fill="#839da6" d="M0 132L126 42 204 111 257 83 342 155 477 29 591 116 632 93 725 167 837 69 900 97V255H0Z"/>
+<path fill="#f7f3e8" d="M55 93L126 42 182 92 134 70 115 92 115 68ZM386 114L477 29 555 89 491 61 500 89 461 63 444 92 439 79ZM785 114L837 69 900 97 835 86Z"/>
+<path fill="#496878" d="M0 100L96 151 212 127 410 197 638 130 766 171 900 105V270H0Z"/>
+<path fill="#263f49" d="M0 164L117 180 300 152 611 220 900 151V300H0Z"/>
+<path fill="url(#rail)" d="M0 200H900V250H0Z"/><path stroke="#829397" stroke-width="9" d="M0 204H900M0 225H900"/><path fill="#58656a" d="M0 238H900V300H0Z"/><path fill="#29353c" d="M0 267H900V400H0Z"/><path stroke="#dfdabe" stroke-width="4" d="M0 271H900M0 337H900"/>
+<path stroke="#bac2bf" stroke-dasharray="45 43" stroke-width="4" d="M0 297H900"/>
+<rect x="680" y="268" width="60" height="69" fill="#35ffbb" opacity=".45"/><path d="M680 267V337M740 267V337" stroke="#7affd8" stroke-width="4"/>
+<g id="ticks"></g>
+<g transform="translate(800 156)"><rect width="37" height="163" rx="5" fill="#17262e"/><rect x="4" y="39" width="29" height="106" fill="url(#stripe)"/><circle cx="18" cy="19" r="11" fill="#ff6242"/><rect x="-4" y="151" width="46" height="12" fill="#11191d"/></g>
+<path id="beam" stroke="#86ffda" stroke-width="4" stroke-dasharray="9 6"/>
+<g id="car"><ellipse cx="-82" cy="316" rx="97" ry="9" opacity=".45"/><path fill="#0f202b" d="M-178 285V254L-136 214H-72L-35 250H-7V302H-170Z"/><path fill="url(#glass)" stroke="#e5a52d" stroke-width="5" d="M-164 254L-135 215Q-130 209-115 209H-87Q-75 209-67 218L-35 252Z"/><path stroke="#101f25" stroke-width="7" d="M-111 211V252"/><rect x="-120" y="199" width="33" height="10" rx="4" fill="#17232c"/><path fill="url(#gold)" d="M-182 288V259Q-182 248-167 248H-46L-9 258Q0 260 0 279V295H-13A26 26 0 0 0-65 295H-112A26 26 0 0 0-164 295H-180Z"/><path fill="#fafff4" d="M-28 263H-3V273H-20Z"/><rect x="-182" y="258" width="12" height="17" fill="#ff553b"/><rect x="-8" y="279" width="10" height="11" fill="#72ffdb"/><text x="-106" y="277" font-size="15" font-family="monospace" font-weight="bold">MC–03</text><use href="#wheel" id="wa"/><use href="#wheel" id="wb"/></g>
+<g id="pin"><path d="M0 193V265" stroke="#fff" stroke-dasharray="4 3" stroke-width="2"/><rect x="-59" y="150" width="118" height="43" rx="11" fill="#102127"/><text id="dist" y="180" text-anchor="middle" fill="white" font-size="25" font-weight="bold"/></g>
+</svg>
+<div class="bar row"><span id="state"></span><span>🟩 목표　10~20 cm</span></div></section>
+<section class="box panel"><h2 id="title"></h2><p id="task"></p>
+<div class="rule" id="slow" hidden>거리가 <output id="so"></output> 이하면 <b>감속</b><input id="s" aria-label="감속 거리" type="range" min="15" max="65" step="5"></div>
+<div class="rule">만약 거리가 <output id="vo"></output> <select id="op" aria-label="비교 조건"><option value="le">이하</option><option value="ge">이상</option></select>라면<input id="v" aria-label="제동 거리" type="range" min="5" max="45" step="5"><div class="row"><b>→ 브레이크 작동</b><span>아니면 계속 주행</span></div></div>
+<p id="live"></p><div class="row actions"><button class="primary" id="go">▶　주행 시작</button><button id="reset">초기화</button></div></section></div>
+<section class="box feedback" aria-live="polite"><h2 id="result"></h2><p id="why"></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('v'),s=$('s'),op=$('op'),go=$('go')
+let level=0,d=100,phase='ready',frame,slowAt=null,brakeAt=null,travel=0,tries=0,medals=0
+const titles=['센서로 멈추기','미끄러지는 거리','감속 후 정차하기'],tasks=['차의 앞끝을 민트색 구역에 세우세요. 이번에는 브레이크를 밟는 즉시 멈춥니다.','브레이크를 밟아도 10 cm 더 갑니다. 언제부터 멈춰야 할까요?','제동 전에 20 cm 이상 감속하면 5 cm, 아니면 25 cm 더 갑니다. 감속을 마치고 목표에 멈추세요.']
+for(let i=0;i<=100;i+=10){let x=800-i*6;$('ticks').innerHTML+='<path stroke="#93a1ad" stroke-width="2" d="M'+x+' 339v11"/><text text-anchor="middle" fill="'+(i===10||i===20?'#76f5ce':'#c2cfd3')+'" font-size="21" x="'+x+'" y="378">'+i+'</text>'}
+function render(){
+let x=800-d*6,n=Math.round(d)+' cm'
+$('car').setAttribute('transform','translate('+x+' 0)')
+;['wa','wb'].forEach((w,i)=>$(w).setAttribute('transform','translate('+(i?-39:-138)+' 295) rotate('+((100-d)*6/22*180/Math.PI)+')'))
+$('pin').setAttribute('transform','translate('+x+' 0)');$('beam').setAttribute('d','M'+x+' 284H800');$('meter').textContent=$('dist').textContent=n
+$('state').textContent=({ready:'출발 대기',drive:slowAt===null?'주행 중':slowAt-d>=20?'감속 완료':'감속 중',brake:'제동 중',win:'정차 성공',fail:d?'정차 완료':'차단기 접촉'})[phase]
+$('live').textContent=brakeAt!==null?'제동 시작 '+brakeAt+' cm → '+Math.round(brakeAt-d)+' cm 이동':Math.round(d)+' cm '+(op.value==='le'?'≤':'≥')+' '+v.value+' cm　→　'+((op.value==='le'?d<=+v.value:d>=+v.value)?'참 · 제동':'거짓 · 주행')
+}
+function message(a,b){$('result').textContent=a;$('why').textContent=b}
+function ready(reset){
+cancelAnimationFrame(frame);phase='ready';d=100;slowAt=brakeAt=null
+if(reset){v.value=[30,15,20][level];s.value=30;op.value='le'}
+for(let e of [v,s,op,go])e.disabled=false
+$('level').textContent='TRACK 0'+(level+1)+' / 03';$('title').textContent=titles[level];$('task').textContent=tasks[level];$('slow').hidden=level!==2
+$('vo').textContent=v.value+' cm';$('so').textContent=s.value+' cm';go.textContent='▶　주행 시작'
+document.querySelectorAll('.steps span').forEach((e,i)=>e.classList.toggle('on',i<=level))
+message(['오늘의 개념 · 조건문','언제 명령을 내릴까요?','두 조건을 함께 쓰기'][level],['센서는 앞에 있는 차단기까지의 거리를 계속 잽니다. ‘이하’는 정한 거리와 같거나 더 가까울 때를 뜻해요.','차가 달리는 동안 센서 숫자는 작아져요. 멈추고 싶은 거리보다 먼저 제동해야 합니다.','먼저 감속을 시작하고, 그다음 브레이크를 밟아요. 두 지점 사이의 간격이 충분해야 속도가 줄어듭니다.'][level]);render()
+}
+function finish(){
+let ok=d>=10&&d<=20&&(level!==2||travel===5)
+phase=ok?'win':'fail';go.disabled=false
+if(ok){parent.postMessage({done:level+1},location.origin);
+medals+=d===15?3:2;go.textContent=level===2?'처음부터 다시 도전':'다음 트랙　→'
+message((d===15?'★★★ 정중앙! ':'★★☆ 성공! ')+d+' cm에 정차했어요.',[brakeAt+' cm에서 조건이 참이 되자 바로 멈췄어요. 센서 값을 비교해 행동을 결정한 거예요.',brakeAt+' cm에서 제동을 시작해 10 cm 더 달렸어요. 명령을 내리는 순간과 실제로 멈추는 순간은 달라요.','감속 '+slowAt+' cm → 제동 '+brakeAt+' cm → 정차 '+d+' cm. 총 '+tries+'회 주행 · 별 '+medals+'/9개. 아이가 두 조건의 순서와 간격을 설계한 거예요. 함께 이야기해 보세요. “속도가 더 높다면 어떤 숫자를 바꿀까?”'][level])
+}else{
+for(let e of [v,s,op])e.disabled=false
+go.textContent='↻　다시 주행'
+message((d===0?'차단기에 닿았어요':d+' cm에 멈췄어요')+' · '+tries+'번째 주행',op.value==='ge'?'출발할 때 이미 100 cm라서 ‘'+v.value+' cm 이상’이 참이에요. 가까워질수록 숫자가 작아지는 걸 떠올려 보세요.':level===2&&travel===25?'감속한 거리가 '+(slowAt===null?0:slowAt-brakeAt)+' cm라서 제동에 25 cm가 필요했어요. 감속 거리를 제동 거리보다 20 cm 이상 크게 잡아 보세요.':brakeAt+' cm에서 브레이크를 밟았어요. '+(d>20?'너무 일찍 멈췄어요. 제동 숫자를 줄여 더 가까이 가 보세요.':'너무 늦게 멈췄어요. 제동 숫자를 키워 더 일찍 멈춰 보세요.'))
+}render()
+}
+function run(){
+if(phase==='win'){level=(level+1)%3;if(!level)tries=medals=0;ready(true);return}
+ready(false);tries++;phase='drive';for(let e of [v,s,op,go])e.disabled=true
+go.textContent='센서 확인 중…';let last=performance.now(),elapsed=0
+function tick(now){let dt=Math.min(.05,(now-last)/1000);last=now
+if(phase==='drive'){
+if(level===2&&d<=+s.value&&slowAt===null)slowAt=+s.value
+if(op.value==='ge'||d<=+v.value){
+brakeAt=d;travel=level===0?0:level===1?10:slowAt!==null&&slowAt-d>=20?5:25;phase='brake'
+if(!travel)return finish()
+}else{
+let speed=slowAt===null?34:34-19*Math.min(1,(slowAt-d)/20)
+d=Math.max(+v.value,slowAt===null&&level===2?+s.value:0,d-speed*dt)
+}
+}else{
+elapsed+=dt;let t=Math.min(1,elapsed/(2*travel/(travel===5?15:34)))
+d=Math.max(0,brakeAt-travel*t*(2-t));if(t===1||!d)return finish()
+}
+render();frame=requestAnimationFrame(tick)}
+frame=requestAnimationFrame(tick)}
+go.onclick=run;$('reset').onclick=()=>ready(true)
+for(let e of [v,s,op])e.oninput=()=>{let old=phase==='fail'?$('why').textContent:null;ready(false);if(old)message('지난 주행에서 배운 점',old)}
+ready(true)
+new ResizeObserver(()=>parent.postMessage({height:document.querySelector('main').getBoundingClientRect().bottom+24},location.origin)).observe(document.querySelector('main'))</script></html>
