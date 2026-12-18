@@ -69,5 +69,8 @@
   "너무 일찍 멈췄어요. 제동 숫자를 줄여 더 가까이 가 보세요.": "Too soon. Lower the brake threshold to move closer.",
   "너무 늦게 멈췄어요. 제동 숫자를 키워 더 일찍 멈춰 보세요.": "Too late. Raise the brake threshold to stop earlier.",
   "센서 확인 중…": "Checking sensor…",
-  "지난 주행에서 배운 점": "Last run"
+  "지난 주행에서 배운 점": "Last run",
+  "목표 10~20 cm": "Target 10–20 cm",
+  "직전": "Last",
+  "중심 오차": "Off center"
 }

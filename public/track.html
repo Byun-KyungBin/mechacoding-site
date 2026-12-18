@@ -26,14 +26,14 @@ body{background:white}main{width:100%}</style>
 <g id="ticks"></g>
 <g transform="translate(800 156)"><rect width="37" height="163" rx="5" fill="#17262e"/><rect x="4" y="39" width="29" height="106" fill="url(#stripe)"/><circle cx="18" cy="19" r="11" fill="#ff6242"/><rect x="-4" y="151" width="46" height="12" fill="#11191d"/></g>
 <path id="beam" stroke="#86ffda" stroke-width="4" stroke-dasharray="9 6"/>
-<g id="car"><ellipse cx="-82" cy="316" rx="97" ry="9" opacity=".45"/><path fill="#0f202b" d="M-178 285V254L-136 214H-72L-35 250H-7V302H-170Z"/><path fill="url(#glass)" stroke="#e5a52d" stroke-width="5" d="M-164 254L-135 215Q-130 209-115 209H-87Q-75 209-67 218L-35 252Z"/><path stroke="#101f25" stroke-width="7" d="M-111 211V252"/><rect x="-120" y="199" width="33" height="10" rx="4" fill="#17232c"/><path fill="url(#gold)" d="M-182 288V259Q-182 248-167 248H-46L-9 258Q0 260 0 279V295H-13A26 26 0 0 0-65 295H-112A26 26 0 0 0-164 295H-180Z"/><path fill="#fafff4" d="M-28 263H-3V273H-20Z"/><rect x="-182" y="258" width="12" height="17" fill="#ff553b"/><rect x="-8" y="279" width="10" height="11" fill="#72ffdb"/><text x="-106" y="277" font-size="15" font-family="monospace" font-weight="bold">MC–03</text><use href="#wheel" id="wa"/><use href="#wheel" id="wb"/></g>
+<g id="lastStop" visibility="hidden"><path d="M0 160V333" stroke="#fff" stroke-width="5" stroke-dasharray="8 6"/><text x="0" y="151" text-anchor="middle" fill="#142738" font-size="24" font-weight="bold">LAST</text></g><g id="car"><ellipse cx="-82" cy="316" rx="97" ry="9" opacity=".45"/><path fill="#0f202b" d="M-178 285V254L-136 214H-72L-35 250H-7V302H-170Z"/><path fill="url(#glass)" stroke="#e5a52d" stroke-width="5" d="M-164 254L-135 215Q-130 209-115 209H-87Q-75 209-67 218L-35 252Z"/><path stroke="#101f25" stroke-width="7" d="M-111 211V252"/><rect x="-120" y="199" width="33" height="10" rx="4" fill="#17232c"/><path fill="url(#gold)" d="M-182 288V259Q-182 248-167 248H-46L-9 258Q0 260 0 279V295H-13A26 26 0 0 0-65 295H-112A26 26 0 0 0-164 295H-180Z"/><path fill="#fafff4" d="M-28 263H-3V273H-20Z"/><rect x="-182" y="258" width="12" height="17" fill="#ff553b"/><rect x="-8" y="279" width="10" height="11" fill="#72ffdb"/><text x="-106" y="277" font-size="15" font-family="monospace" font-weight="bold">MC–03</text><use href="#wheel" id="wa"/><use href="#wheel" id="wb"/></g>
 <g id="pin"><path d="M0 193V265" stroke="#fff" stroke-dasharray="4 3" stroke-width="2"/><rect x="-59" y="150" width="118" height="43" rx="11" fill="#102127"/><text id="dist" y="180" text-anchor="middle" fill="white" font-size="25" font-weight="bold"/></g>
 </svg>
 <div class="bar row"><span id="state"></span><span>🟩 목표　10~20 cm</span></div></section>
 <section class="box panel"><h2 id="title"></h2><p id="task"></p>
 <div class="rule" id="slow" hidden>거리가 <output id="so"></output> 이하면 <b>감속</b><input id="s" aria-label="감속 거리" type="range" min="15" max="65" step="5"></div>
 <div class="rule">만약 거리가 <output id="vo"></output> <select id="op" aria-label="비교 조건"><option value="le">이하</option><option value="ge">이상</option></select>라면<input id="v" aria-label="제동 거리" type="range" min="5" max="45" step="5"><div class="row"><b>→ 브레이크 작동</b><span>아니면 계속 주행</span></div></div>
-<p id="live"></p><div class="row actions"><button class="primary" id="go">▶　주행 시작</button><button id="reset">초기화</button></div></section></div>
+<div id="compare" aria-live="polite" style="font-variant-numeric:tabular-nums;font-size:14px;color:#076653;padding:9px 0;font-weight:700"></div><p id="live"></p><div class="row actions"><button class="primary" id="go">▶　주행 시작</button><button id="reset">초기화</button></div></section></div>
 <section class="box feedback" aria-live="polite"><h2 id="result"></h2><p id="why"></p></section>
 </main>
 <script>
@@ -51,7 +51,7 @@ $('live').textContent=brakeAt!==null?'제동 시작 '+brakeAt+' cm → '+Math.ro
 }
 function message(a,b){$('result').textContent=a;$('why').textContent=b}
 function ready(reset){
-cancelAnimationFrame(frame);phase='ready';d=100;slowAt=brakeAt=null
+compare();cancelAnimationFrame(frame);phase='ready';d=100;slowAt=brakeAt=null
 if(reset){v.value=[30,15,20][level];s.value=30;op.value='le'}
 for(let e of [v,s,op,go])e.disabled=false
 $('level').textContent='TRACK 0'+(level+1)+' / 03';$('title').textContent=titles[level];$('task').textContent=tasks[level];$('slow').hidden=level!==2
@@ -59,7 +59,15 @@ $('vo').textContent=v.value+' cm';$('so').textContent=s.value+' cm';go.textConte
 document.querySelectorAll('.steps span').forEach((e,i)=>e.classList.toggle('on',i<=level))
 message(['오늘의 개념 · 조건문','언제 명령을 내릴까요?','두 조건을 함께 쓰기'][level],['센서는 앞에 있는 차단기까지의 거리를 계속 잽니다. ‘이하’는 정한 거리와 같거나 더 가까울 때를 뜻해요.','차가 달리는 동안 센서 숫자는 작아져요. 멈추고 싶은 거리보다 먼저 제동해야 합니다.','먼저 감속을 시작하고, 그다음 브레이크를 밟아요. 두 지점 사이의 간격이 충분해야 속도가 줄어듭니다.'][level]);render()
 }
+const records=[[],[],[]]
+function compare(){
+ const list=records[level],prev=list.at(-1)
+ $('compare').textContent='목표 10~20 cm'+(prev?' · '+'직전'+' '+prev.d+' cm · '+'중심 오차'+' '+Math.abs(prev.d-15)+' cm':'')
+ $('lastStop').setAttribute('visibility',prev?'visible':'hidden')
+ if(prev)$('lastStop').setAttribute('transform','translate('+(800-6*prev.d)+' 0)')
+}
 function finish(){
+ records[level].push({d:Math.round(d)});compare()
 let ok=d>=10&&d<=20&&(level!==2||travel===5)
 phase=ok?'win':'fail';go.disabled=false
 if(ok){parent.postMessage({done:level+1},location.origin);

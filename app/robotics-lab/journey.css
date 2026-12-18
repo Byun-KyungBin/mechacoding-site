@@ -28,3 +28,24 @@
  .journey .teeth,.lab .field{animation:labFade .22s ease-out}
  .journey button:active:not(:disabled){transform:scale(.97)}
 }
+.journey .labHUD,.journey .labMetric,.journey .labDial>div,.journey .labActions,.journey .labBatch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.journey .labHUD,.journey .labRef,.journey .labMetric,.journey .labCompare{font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums;letter-spacing:0}
+.journey .labHUD{color:#a9c2c8;padding:0 8px}.journey .labHUD strong{color:#83f6d4}
+.journey .labRef{border-top:1px solid #486067;color:#e2ebeb;padding:10px 0 2px}
+.journey .labMetric{border-bottom:1px solid #d6e0df;padding-bottom:9px;color:#45605f}
+.journey .labMetric strong,.journey .labDial strong{color:#076953;font-size:17px}
+.journey .labDial{font-size:14px;font-weight:600}.journey .labDial input{min-width:24px;flex:1;height:44px;cursor:pointer}
+.journey .labDial button,.journey .keys button,.journey .blocks button{min-width:44px;min-height:44px;padding:7px 9px}
+.journey .labDial button{font-size:20px;line-height:1}
+.journey .labActions{flex-wrap:wrap}.journey .labActions button{flex:auto;font-size:13px;min-height:44px;padding:8px}
+.journey .labLast{font-size:13px;color:#126354;border-style:dashed}
+.journey .labExplain{font-size:14px;color:#455e62;line-height:1.6;text-wrap:pretty}
+.journey .stage,.journey .tools{min-width:0}.journey .stage p{margin:7px 0 0;line-height:1.4}
+.journey .tools .labReady{background:#076951!important}
+.journey .blocks .blocked{border:2px solid #b64822;color:#962e0d;background:#fff0e8}
+.journey .labBatch{padding:8px 18px}.labBatch i{height:5px;flex:1;border-radius:5px;background:#455862;transition:background .3s}.labBatch .past{background:#79f4cd}.labBatch .now{background:#ffbf46}
+.journey .labProgress{height:5px;background:#e3ebe9;border-radius:12px;margin:16px 0 20px;overflow:hidden}.labProgress span{display:block;height:100%;background:#08745f;transition:width .45s}
+.journey button:focus-visible,.journey input:focus-visible{outline:3px solid #0f9975;outline-offset:2px}
+.journey .won .labActions button{color:#102027;background:white}
+@media(max-width:850px){.journey .stage svg{max-height:195px}.journey .stage{padding:10px}.journey .tools{gap:8px;padding:14px}.journey .tools b{font-size:15px}.journey .tools .keys{gap:5px}.journey .keys button{font-size:16px}.journey .stage p{font-size:14px}.journey .labExplain{font-size:13px}.journey .won{padding-top:32px}.journey .game{scroll-margin-top:72px}}
+@media(prefers-reduced-motion:reduce){.journey *{transition:none!important;animation:none!important}}

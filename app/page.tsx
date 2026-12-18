@@ -248,12 +248,6 @@ export default function HomePage() {
             ))}
           </div>
           <p className="text-center mt-6 text-sm text-gray-600">학년은 과정을 고르기 위한 기준입니다. 학생의 경험과 목표에 따라 시작 지점은 달라질 수 있습니다.</p>
-          <div className="text-center mt-6">
-            <Link href="/contact" className="hero-cta-btn hero-cta-btn--black">
-              교육 상담 및 레벨 진단
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </Link>
-          </div>
         </div>
       </div>
 

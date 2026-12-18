@@ -89,28 +89,13 @@ export default function ContactPage() {
               </a>
             </div>
 
-            <div className="mt-7 grid grid-cols-1 gap-px border-t border-black/10 pt-6 sm:grid-cols-2 sm:gap-3">
-              <a
-                href={`tel:${campus.phone}`}
-                className="group flex items-center justify-between border border-black/15 px-4 py-3 transition-colors hover:border-black/50"
-              >
-                <span className="flex flex-col">
-                  <span className="text-[10px] uppercase tracking-[0.24em] text-black/35">Call</span>
-                  <span className="mt-1 text-[14px] font-medium tracking-tight text-black">{campus.phone}</span>
-                </span>
-                <svg className="h-4 w-4 text-black/30 transition-transform group-hover:translate-x-0.5 group-hover:text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.4} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <div className="mt-7 grid gap-2 sm:grid-cols-2 text-center font-semibold text-sm border-t border-black/10 pt-6">
+              <a href={`tel:${campus.phone}`} className="rounded-xl bg-black px-2 py-4 text-white hover:bg-gray-800">
+                {campus.index==='01'?'광교 전화 · 031-895-5774':'호매실 전화 · 031-292-2697'}
               </a>
-              <a
-                href={campus.talk}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between border border-black/15 px-4 py-3 transition-colors hover:border-black/50"
-              >
-                <span className="flex flex-col">
-                  <span className="text-[10px] uppercase tracking-[0.24em] text-black/35">Talk</span>
-                  <span className="mt-1 text-[14px] font-medium tracking-tight text-black">네이버 톡톡</span>
-                </span>
-                <svg className="h-4 w-4 text-black/30 transition-transform group-hover:translate-x-0.5 group-hover:text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.4} d="M7 17L17 7M17 7h-7m7 0v7"/></svg>
+              <a href={campus.talk} target="_blank" rel="noopener noreferrer" className="rounded-xl flex px-2 py-3 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2">
+                <span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>
+                {campus.index==='01'?'광교 네이버 톡톡':'호매실 네이버 톡톡'}
               </a>
             </div>
           </section>
@@ -156,19 +141,6 @@ export default function ContactPage() {
           </dl>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-black/10 pt-8 sm:flex-row sm:items-baseline sm:justify-between">
-          <p className="text-[13px] leading-relaxed text-black/45 break-keep">문의는 두 캠퍼스 모두 전화와 네이버 톡톡으로 받습니다.</p>
-          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-            <a href="tel:031-895-5774" className="group inline-flex items-baseline gap-2 text-[14px] text-black">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-black/30">광교</span>
-              <span className="border-b border-black/20 pb-0.5 transition-colors group-hover:border-black">031-895-5774</span>
-            </a>
-            <a href="tel:031-292-2697" className="group inline-flex items-baseline gap-2 text-[14px] text-black">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-black/30">호매실</span>
-              <span className="border-b border-black/20 pb-0.5 transition-colors group-hover:border-black">031-292-2697</span>
-            </a>
-          </div>
-        </div>
       </section>
     </div>
   );

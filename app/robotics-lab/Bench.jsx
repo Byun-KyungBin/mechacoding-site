@@ -17,7 +17,7 @@ export function model(id,k,a,b){
  pair(['입력 톱니',12,36,6],['출력 톱니',12,36,6])
  let t=pick(2,1.5,3),r=b/a
  task='토크 '+t+'배 이상, 속도 '+60/t+' rpm 이상을 동시에 맞추세요. 입력은 60 rpm입니다.'
- read=round(r)+'배 · '+round(60/r)+' rpm';ok=r===t;hint=r<t?'출력 기어 비율을 키워 힘을 늘려요.':'출력 기어 비율을 줄여 속도를 높여요.'
+ read='힘'+' ×'+round(r)+' · '+round(60/r)+' rpm';ok=r===t;hint=r<t?'출력 기어 비율을 키워 힘을 늘려요.':'출력 기어 비율을 줄여 속도를 높여요.'
  art=[a,b].map((n,j)=><g className="gearc" key={j} transform={'translate('+(240+(j?a:-b)*2.7)+' 145) scale(.806)'}><polygon key={n} className="teeth" points={gear(n)} fill={j?mint:gold}><animateTransform attributeName="transform" type="rotate" from={'0'} to={j?'-360':'360'} dur={(j?r:1)*4+'s'} repeatCount="indefinite"/></polygon><circle r="12" fill="#15262d"/></g>)
  }else if(id===10){
  pair(['반복 횟수',3,8],['회전각 (°)',30,120,5])
@@ -25,7 +25,7 @@ export function model(id,k,a,b){
  for(let j=0;j<a;j++){x+=66*Math.cos(j*b*Math.PI/180);y+=66*Math.sin(j*b*Math.PI/180);pts.push([x,y])}
  task='정'+t+'각형을 한 번만 그리세요. 매번 같은 거리만큼 전진하고 돌아요.'
  read=a+'회 × '+b+'° = '+a*b+'°';ok=a===t&&a*b===360;hint=a!==t?'변의 개수만큼 반복해요.':'회전각의 합을 360°로 맞춰요.'
- art=<><polyline points={pts.join(' ')} fill="none" stroke={mint} strokeWidth="5"/><circle cx={x} cy={y} r="9" fill={gold}/></>
+ art=<g transform={"translate(240 145) scale("+Math.min(1,400/(Math.max(...pts.map(p=>p[0]))-Math.min(...pts.map(p=>p[0]))),245/(Math.max(...pts.map(p=>p[1]))-Math.min(...pts.map(p=>p[1]))))+") translate("+(-(Math.max(...pts.map(p=>p[0]))+Math.min(...pts.map(p=>p[0])))/2)+" "+(-(Math.max(...pts.map(p=>p[1]))+Math.min(...pts.map(p=>p[1])))/2)+")"}><circle cx="174" cy="72" r="15" stroke="white" fill="none" strokeWidth="2"/><polyline points={pts.join(' ')} fill="none" stroke={mint} strokeWidth="5"/><circle cx={x} cy={y} r="9" fill={gold}/></g>
  }else if(id===12||id===21){
  let arm=id===21
  if(arm)pair(['어깨 각도',0,90,5],['팔꿈치 굽힘',0,120,5]);else pair(['X',0,10],['Y',0,8])
@@ -34,7 +34,7 @@ export function model(id,k,a,b){
  task='집게를 ('+round(u)+', '+round(v)+')에 맞추세요.'+(arm?' 팔 길이는 15와 10, 허용 오차는 0.5입니다.':' 왼쪽 아래가 (0, 0)입니다.')
  let err=Math.hypot(x-u,y-v)
  ok=err<.501;read='('+round(x)+', '+round(y)+') · 오차 '+round(err);hint=arm?'어깨는 두 팔을 함께 돌리고 팔꿈치는 끝부분을 아래로 굽혀요.':'오른쪽은 X 증가, 위쪽은 Y 증가예요.'
- art=<><path d="M135 5V215H430" fill="none" stroke="#82949d"/><circle cx={X(u)} cy={Y(v)} r="14" fill="none" stroke={mint} strokeWidth="4"/><polyline points={[[135,Y(0)],arm?[X(15*Math.cos(a*Math.PI/180)),Y(15*Math.sin(a*Math.PI/180))]:[X(x),215],[X(x),Y(y)]].join(' ')} stroke="white" strokeWidth="7" fill="none"/><circle cx={X(x)} cy={Y(y)} r="9" fill={gold}/></>
+ art=<>{!arm&&Array.from({length:99},(_,i)=><circle key={i} cx={X(i%11)} cy={Y(Math.floor(i/11))} r="2" fill="#78909c"/>)}<path d="M135 5V215H430" fill="none" stroke="#82949d"/><circle cx={X(u)} cy={Y(v)} r="14" fill="none" stroke={mint} strokeWidth="4"/><polyline points={[[135,Y(0)],arm?[X(15*Math.cos(a*Math.PI/180)),Y(15*Math.sin(a*Math.PI/180))]:[X(x),215],[X(x),Y(y)]].join(' ')} stroke="white" strokeWidth="7" fill="none"/><circle cx={X(x)} cy={Y(y)} r="9" fill={gold}/></>
  }else if(id===13){
  pair(['별 한 개 점수',1,8],['완주 보너스',0,4])
  let stars=k+3,t=pick(10,23,37),n=a*stars+b
@@ -52,12 +52,12 @@ export function model(id,k,a,b){
  let pts=pidRun(a,.2,b),peak=Math.max(...pts),time=pick(3,2,1.3),err=Math.max(...pts.slice(time*100).map(x=>Math.abs(x-1)))
  task=time+'초 이후 오차 5% 이내, 최고 위치 1.10 이하로 맞추세요. 목표 1, I = 0.2.'
  ok=peak<=1.1&&err<=.05;read='최고 '+round(peak)+' · 이후 최대 오차 '+round(err*100)+'%';hint=peak>1.1?'지나쳐요. D를 키워 진동을 줄여 보세요.':'P를 높이거나 D를 조정해 더 빨리 접근해 보세요.'
- art=<><path d={'M20 100H460 M'+(20+time*440/6)+' 30V260'} stroke={mint} strokeDasharray="6 4" fill="none"/><polyline points={pts.map((x,j)=>[20+j*440/600,250-150*x]).join(' ')} fill="none" stroke={gold} strokeWidth="4"/></>
+ art=<><rect x={20+time*440/6} y="92.5" width={440-time*440/6} height="15" fill={mint} opacity=".38"/><text x="23" y="25" fontSize="16" fill={mint}>±5% · {time}s</text><path d={'M20 100H460 M'+(20+time*440/6)+' 30V260'} stroke={mint} strokeDasharray="6 4" fill="none"/><polyline points={pts.map((x,j)=>[20+j*440/600,250-150*x]).join(' ')} fill="none" stroke={gold} strokeWidth="4"/></>
  }else if(id===18){
  pair(['오른쪽 힘 (N)',1,8],['축까지 거리 (m)',1,8])
  let t=pick(6,20,42),n=a*b
  task='왼쪽 '+t/2+' N × 2 m와 균형을 맞추세요.'
- read='오른쪽 '+n+' N·m';ok=t===n;hint='오른쪽 힘과 거리의 곱을 왼쪽과 같게 만들어요.'
+ read=t+' N·m  /  '+n+' N·m';ok=t===n;hint='오른쪽 힘과 거리의 곱을 왼쪽과 같게 만들어요.'
  art=<><path d="M240 146l-30 65h60Z" fill="white"/><g transform={'rotate('+Math.tanh((n-t)/3)*13+' 240 146)'}><path d="M45 146H435" stroke="white" strokeWidth="8"/><circle cx="196" cy="118" r="22" fill={mint}/><circle cx={240+22*b} cy={140-3*a} r={3*a} fill={gold}/></g></>
  }else if(id===19){
  pair(['밝기 기준',0,255,5])
@@ -77,18 +77,67 @@ export function model(id,k,a,b){
  let loss=t=>data.reduce((s,x,i)=>s+(x>=t?(truth[i]?0:fp):truth[i]*fn),0),best=Math.min(...data.map(loss),loss(100))
  task='기준 이상이면 불량. 불량 누락 비용 '+fn+', 정상 오판 비용 '+fp+'. 총비용을 '+best+'까지 줄이세요. 주황 막대가 실제 불량입니다.'
  ok=loss(a)===best;read='총비용 '+loss(a);hint='선 위와 선에 걸린 막대는 불량으로 판정해요. 틀린 막대마다 비용을 더하세요.'
- art=<>{data.map((n,j)=><g key={j}><rect x={40+j*70} y={235-n*2} width="40" height={n*2} fill={truth[j]?gold:mint}/><text x={48+j*70} y="263" fill="white" fontSize="19">{n}</text></g>)}<path stroke="white" strokeWidth="3" d={'M20 '+(235-2*a)+'H460'}/></>
+ art=<>{data.map((n,j)=><g key={j}><rect x={40+j*70} y={235-n*2} width="40" height={n*2} fill={truth[j]?gold:mint}/>{(n>=a)!==Boolean(truth[j])&&<text x={60+j*70} y="44" textAnchor="middle" fill="#ff896f" fontSize="22">×</text>}<text x={48+j*70} y="263" fill="white" fontSize="19">{n}</text></g>)}<path stroke="white" strokeWidth="3" d={'M20 '+(235-2*a)+'H460'}/></>
  }
  return {controls,art,ok,read,task,hint}
 }
 
+
+const briefing={
+ 6:'바퀴를 키우거나 더 많이 돌려 노란 막대 끝을 세로선에 맞추세요.',
+ 9:'리프트가 무거운 짐을 들어야 합니다. 출력 기어가 커지면 힘은 늘지만 속도는 줄어듭니다.',
+ 10:'흰 원은 출발점, 노란 점은 끝점입니다. 두 점이 만나는지 확인하세요.',
+ 12:'노란 집게를 초록 원에 넣으세요. X는 가로, Y는 높이입니다.',
+ 13:'별을 하나 더 얻을 때마다 점수가 늘어납니다. 보너스는 마지막에 한 번만 더합니다.',
+ 15:'센서가 실제보다 크게 읽으면 빼고, 작게 읽으면 더합니다.',
+ 17:'정지선을 지나치지 않게 조절합니다. P는 목표로 끌어당기는 힘, D는 움직임을 늦추는 제동 역할입니다.',
+ 18:'긴 손잡이로 문을 열면 힘이 덜 듭니다. 오른쪽 추의 힘과 위치를 바꿔 수평을 맞추세요.',
+ 19:'왼쪽은 원본, 오른쪽은 카메라가 남긴 부분입니다. 밝기 기준을 바꿔 배경을 지워 보세요.',
+ 21:'어깨로 방향을 잡고 팔꿈치로 거리를 조절하세요. 노란 점과 초록 원의 간격이 오차입니다.',
+ 22:'같은 거리를 잰 두 센서의 값이 다릅니다. 분산이 작을수록 덜 흔들리니 그쪽에 더 큰 비중을 주세요.',
+ 23:'공장 검사에서 ×는 잘못 판정한 제품입니다. 불량을 놓치는 비용과 정상 제품을 버리는 비용을 비교하세요.'
+}
 export function Bench({id,k,win}){
  const init=model(id,k,10,10).controls.map(([_,min])=>min)
- const [vals,set]=useState(init),[msg,say]=useState('')
+ const [vals,set]=useState(init),[last,store]=useState(null),[help,toggle]=useState(false)
  const {controls,art:raw,ok,read,task,hint}=model(id,k,...vals)
  const [a,b]=useMotion(vals[0],vals[1])
- const art=[9,19].includes(id)?raw:model(id,k,id===10?vals[0]:a,b).art
- return <><div className="stage"><svg viewBox="0 0 480 290">{art}</svg><p>{read}</p></div><div className="tools"><b>{task}</b>
- {controls.map(([name,min,max,step=1],i)=><label key={name}>{name}　<strong>{vals[i]}</strong><input type="range" min={min} max={max} step={step} value={vals[i]} onChange={e=>{set(vals.map((n,j)=>i===j?+e.target.value:n));say('')}}/></label>)}
- <button className="go" onClick={()=>ok?win():say(hint)}>결과 확인　→</button><p aria-live="polite">{msg}</p></div></>
+ const art=[9,19,23].includes(id)?raw:model(id,k,id===10?vals[0]:a,b).art
+ const [x,y]=vals
+ const delta=(d)=>d>0?'+'+round(d):String(round(d))
+ let metric=''
+ if(id===6)metric='Δ '+delta((x*y-[6,16,35][k])*Math.PI)+' cm'
+ if(id===9)metric='힘'+' '+(y/x>=[2,1.5,3][k]?'✓':'↓')+'   ·   '+'속도'+' '+(y/x<=[2,1.5,3][k]?'✓':'↓')
+ if(id===10)metric='Δ '+delta(x*y-360)+'°'
+ if(id===12)metric='X '+delta(x-[4,8,3][k])+'   Y '+delta(y-[3,6,7][k])
+ if(id===13)metric='Δ '+delta((3+k)*x+y-[10,23,37][k])
+ if(id===15)metric='Δ '+delta(x+[4,-6,9][k])+' cm'
+ if(id===17)metric='P '+x+'   D '+y
+ if(id===18)metric='Δ '+delta(x*y-[6,20,42][k])+' N·m'
+ if(id===19)metric='기준'+' '+x
+ if(id===21)metric='허용 오차'+' 0.5'
+ if(id===22)metric='A '+x+'%   B '+(100-x)+'%'
+ if(id===23)metric='불량 기준'+' ≥ '+x+'%'
+ function adjust(i,n){set(vals.map((v,j)=>i===j?n:v))}
+ return <><div className="stage">
+ <div className="labHUD"><span>{'0'+(k+1)} / 03</span><strong>{metric}</strong></div>
+ <svg viewBox="0 0 480 290">{art}</svg><p aria-live="polite">{read}</p>
+ {last&&<div className="labRef">A · {last.read}</div>}
+ </div><div className="tools">
+ <b>{task}</b>
+ <div className="labExplain">{briefing[id]}</div>
+ {controls.map(([name,min,max,step=1],i)=><div className="labDial" key={name}>
+ <div>{name}<strong>{vals[i]}</strong></div>
+ <div><button disabled={vals[i]<=min} aria-label={name+' −'+step} onClick={()=>adjust(i,vals[i]-step)}>−</button>
+ <input type="range" aria-label={name} min={min} max={max} step={step} value={vals[i]} onChange={e=>adjust(i,+e.target.value)}/>
+ <button disabled={vals[i]>=max} aria-label={name+' +'+step} onClick={()=>adjust(i,vals[i]+step)}>+</button></div></div>)}
+ <div className="labActions">
+ <button onClick={()=>store({vals,read})}>{last?'기준 갱신':'비교값 저장'}</button>
+ {last&&<button onClick={()=>set(last.vals)}>복원</button>}
+ <button onClick={()=>{set(init);toggle(false)}}>초기화</button>
+ </div>
+ {last&&<small className="labCompare">A · {last.vals.join(' / ')} → {vals.join(' / ')}</small>}
+ <button className={ok?'go labReady':'go'} onClick={()=>ok?win():toggle(!help)}>{ok?'✓ 목표 달성 · 결과 보기':help?'힌트 닫기':'조정 방향 보기'}</button>
+ {help&&!ok&&<div className="labExplain" role="status">{hint}</div>}
+ </div></>
 }
