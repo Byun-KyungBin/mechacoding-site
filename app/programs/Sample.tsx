@@ -1,4 +1,6 @@
 'use client'
+import Stretch from '@/app/projects/Stretch'
+import LabView from '@/app/projects/LabView'
 import {useState} from 'react'
 import styles from './Sample.module.css'
 
@@ -159,7 +161,7 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
     <div className={styles.label}>{t('수업 체험','Try it')} · {concept}</div>
     <h4>{question}</h4>
     <p>{task}</p>
-    <svg viewBox="0 0 280 112" aria-hidden="true">{plot}</svg>
+    <LabView en={en} data={{num,choice,run}}><svg viewBox="0 0 280 112" aria-hidden="true">{plot}</svg></LabView>
     <div className={styles.tools}>
       <span>{hints[num-1]}</span>
       <button type="button" onClick={()=>{mark(false);set(num===1?-1:0);repeat(run+1)}}>↺ {t('처음부터','Reset')}</button>
@@ -168,6 +170,7 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
     <p aria-live="polite" aria-atomic="true" className={styles.feedback} data-answer={attempted?(correct?'yes':'no'):'ready'}>
       <span key={run} className={styles.answer}>{attempted?<><strong>{correct?t('정답입니다!','Correct!'):t('다시 생각해 보세요','Try again')}</strong> {result}</>:num===1?result:t('선택하면 결과와 이유를 확인할 수 있어요.','Choose an option to see what happens and why.')}</span>
     </p>
+    {attempted&&correct&&num>=3&&<Stretch num={num} en={en}/>}
     <a className={styles.mission} href={(en?'/en':'')+'/programs/lab?stage='+num+'#course-'+mission}>
       <span>{t('실습 미션','Lab')} · {title}</span><span aria-hidden="true">→</span>
     </a>

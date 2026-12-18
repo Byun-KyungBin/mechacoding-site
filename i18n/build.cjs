@@ -30,7 +30,7 @@ function translate(file){
    .replaceAll("from './motion'","from '../../app/robotics-lab/motion'")
    .replace("from './art'","from '../../app/robotics-lab/art'")
    .replace("from './robotics-lab/motion'","from '../app/robotics-lab/motion'")
- if(file==='programs/page.tsx'||file==='page.tsx')s=s.replaceAll('en={false}', 'en={true}')
+ s=s.replaceAll('en={false}', 'en={true}')
  if(file.endsWith('Journey.jsx'))s=s.replace('(k+1)+" complete!"','"Level "+(k+1)+" complete!"')
  write('generated-en/'+file,s)
 }
