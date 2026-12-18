@@ -1,12 +1,11 @@
 'use client'
-import SelectionMark from '../app/SelectionMark'
 import {useState,useEffect,useRef} from 'react'
 import './studio.css'
 import './edition.css'
 
 type Props={en:boolean}
 const courses=[
-['Discovery','Pre-K – K','/images/studio/young.jpg',54,'조립한 로봇에 명령을 하나씩 더하며 움직임의 순서를 배웁니다.','Build a robot and test one command at a time.'],
+['Discovery','Pre-K – K','/images/studio/build.jpg',54,'조립한 로봇에 명령을 하나씩 더하며 움직임의 순서를 배웁니다.','Build a robot and test one command at a time.'],
 ['Foundation','Grades 1–4','/images/studio/car.jpg',42,'거리 센서가 읽은 값에 따라 로봇을 멈추는 조건을 정합니다.','Decide when a robot should stop using distance readings.'],
 ['VEX IQ Competition','Grades 1–9','/images/studio/relay.jpg',40,'공을 안정적으로 받아낼 수 있도록 입구의 너비와 각도를 조정합니다.','Adjust the intake to collect a ball consistently.'],
 ['VEX V5 Competition','Grades 7–12','/images/studio/championship.jpg',50,'기어비에 따라 달라지는 속도와 힘을 비교해 경기 전략을 세웁니다.','Compare torque and speed when choosing a gear ratio for competition.'],
@@ -46,10 +45,9 @@ function Highlight({photo,clip,alt,en,position,story=false}:{photo:string,clip:s
 function note(i:number,en:boolean){
   return i===3?(en?'Competition archive':'대회 자료 사진'):i===4?(en?'Binary display project':'이진수 회전판 작품'):''
 }
-export function CourseImage({num,en,manual=false}:Props & {num:number,manual?:boolean}){
+export function CourseImage({num,en}:Props & {num:number}){
   const c=courses[num-1]
   const clip=['','edge','relay','','binary','mobile','present'][num-1]
-  if(clip && manual)return <ExampleFilm clip={'/images/'+(clip==='present'?'studio':'projects')+'/'+clip+'.mp4'} photo={c[2]} alt={c[0]} en={en}/>
   if(clip)return <Highlight key={clip} photo={c[2]} clip={'/images/'+(clip==='present'?'studio':'projects')+'/'+clip+'.mp4'} alt={note(num-1,en)||c[0]} en={en} position={c[3]}/>
   return <img src={c[2]} loading="lazy" decoding="async" className="w-full h-full object-cover lg:absolute lg:inset-0" style={{objectPosition:'50% '+c[3]+'%'}} alt={note(num-1,en)||c[0]}/>
 }
@@ -57,34 +55,6 @@ export function PhotoNote({en}:Props){
   return <>{en?'Photos from our academy illustrate the programs. V5 shows a competition scene and Software & AI features a student’s binary display.':'메카코딩 수업과 작품, 대회에서 촬영한 사진입니다. V5는 대회 현장, 소프트웨어·AI는 학생이 만든 이진수 회전판으로 소개합니다.'}</>
 }
 
-export function CourseBrowser({en}:Props){
-  const [i,select]=useState(0)
-  const c=courses[i]
-  return <div className="mcStudio">
-      <div className="courses">
-        <select className="courseSelect" aria-label={en?"Select a program":"과정 선택"} value={i} onChange={e=>select(Number(e.target.value))}>{courses.map(([name],j)=><option key={name} value={j}>0{j+1}　{name}</option>)}</select>
-        <div className="panel" aria-live="polite">
-          <CourseImage key={i} num={i+1} en={en}/>
-          <a key={i} className="mcCaption" href={(en?'/en':'')+'/programs#stage-'+(i+1)}><small>{[c[1],note(i,en)].filter(Boolean).join(' · ')}</small><h3>{c[0]} </h3><p>{en?c[5]:c[4]}</p><strong>{en?"Explore this program":"수업 내용과 체험 보기"} ↗</strong></a>
-        </div>
-        <div className="list">{courses.map(([title],j)=>
-          <button key={title} data-course={j+1} aria-pressed={i===j} onClick={e=>{
-            select(j)
-            const el=e.currentTarget
-            if(el.parentElement!.scrollWidth>el.parentElement!.clientWidth)
-              el.parentElement!.scrollTo({left:el.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
-          }}><span>0{j+1}</span>{title}<em>{i===j?'↙':'↗'}</em></button>
-        )}<SelectionMark value={i}/></div>
-      </div>
-
-  </div>
-}
-export function GuideTitle({en}:Props){
-  return <div className="guideHeading">
-    <div><small>Programs</small><h2>{en?'Programs by grade':'학년별 교육과정'}</h2></div>
-    <a href={en?'/en/programs':'/programs'}>{en?'Compare all 7 programs':'전체 7개 과정 비교'} ↗</a>
-  </div>
-}
 export function ClassStory({en}:Props){
   return <div className="mcStudio">
 <section className="wrap" id="projects"><div className="eyebrow">In the classroom</div><h2>{en?<>Three challenges in class</>:<>수업에서 마주하는 세 가지 문제</>}</h2><div className="story">
@@ -94,34 +64,5 @@ export function ClassStory({en}:Props){
 </div></section>
 
 
-  </div>
-}
-
-function ExampleFilm({clip,photo,alt,en}:Props & {clip:string,photo:string,alt:string}){
-  const ref=useRef<HTMLVideoElement>(null)
-  const [playing,setPlaying]=useState(false)
-  const [failed,setFailed]=useState(false)
-  useEffect(()=>{
-    const v=ref.current!
-    const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)v.pause()})
-    observer.observe(v)
-    const hide=()=>{if(document.hidden)v.pause()}
-    document.addEventListener('visibilitychange',hide)
-    return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',hide)}
-  },[])
-  const label=playing?(en?'Pause':'일시 정지'):(en?'Play video':'예시 영상 재생')
-  return <div className="mcHighlight exampleFilm">
-    <img src={photo} loading="lazy" alt=""/>
-    <video ref={ref} muted playsInline preload="none" poster={photo} aria-label={alt}
-      onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)}
-      onError={()=>setFailed(true)}/>
-    <button type="button" aria-label={label+' · '+alt} data-playing={playing} onClick={()=>{
-      const v=ref.current!
-      if(!v.paused){v.pause();return}
-      document.querySelectorAll<HTMLVideoElement>('.exampleFilm video').forEach(other=>{if(other!==v)other.pause()})
-      if(!v.src||failed)v.src=clip
-      setFailed(false)
-      v.play().catch(err=>{if(err.name!=='AbortError')setFailed(true)})
-    }}><span>{playing?'Ⅱ':'▶'}　{failed?(en?'Retry':'다시 시도'):label}</span></button>
   </div>
 }

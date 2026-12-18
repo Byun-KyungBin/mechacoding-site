@@ -7,7 +7,7 @@ import ProgramFinder from '../app/ProgramFinder'
 import HomeSections from '../app/HomeSections'
 import Link from 'next/link';
 
-import {CourseBrowser,GuideTitle,ClassStory} from '../app/AcademyShowcase'
+import {ClassStory} from '../app/AcademyShowcase'
 
 const slides = [
   {
@@ -118,15 +118,19 @@ export default function HomePage() {
       </div>
 
       {/* Recommended Path */}
-      <section className="gradeHub" id="programs">
-        <div className="mcGuide">
-          <GuideTitle en={false}/>
+      <div id="programs" className="bg-gray-50">
+        <div className="mcGuide mx-auto px-5 py-16 lg:py-20">
+          <div className="text-center">
+            <p className="text-sm font-medium text-black/50 uppercase tracking-[0.3em] mb-3">Academic Pathways</p>
+            <h2 className="text-3xl md:text-4xl font-bold">성장 단계에 맞춘{' '}<br className="md:hidden"/>교육과정</h2>
+            <p className="mt-4 text-gray-600">학년을 고르면 과정별 학습 주제와 프로젝트 예시를 나란히 볼 수 있습니다.</p>
+          </div>
           <div className="mcGrades">
             {['전체','5~7세','초1~3','초4','초5~6','중1~3','고1~3'].map((g,i)=>
               <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}>{g}</button>)}<SelectionMark value={grade}/>
           </div>
-          {grade===0 ? <CourseBrowser en={false}/> : <ProgramFinder key={grade} grade={grade} en={false}/>}
-          {grade>0 && <div aria-live="polite" className="mcPaths">
+          <ProgramFinder key={grade} grade={grade} en={false}/>
+          <div aria-live="polite" className="mcPaths">
             {[
               { age: '5~7세 · Pre-K–K', title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: "블록 명령의 순서에 따라 달라지는 로봇의 경로를 관찰합니다." },
               { age: '초1~3 · 초4 입문 | Grades 1–4', title: 'Foundation', desc: '로보틱스 · 코딩 기초', groups: [2,3], example: "거리 센서의 측정값을 기준으로 로봇의 정지 조건을 설계합니다." },
@@ -149,10 +153,10 @@ export default function HomePage() {
                 <span className="mcMore">과정 상세 <span aria-hidden="true">↗</span></span>
               </Link>
             ))}
-          </div>}
-          {grade>0 && <p className="text-center mt-6 text-sm text-gray-600">학년은 과정을 고르기 위한 기준입니다. 학생의 경험과 목표에 따라 시작 지점은 달라질 수 있습니다.</p>}
+          </div>
+          <p className="text-center mt-6 text-sm text-gray-600">학년은 과정을 고르기 위한 기준입니다. 학생의 경험과 목표에 따라 시작 지점은 달라질 수 있습니다.</p>
         </div>
-      </section>
+      </div>
 
       <HomeSections area="work" en={false}/>
       <HomeSections area="coach" en={false}/>
