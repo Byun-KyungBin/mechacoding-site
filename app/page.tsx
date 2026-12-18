@@ -198,7 +198,6 @@ export default function HomePage() {
         </div>
       </div>
 
-      <HomeSections area="growth" en={false}/>
       {/* Why MechaCoding */}
       <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
         <div className="max-w-3xl mx-auto text-center mb-16 break-keep [text-wrap:balance]">

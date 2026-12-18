@@ -1,7 +1,7 @@
 import WorkLoops from './WorkLoops'
 import Link from 'next/link'
 
-export default function HomeSections({area,en}:{area:'work'|'growth'|'coach',en:boolean}){
+export default function HomeSections({area,en}:{area:'work'|'coach',en:boolean}){
  const t=(ko:string,eng:string)=>en?eng:ko
  const prefix=en?'/en':''
  if(area==='work')return <section className="mcStory mcWorks">
@@ -20,17 +20,6 @@ export default function HomeSections({area,en}:{area:'work'|'growth'|'coach',en:
  <h3>{title} <span aria-hidden="true">↗</span></h3><p>{desc}</p></Link>)}
  </WorkLoops><Link className="mcNext" href={prefix+'/projects'}>{t('작품 6개와 실제 시연 보기','View all six projects and demos')} ↗</Link>
  </section>
- if(area==='growth')return <section className="mcInk"><div className="mcStory">
- <small>How students grow</small>
- <h2>{t('수업이 쌓이면, 질문이 달라집니다.','As students grow, their questions change.')}</h2>
- <p>{t('메카코딩이 수업에서 목표로 하는 변화를 예로 들었습니다.','These examples illustrate what we want students to learn.')}</p>
- {[
- [t('어떻게 만들어요?','How do I build it?'),t('먼저 제가 그린 설계를 보여드릴게요.','Let me show you my sketch first.')],
- [t('로봇이 안 멈춰요.','It won’t stop.'),t('센서가 읽은 거리부터 확인해 볼게요.','I’ll check the distance reading first.')],
- [t('어떤 방법이 맞아요?','Which way works?'),t('두 방법을 같은 조건에서 시험해 봤어요.','I tested both under the same conditions.')],
- [t('선생님이 해 주세요.','Can you do it for me?'),t('바퀴만 바꿔서 다시 해 볼게요.','I’ll change just the wheels and try again.')]
- ].map(([a,b])=><div className="mcChange" key={a}><span>{a}</span><i aria-hidden="true">→</i><strong>{b}</strong></div>)}
- </div></section>
  return <section className="mcProfile"><div className="mcStory">
  <div className="mcCoach"><img loading="lazy" src="/images/director.jpg" alt={t('변경빈 대표원장','Director Kyungbin Byun')}/>
  <div><small>Director &amp; Head Coach</small>

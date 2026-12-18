@@ -109,13 +109,6 @@ html { scroll-behavior: smooth; }
 .mcCases h3{display:flex;justify-content:space-between;gap:8px}
 .mcCases h3 span{color:#276451}
 .mcNext{display:inline-flex;align-items:center;min-height:46px;font-weight:650;font-size:15px;border-bottom:1px solid;margin-top:26px}
-.mcInk{background:#112925;color:white}
-.mcInk .mcStory{max-width:970px}
-.mcInk :is(small,p){color:#ccdad3}
-.mcInk p{margin-bottom:32px}
-.mcChange{display:grid;grid-template-columns:34% 6% 1fr;align-items:center;border-top:1px solid #ffffff36;padding:22px 0;gap:8px;font-size:clamp(16px,1.65vw,23px);line-height:1.55;letter-spacing:-.025em}
-.mcChange span{color:#c8d5d1;font-size:.9em}
-.mcChange i{font-style:normal;color:#d4bb88}
 .mcProfile{background:#f6f6f3}
 .mcCoach,.mcRecord{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:7%}
 .mcStory :is(.mcCoach,.mcRecord) h2{font-size:clamp(24px,2.5vw,36px)}
@@ -134,8 +127,6 @@ html { scroll-behavior: smooth; }
 .mcCases img{aspect-ratio:1.45}
 .mcCases h3{margin-top:14px}
 .mcStory p{font-size:14px}
-.mcChange{grid-template-columns:18px 1fr;gap:4px;padding:16px 0}
-.mcChange span{grid-column:2}
 .mcStory h2{margin-bottom:18px}
 .slide h1{font-size:clamp(22px,6.9vw,32px)}
 }
