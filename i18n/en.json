@@ -736,5 +736,6 @@
   "학생이 직접 쓰는 프롬프트": "A student prompt",
   "“거리(cm)를 입력받아 10 이하면 STOP, 10보다 크면 GO를 반환하는 Python 함수를 작성해 줘. 9, 10, 11을 넣었을 때 결과와 이유를 표로 보여 줘.”": "“Write a Python function that takes a distance in centimeters. Return STOP for 10 or less and GO for anything greater. Show the results for 9, 10 and 11 in a table and explain each one.”",
   "실행하고 다시 묻습니다": "Run it and follow up",
-  "예상한 결과는 STOP, STOP, GO입니다. 직접 실행해 비교한 뒤, 10에서 오류가 나면 “10일 때 어떤 조건이 거짓이 되는지 힌트만 줘”라고 요청합니다. 수정은 학생이 맡습니다.": "Expect STOP, STOP, GO. Run the function and compare. If the test at 10 fails, ask, “Give me just a hint. Which condition is false at 10?” The student makes the correction."
+  "예상한 결과는 STOP, STOP, GO입니다. 직접 실행해 비교한 뒤, 10에서 오류가 나면 “10일 때 어떤 조건이 거짓이 되는지 힌트만 줘”라고 요청합니다. 수정은 학생이 맡습니다.": "Expect STOP, STOP, GO. Run the function and compare. If the test at 10 fails, ask, “Give me just a hint. Which condition is false at 10?” The student makes the correction.",
+  "사진은 과정 이해를 돕는 예시이며 메카코딩의 실제 수업 장면은 아닙니다.": "Photos illustrate the programs and do not depict classes at MechaCoding."
 }
