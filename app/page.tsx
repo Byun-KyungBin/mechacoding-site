@@ -181,7 +181,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { img: '/images/course-discovery.webp', badge: 'bg-green-500', badgeText: '입문', age: '5~7세 · Pre-K–K', label: 'DISCOVERY', title: '로보틱스 · 코딩 입문', desc: "블록 명령의 순서를 바꾸면 로봇의 움직임이 어떻게 달라지는지 관찰합니다.", color: 'text-green-400' },
-            { img: '/images/course-foundation.webp', badge: 'bg-blue-600', badgeText: '기초', age: '초1~초3 · Grades 1–3', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: "센서가 읽은 거리에 따라 로봇의 속도와 방향을 조절합니다.", color: 'text-blue-400' },
+            { img: '/images/course-foundation.webp', badge: 'bg-blue-600', badgeText: '기초', age: '초1~3 · 초4 입문 | Grades 1–4', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: "센서가 읽은 거리에 따라 로봇의 속도와 방향을 조절합니다.", color: 'text-blue-400' },
             { img: '/images/course-vex-iq.webp', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3 · Grades 1–9', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: "역할을 나누고, 경기 전략에 맞춰 로봇의 구조와 코드를 조정합니다.", color: 'text-red-400' },
             { img: '/images/course-software-ai.webp', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: "로봇의 동작을 논리로 설계하고, AI가 쓴 코드를 직접 확인합니다.", color: 'text-purple-400' },
           ].map((card, i) => (
@@ -226,7 +226,7 @@ export default function HomePage() {
           <div aria-live="polite" className="mcPaths">
             {[
               { age: '5~7세 · Pre-K–K', title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: "블록 명령의 순서에 따라 달라지는 로봇의 경로를 관찰합니다." },
-              { age: '초1~초3 · Grades 1–3', title: 'Foundation', desc: '로보틱스 · 코딩 기초', groups: [2], example: "거리 센서의 측정값을 기준으로 로봇의 정지 조건을 설계합니다." },
+              { age: '초1~3 · 초4 입문 | Grades 1–4', title: 'Foundation', desc: '로보틱스 · 코딩 기초', groups: [2,3], example: "거리 센서의 측정값을 기준으로 로봇의 정지 조건을 설계합니다." },
               { age: '초1~중3 · Grades 1–9', title: 'VEX IQ Competition', desc: "VEX IQ 설계와 경기 전략", groups: [2,3,4,5], example: "경기 경로별 주행 시간과 성공률을 비교해 팀의 전략을 정합니다." },
               { age: '중1~고3 · Grades 7–12', title: 'VEX V5 Competition', desc: "VEX V5 정밀 설계와 제어", groups: [5,6], example: "기어비에 따른 회전 속도와 인양 능력의 변화를 측정합니다." },
               { age: '초5~고3 · Grades 5–12', title: 'Software & AI', desc: '코딩 로직 · AI 프롬프트 설계', groups: [4,5,6], example: "센서 값을 바꿔 가며 AI가 만든 코드에서 잘못된 정지 조건을 찾아 고칩니다." },
@@ -236,7 +236,13 @@ export default function HomePage() {
               <Link key={item.title} href={"/programs#stage-"+(i+1)}>
                 <span className="mcStage">0{i+1}</span>
                 <div><small>{item.age}</small><h3>{item.title}</h3></div>
-                <div><strong>{item.desc}</strong><p>{item.example}</p></div>
+                <div>
+                  {grade===3 && item.title==='Foundation' ? (
+                    <><strong>처음이라면 · 로봇 조립과 코딩 기초</strong><p>바퀴를 달아 로봇을 움직이고, 컵 앞에서 멈추도록 센서와 코드를 연결해 봅니다.</p></>
+                  ) : grade===3 && item.title==='VEX IQ Competition' ? (
+                    <><strong>팀으로 도전하고 싶다면 · 대회 준비</strong><p>팀원과 주행 경로를 정하고, 여러 번 달려 가장 안정적인 방법을 찾습니다.</p></>
+                  ) : <><strong>{item.desc}</strong><p>{item.example}</p></>}
+                </div>
                 <span className="mcMore">과정 상세 <span aria-hidden="true">↗</span></span>
               </Link>
             ))}

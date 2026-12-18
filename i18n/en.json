@@ -860,5 +860,10 @@
   "평균은 둘 다 100cm입니다. 이번에는 매번 목표에서 얼마나 벗어났는지 그래프에 표시합니다.": "Both average 100 cm. Plot how far each run landed from the target.",
   "가장 크게 빗나간 거리는 각각 1cm와 10cm입니다. 좁은 구역에 정차할 때 어떤 로봇을 선택할지 그래프와 함께 연구 노트에 남깁니다.": "The largest errors are 1 cm and 10 cm. Students use the graph to justify which robot they would choose for a narrow stopping zone.",
   "수업 예시": "Class example",
-  "정지": "Stop"
+  "정지": "Stop",
+  "초1~3 · 초4 입문 | Grades 1–4": "Grades 1–3 · Grade 4 beginners",
+  "처음이라면 · 로봇 조립과 코딩 기초": "New to robotics? Start here",
+  "바퀴를 달아 로봇을 움직이고, 컵 앞에서 멈추도록 센서와 코드를 연결해 봅니다.": "Build a wheeled robot, get it moving, then use a sensor and code to stop it before it reaches a cup.",
+  "팀으로 도전하고 싶다면 · 대회 준비": "Ready for a team challenge?",
+  "팀원과 주행 경로를 정하고, 여러 번 달려 가장 안정적인 방법을 찾습니다.": "Plan a route with teammates and test it repeatedly to find the most reliable approach."
 }
