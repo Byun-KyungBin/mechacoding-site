@@ -81,3 +81,7 @@
 .mcRotor{transform-origin:160px 65px;animation:mcSpin linear infinite}
 @keyframes mcSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.mcRotor{animation:none}}
+.mcPower{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:8px}
+.mcPower input{min-width:0;flex:1;height:44px;accent-color:#165744;touch-action:pan-y}
+.mcPower b{white-space:nowrap}
+.mcLast{padding:12px 0;border-top:1px solid #d6ddd8;font-size:13px;color:#4e5754;line-height:1.6}

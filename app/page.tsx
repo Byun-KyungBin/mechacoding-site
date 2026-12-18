@@ -1,48 +1,49 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import HomeSections from '../app/HomeSections'
 import Link from 'next/link';
 
 const slides = [
   {
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-robotics-lab.webp')",
     label: 'Robotics · Software · AI',
-    title: "우리는 학생의 로봇을\n대신 만들어주지 않습니다.",
-    desc: "시간이 걸려도 원리는 함께 짚고, 설계와 조립은 학생이 직접 합니다.",
+    title: "내가 설계한 로봇이\n내 코드로 움직입니다.",
+    desc: "첫 조립부터 마지막 테스트까지, 학생이 직접 만들고 설명합니다.",
     sub: ['5세~고3 · Pre-K–Grade 12', 'VEX Robotics · Python · Arduino · AI', "체험 수업 · 레벨 진단"],
   },
   {
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-debugging.webp')",
     label: 'Project-Based Learning',
-    title: "정답은 1분이면\n알려줄 수 있습니다.\n우리는 일부러\n30분을 기다립니다.",
-    desc: "어제는 선생님과 찾았던 오류를 오늘은 학생이 먼저 찾아 고칩니다.",
+    title: "한 번에 고쳐 주면,\n한 번 배울 기회가\n사라집니다.",
+    desc: "코치는 어디를 살펴볼지 묻고, 학생은 원인을 찾아 고칩니다.",
     sub: [],
   },
   {
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-competition.webp')",
     label: 'VEX Robotics Competition',
-    title: "대회 출전권은 운이 아니라,\n수십 번 뜯어고친\n노트가 따냅니다.",
-    desc: "실패한 주행도 기록으로 남기면, 다음 설계의 근거가 됩니다.",
+    title: "경기가 끝나면\n다음 설계가 시작됩니다.",
+    desc: "경기 영상과 주행 기록을 나란히 놓고 팀이 함께 다음 실험을 정합니다.",
     sub: [],
   },
   {
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-explaining.webp')",
-    label: 'Software & AI',
-    title: "작동만 하는 로봇은\n반쪽입니다.\n이유를 말로 설명해야\n완성입니다.",
-    desc: "“왜 여기서 속도를 줄였니?” 코드가 작동한 뒤에 묻는 질문입니다.",
+    label: 'Design Review',
+    title: "왜 여기서\n속도를 줄였나요?",
+    desc: "학생이 센서값과 코드를 짚어 가며 자신의 선택을 설명합니다.",
     sub: [],
   },
   {
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-desk.webp')",
-    label: 'Study Habits',
-    title: "코드를 짜는 AI는\n이미 많습니다.\n우리는 그 AI를\n지휘할 아이를 기릅니다.",
-    desc: "우리가 가르치는 것은 공부하는 방법입니다.",
+    label: 'Software & AI',
+    title: "AI가 코드를 쓰면,\n학생은 어떻게 검증할까요?",
+    desc: "먼저 결과를 예상하고, 틀리기 쉬운 조건부터 시험합니다.",
     sub: [],
   },
 ];
 
 export default function HomePage() {
-  const [grade,setGrade] = useState(0);
+  const [paused,pause]=useState(false); const [grade,setGrade] = useState(0);
   const [current, setCurrent] = useState(0);
   const [ready, setReady] = useState<number[]>([0]);
 
@@ -52,12 +53,12 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const timer = setInterval(() => {
       if(!document.activeElement?.closest(".slide"))setCurrent(prev => (prev + 1) % slides.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [paused]);
 
   return (
     <>
@@ -90,7 +91,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="slide-buttons">
-              <Link href="/contact" className="hero-cta-btn hero-cta-btn--white">
+              <Link href="/contact" tabIndex={current===i?0:-1} className="hero-cta-btn hero-cta-btn--white">
                 교육 상담 및 레벨 진단
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
               </Link>
@@ -99,10 +100,10 @@ export default function HomePage() {
         ))}
         {/* Dots */}
         <div className="absolute bottom-24 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex items-center gap-1">
-          {slides.map((_, i) => (
+          <button type="button" className="mcPause" aria-label={paused?"슬라이드 재생":"슬라이드 멈춤"} onClick={()=>pause(!paused)}>{paused?"▶":"Ⅱ"}</button>{slides.map((_, i) => (
             <button
               key={i}
-              aria-label={"Slide "+(i+1)} aria-pressed={i===current} onClick={() => setCurrent(i)}
+              aria-label={"Slide "+(i+1)} aria-pressed={i===current} onClick={() => {setReady(slides.map((_,k)=>k));setCurrent(i);pause(true)}}
               className="p-2"
             >
               <span className={`block h-1 w-8 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/35'}`} />
@@ -111,106 +112,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Why MechaCoding */}
-      <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
-        <div className="max-w-3xl mx-auto text-center mb-16 break-keep [text-wrap:balance]">
-          <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Why MechaCoding</p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 leading-tight">
-            <span className="block">AI가 짠 코드,</span>
-            <span className="block">틀린 줄은 누가 찾을까요?</span>
-          </h2>
-          <p className="text-base sm:text-lg text-gray-500 leading-relaxed mb-6">
-            “장애물까지 10cm 이하면 멈춰.”{' '}<br className="hidden sm:inline" />
-            AI가 ‘10cm 미만’으로 코드를 썼다면, 정확히 10cm에서 로봇은 어떻게 움직일까요?
-          </p>
-          <p className="text-base sm:text-lg text-gray-500 leading-relaxed">
-            학생이 먼저 조건을 말로 정리합니다. 그다음 AI에 요청하고, 마지막으로 결과를 직접 확인합니다.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>, title: "로직부터 설계합니다", desc: "거리를 반복해서 읽고, 10cm 이하면 정지, 그보다 멀면 전진하도록 순서를 정합니다." },
-            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>, title: "AI에 정확히 요청합니다", desc: "“거리는 cm 단위야. 10cm도 정지에 포함해. 파이썬 함수로 쓰고, 조건마다 설명해 줘.”" },
-            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>, title: "답을 직접 검증합니다", desc: "9, 10, 11을 차례로 넣어 봅니다. 10에서 전진이 나오면 ‘미만’을 ‘이하’로 고치고 다시 시험합니다." },
-          ].map((item, i) => (
-            <div key={i} className="why-card text-center">
-              <div className="w-14 h-14 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-5">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">{item.icon}</svg>
-              </div>
-              <h3 className="text-lg font-bold mb-2">{item.title}</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Stance: why no winter crash course */}
-      <div className="bg-gray-50">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24 break-keep">
-          <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Our Stance</p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-snug [text-wrap:balance]">우리가 겨울방학 단기 특강을 하지 않는 이유</h2>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-            <div>
-              <p className="border-t border-black/80 pt-6 text-xl sm:text-2xl font-semibold leading-[1.55] [text-wrap:balance]">
-                4주 만에 실력이 늘기를 바라신다면, 저희와는 맞지 않습니다.
-              </p>
-              <p className="mt-5 text-[13px] text-gray-400">변경빈 대표원장 · 메카코딩학원</p>
-            </div>
-            <div className="space-y-5 text-[15px] leading-[1.85] text-gray-600 [text-wrap:pretty]">
-              <p>빨리 완성된 로봇을 보고 싶은 조급함이, 아이가 스스로 생각할 시간을 빼앗습니다.</p>
-              <p>로봇은 한 번 움직였다고 익히는 것이 아닙니다. 같은 조건에서 다시 달리고, 실패한 이유를 적고, 다음 시도를 스스로 정하는 데 시간이 걸립니다.</p>
-              <p>짧은 특강은 그 시간을 대신 채워 줄 뿐입니다. 그래서 겨울방학에도 정규 과정과 같은 기준으로 수업합니다. 진도를 앞당기는 대신, 아이가 설명할 수 있는 것을 늘립니다.</p>
-              <Link href="/contact" className="inline-flex items-center gap-2 border-b border-black/20 pb-1 text-sm font-semibold text-black transition-colors hover:border-black">
-                겨울방학 수업 일정 문의
-                <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Programs Preview */}
-      <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
-        <div className="text-center mb-16">
-          <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Programs</p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">분야별 교육과정</h2>
-          <p className="text-black/50 text-base sm:text-lg max-w-2xl mx-auto px-4 sm:px-0">
-            로봇 설계의 기초부터 대회 전략, 인공지능 프로젝트까지. 대표 과정 네 가지를 소개합니다.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 course-list">
-          {[
-            { img: '/images/projects/build.jpg', badge: 'bg-green-500', badgeText: '입문', age: '5~7세 · Pre-K–K', label: 'DISCOVERY', title: '로보틱스 · 코딩 입문', desc: "블록 명령의 순서를 바꾸면 로봇의 움직임이 어떻게 달라지는지 관찰합니다.", color: 'text-green-400' },
-            { img: '/images/projects/edge.jpg', badge: 'bg-blue-600', badgeText: '기초', age: '초1~3 · 초4 입문 | Grades 1–4', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: "센서가 읽은 거리에 따라 로봇의 속도와 방향을 조절합니다.", color: 'text-blue-400' },
-            { img: '/images/projects/relay.jpg', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3 · Grades 1–9', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: "역할을 나누고, 경기 전략에 맞춰 로봇의 구조와 코드를 조정합니다.", color: 'text-red-400' },
-            { img: '/images/hero-debugging.webp', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: "로봇의 동작을 논리로 설계하고, AI가 쓴 코드를 직접 확인합니다.", color: 'text-purple-400' },
-          ].map((card, i) => (
-            <Link key={i} href="/programs" className="course-card aspect-[3/4] block">
-              <img src={card.img} loading="lazy" decoding="async" className="w-full h-full object-cover" alt={card.title} />
-              <div className={`level-badge ${card.badge} text-white`}>{card.badgeText}</div>
-              <div className="age-badge">{card.age}</div>
-              <div className="course-overlay" />
-              <div className="course-info text-white">
-                <p className="text-xs text-white/60 mb-1">{card.label}</p>
-                <h3 className="text-lg font-bold mb-1">{card.title}</h3>
-                <div className="course-desc">
-                  <p className="text-sm text-white/70 leading-relaxed">{card.desc}</p>
-                  <span className={`mt-3 ${card.color} text-sm font-medium flex items-center gap-1`}>
-                    자세히 보기 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <div className="text-center mt-12">
-          <Link href="/programs" className="hero-cta-btn hero-cta-btn--black">
-            전체 교육과정
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
-          </Link>
-        </div>
-      </div>
-
+      <HomeSections area="work" en={false}/>
       {/* Recommended Path */}
       <div className="bg-gray-50">
         <div className="mcGuide mx-auto px-5 py-16 lg:py-20">
@@ -251,6 +153,83 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* Programs Preview */}
+      <div className="max-w-7xl mx-auto px-6 py-12 lg:py-16">
+        <div className="text-center mb-16">
+          <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Programs</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">분야별 교육과정</h2>
+          <p className="text-black/50 text-base sm:text-lg max-w-2xl mx-auto px-4 sm:px-0">
+            로봇 설계의 기초부터 대회 전략, 인공지능 프로젝트까지. 대표 과정 네 가지를 소개합니다.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 course-list">
+          {[
+            { img: '/images/projects/build.jpg', badge: 'bg-green-500', badgeText: '입문', age: '5~7세 · Pre-K–K', label: 'DISCOVERY', title: '로보틱스 · 코딩 입문', desc: "블록 명령의 순서를 바꾸면 로봇의 움직임이 어떻게 달라지는지 관찰합니다.", color: 'text-green-400' },
+            { img: '/images/projects/edge.jpg', badge: 'bg-blue-600', badgeText: '기초', age: '초1~3 · 초4 입문 | Grades 1–4', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: "센서가 읽은 거리에 따라 로봇의 속도와 방향을 조절합니다.", color: 'text-blue-400' },
+            { img: '/images/projects/relay.jpg', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3 · Grades 1–9', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: "역할을 나누고, 경기 전략에 맞춰 로봇의 구조와 코드를 조정합니다.", color: 'text-red-400' },
+            { img: '/images/hero-debugging.webp', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: "로봇의 동작을 논리로 설계하고, AI가 쓴 코드를 직접 확인합니다.", color: 'text-purple-400' },
+          ].map((card, i) => (
+            <Link key={i} href={"/programs#stage-"+[1,2,3,5][i]} className="course-card aspect-[3/4] block">
+              <img src={card.img} loading="lazy" decoding="async" className="w-full h-full object-cover" alt={card.title} />
+              <div className={`level-badge ${card.badge} text-white`}>{card.badgeText}</div>
+              <div className="age-badge">{card.age}</div>
+              <div className="course-overlay" />
+              <div className="course-info text-white">
+                <p className="text-xs text-white/60 mb-1">{card.label}</p>
+                <h3 className="text-lg font-bold mb-1">{card.title}</h3>
+                <div className="course-desc">
+                  <p className="text-sm text-white/70 leading-relaxed">{card.desc}</p>
+                  <span className={`mt-3 ${card.color} text-sm font-medium flex items-center gap-1`}>
+                    자세히 보기 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="text-center mt-12">
+          <Link href="/programs" className="hero-cta-btn hero-cta-btn--black">
+            전체 교육과정
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
+          </Link>
+        </div>
+      </div>
+
+      <HomeSections area="growth" en={false}/>
+      {/* Why MechaCoding */}
+      <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
+        <div className="max-w-3xl mx-auto text-center mb-16 break-keep [text-wrap:balance]">
+          <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Why MechaCoding</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 leading-tight">
+            <span className="block">AI가 짠 코드,</span>
+            <span className="block">틀린 줄은 누가 찾을까요?</span>
+          </h2>
+          <p className="text-base sm:text-lg text-gray-500 leading-relaxed mb-6">
+            “장애물까지 10cm 이하면 멈춰.”{' '}<br className="hidden sm:inline" />
+            AI가 ‘10cm 미만’으로 코드를 썼다면, 정확히 10cm에서 로봇은 어떻게 움직일까요?
+          </p>
+          <p className="text-base sm:text-lg text-gray-500 leading-relaxed">
+            학생이 먼저 조건을 말로 정리합니다. 그다음 AI에 요청하고, 마지막으로 결과를 직접 확인합니다.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>, title: "로직부터 설계합니다", desc: "거리를 반복해서 읽고, 10cm 이하면 정지, 그보다 멀면 전진하도록 순서를 정합니다." },
+            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>, title: "AI에 정확히 요청합니다", desc: "“거리는 cm 단위야. 10cm도 정지에 포함해. 파이썬 함수로 쓰고, 조건마다 설명해 줘.”" },
+            { icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>, title: "답을 직접 검증합니다", desc: "9, 10, 11을 차례로 넣어 봅니다. 10에서 전진이 나오면 ‘미만’을 ‘이하’로 고치고 다시 시험합니다." },
+          ].map((item, i) => (
+            <div key={i} className="why-card text-center">
+              <div className="w-14 h-14 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-5">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">{item.icon}</svg>
+              </div>
+              <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+              <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <HomeSections area="coach" en={false}/>
       {/* Trial Section */}
       <div className="max-w-4xl mx-auto px-6 py-20 lg:py-28">
         <div className="text-center mb-16">
@@ -354,4 +333,3 @@ function FaqSection() {
     </div>
   );
 }
-

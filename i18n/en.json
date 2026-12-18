@@ -959,5 +959,17 @@
   "아이가 움직여 보고 싶은 로봇에 대해 들려주세요. 그 움직임을 작은 동작으로 나누는 것부터 시작합니다.": "What would your child like a robot to do? We start by breaking that motion into small steps.",
   "관심 있는 대회와 참가 경험을 알려 주세요. 참가 조건과 팀 구성, 준비 일정을 함께 검토합니다.": "Tell us which competition interests you and about any prior events. We review eligibility, team formation and the preparation timeline.",
   "정답입니다!": "Correct!",
-  "목표를 달성했습니다!": "Mission complete!"
+  "목표를 달성했습니다!": "Mission complete!",
+  "내가 설계한 로봇이\n내 코드로 움직입니다.": "My design.\nMy code.\nMy robot.",
+  "첫 조립부터 마지막 테스트까지, 학생이 직접 만들고 설명합니다.": "Students build and explain their work, from the first part to the final test.",
+  "한 번에 고쳐 주면,\n한 번 배울 기회가\n사라집니다.": "Every fix we hand out\nis a chance to learn\nwe take away.",
+  "코치는 어디를 살펴볼지 묻고, 학생은 원인을 찾아 고칩니다.": "Coaches ask where to look. Students find the cause and make the fix.",
+  "경기가 끝나면\n다음 설계가 시작됩니다.": "The next design begins\nwhen the match ends.",
+  "경기 영상과 주행 기록을 나란히 놓고 팀이 함께 다음 실험을 정합니다.": "Teams compare match footage with run logs to plan their next test.",
+  "왜 여기서\n속도를 줄였나요?": "Why slow down\nright here?",
+  "학생이 센서값과 코드를 짚어 가며 자신의 선택을 설명합니다.": "Students use sensor readings and code to explain their choices.",
+  "AI가 코드를 쓰면,\n학생은 어떻게 검증할까요?": "AI writes the code.\nHow do students test it?",
+  "먼저 결과를 예상하고, 틀리기 쉬운 조건부터 시험합니다.": "Predict the outcome. Start with the cases most likely to fail.",
+  "슬라이드 재생": "Play slides",
+  "슬라이드 멈춤": "Pause slides"
 }

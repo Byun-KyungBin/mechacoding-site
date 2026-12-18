@@ -32,7 +32,7 @@ export default function Showcase({en,children}:{en:boolean,children:React.ReactN
   const i=en?1:0
   return <section className="robotArchive" aria-label={en?'Student builds':'학생 작품'}>
     {works.map(({title,photo,reel,area,y,what,how},index)=>
-      <article key={photo} className={index?'workItem':'workLead'}>
+      <article id={photo} key={photo} className={index?'workItem':'workLead'}>
         <a className="workPhoto" href={'https://www.instagram.com/mecha_coding/reel/'+reel+'/'} target="_blank" rel="noopener noreferrer" aria-label={title[i]+(en?' — Watch on Instagram':' 시연 영상 보기')}>
           <img src={'/images/projects/'+photo+'.jpg'} alt={title[i]} style={{objectPosition:'center '+y+'%'}}/>
           <span>▶　{en?'Watch demo':'시연 보기'}　↗</span>
@@ -46,5 +46,3 @@ export default function Showcase({en,children}:{en:boolean,children:React.ReactN
       </article>)}
   {children}</section>
 }
-
-

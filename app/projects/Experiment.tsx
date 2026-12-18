@@ -1,8 +1,12 @@
 'use client'
-import {useState,useEffect} from 'react'
+import {useState,useEffect,useId} from 'react'
 
 export default function Experiment({kind,en}:{kind:string,en:boolean}){
  const t=(k:string,e:string)=>en?e:k
+ const id=useId()
+ const [last,remember]=useState('')
+ const [power,change]=useState(40)
+ const [speed,launch]=useState(40)
  const fan=kind==='fan'
  const [step,setStep]=useState(-1)
  const [run,replay]=useState(0)
@@ -21,31 +25,32 @@ export default function Experiment({kind,en}:{kind:string,en:boolean}){
  },[run,fan])
  const n=Math.max(0,step)
 
+ const metal='url(#'+id+'m)',ball='url(#'+id+'b)'
  const orange='#d66625',green='#147665',ink='#203546'
  let scene,question,options:string[]=[],result
  if(kind==='edge'){
    question=t('센서를 앞바퀴보다 얼마나 앞에 달까요?','How far ahead of the front wheel?')
    options=['1 cm','3 cm','5 cm']
    const offset=step<0?30:10+20*n
-   const car=88+(197-offset)*p
+   const car=88+(197-offset)*p*(1.14-.14*p)
    const end=n===0?t('바퀴가 끝을 넘었어요.','The wheel passed the edge.'):n===1?t('끝에 딱 걸렸어요.','Stopped right at the edge.'):t('성공! 2cm 여유가 있어요.','Success! 2 cm to spare.')
    result=end+t(' 감지 후에도 3cm 더 굴러가요.',' The car rolls 3 cm after detection.')
    scene=<><path d="M0 95H255V129" fill="none" stroke={ink} strokeWidth="5"/>
    <g transform={'translate('+car+' 80)'}>
-   <rect x="-78" y="-29" width="86" height="29" rx="6" fill={ink}/>
+   <rect x="-80" y="-34" width="90" height="34" rx="6" fill={metal}/><rect x="-62" y="-46" width="41" height="13" rx="3" fill={green}/><path d="M-55 -40h25" stroke="#acc6bc" strokeWidth="3"/>
    <path d={'M0 -18H'+offset} stroke={ink} strokeWidth="6"/>
-   {[-60,0].map(i=><circle key={i} cx={i} r="14" fill={ink} stroke="white" strokeWidth="2"/>)}
+   {[-60,0].map(i=><g key={i} transform={`translate(${i} 0) rotate(${(car-88)*180/(14*Math.PI)})`}><circle r="14" fill={ink} stroke="white" strokeWidth="2"/><circle r="9" fill={metal}/><path d="M0 -8V8M-8 0H8" stroke="#d5dfdb" strokeWidth="2"/></g>)}
    <rect x={offset-6} y="-26" width="12" height="17" rx="3" fill={orange}/>
    <path d={'M'+offset+' -7v'+(car+offset>=255?57:22)} stroke={orange} strokeWidth="3" strokeDasharray="4 3"/></g></>
  }else if(kind==='relay'){
    question=t('지름 10cm 공을 받으려면 입구 폭은?','Choose an opening for a 10 cm ball.')
    options=['8 cm','12 cm','16 cm']
    const half=step<0?24:16+n*8
-   const cx=step<0?40:n===0?40+96*Math.min(1,p*2):40+185*p
+   const cx=step<0?40:n===0?40+98*Math.min(1,p*2)-Math.max(0,p-.5)*42:40+185*p
    result=n===0?t('공이 걸렸어요. 입구가 공보다 좁아요.','Blocked. The ball is wider than the opening.'):t('수집 성공! 양쪽에 각각 ','Collected! Clearance per side is ')+(n===1?1:3)+t('cm가 남아요.',' cm.')
-   scene=<><rect x="237" y="16" width="48" height="98" rx="8" fill={ink}/>
+   scene=<><rect x="237" y="16" width="48" height="98" rx="8" fill={metal}/>
    {[-1,1].map(s=><g key={s}><rect x="150" y={65+s*(half+6)-6} width="110" height="12" rx="3" fill={green}/><circle cx="205" cy={65+s*46} r="9" fill={ink}/></g>)}
-   <path d="M40 65H225" stroke="#9baea8" strokeDasharray="4 4"/><circle cx={cx} cy="65" r="20" fill={orange}/></>
+   <path d="M40 65H225" stroke="#9baea8" strokeDasharray="4 4"/><g transform={`translate(${cx} 65) rotate(${(cx-40)*2.86})`}><circle r="20" fill={ball}/><path d="M-19 0H19M0 -19Q18 0 0 19" stroke="#753318" fill="none"/></g></>
  }else if(kind==='game'){
    question=t('회전 속도를 바꿔 보세요. 한 바퀴에 몇 초가 걸릴까요?','Change the speed. How long does one lap take?')
    options=['15 rpm','30 rpm','60 rpm']
@@ -61,25 +66,31 @@ export default function Experiment({kind,en}:{kind:string,en:boolean}){
    scene=<><circle cx="160" cy="65" r="57" stroke={ink} strokeWidth="3" fill="white"/>
    <g className={n?'mcRotor':''} style={{animationDuration:[0,2,1,.5][n]+'s'}}>{[0,120,240].map(a=><path key={a} transform={'rotate('+a+' 160 65)'} d="M160 65Q120 19 160 15Q194 16 160 65" fill={green}/>)}</g><circle cx="160" cy="65" r="10" fill={orange}/><text x="241" y="71" fill={ink} fontSize="16">{labels[n]}</text></>
  }else{
-   question=t('같은 각도에서 발사 속도를 골라 보세요.','Choose a launch speed at a fixed angle.')
-   options=en?['Low','Medium','High']:['느리게','중간','빠르게']
-   const distance=[138,200,254][n]
+   question=t('속도를 조절하고 발사를 눌러 골을 넣어 보세요.','Set the speed and launch the ball into the basket.')
+   options=[t("발사","Launch")]
+   const distance=200*(speed/50)**2
    const height=distance*.35
-   result=[t('짧아요. 속도를 높여 보세요.','Too short. Try more speed.'),t('골인! 공이 내려오면서 링을 통과했어요.','Scored! The ball drops through the hoop.'),t('골대를 넘었어요. 속도를 줄여 보세요.','Too far. Try less speed.')][n]
+   const ringY=98-1.4*188*(1-188/distance)
+   result=[t('짧아요. 속도를 높여 보세요.','Too short. Try more speed.'),t('골인! 공이 내려오면서 링을 통과했어요.','Scored! The ball drops through the hoop.'),t('골대를 넘었어요. 속도를 줄여 보세요.','Too far. Try less speed.')][ringY>89?0:ringY<65?2:1]
    scene=<><path d="M12 121H308M21 119L50 98" stroke={ink} strokeWidth="7"/>
    <path d="M218 77L226 103H250L258 77Z" fill="none" stroke="#94a49f" strokeWidth="2"/>
    <path d="M216 77H260" stroke={green} strokeWidth="5"/>
    <path d={'M50 98q'+distance*p/2+' '+(-2*height*p)+' '+distance*p+' '+(-4*height*p*(1-p))} fill="none" stroke={orange} strokeDasharray="4 3"/>
-   <circle cx={50+distance*p} cy={98-4*height*p*(1-p)} r="9" fill={orange}/></>
+   <circle cx={50+distance*p} cy={98-4*height*p*(1-p)} r="9" fill={ball}/></>
  }
  const moving=run>0&&!fan&&kind!=='game'&&p<1
  return <div className="mcTry">
  <strong>{question}</strong>
- <svg viewBox="0 0 320 130" aria-hidden="true">{scene}</svg>
- <div>{options.map((label,i)=><button key={label} type="button" aria-pressed={fan?undefined:step===i} onClick={()=>{setStep(fan?(n+1)%4:i);progress(0);replay(v=>v+1)}}>{label}</button>)}</div>
- <aside><span role="status">{moving?t('실험 중…','Testing…'):run?result:t('원리 체험 · 버튼을 눌러 보세요.','Simulation · Try a setting.')}</span>
- <button type="button" onClick={()=>{setStep(-1);replay(0);progress(0)}}>{t('초기화','Reset')}</button></aside>
+ <svg viewBox="0 0 320 130" aria-hidden="true">
+ <defs>
+ <linearGradient id={id+'m'} x2="0" y2="1"><stop stopColor="#85969c"/><stop offset=".35" stopColor="#405563"/><stop offset="1" stopColor="#162933"/></linearGradient>
+ <radialGradient id={id+'b'} cx=".32" cy=".27" r=".76"><stop stopColor="#ffcd80"/><stop offset=".58" stopColor="#ed8036"/><stop offset="1" stopColor="#ae4216"/></radialGradient>
+ </defs>{scene}</svg>
+ {kind==='shot'&&<label className="mcPower">{t('발사 속도','Speed')} <input type="range" min="35" max="57" value={power} onChange={e=>change(+e.target.value)}/><b>{(power/10).toFixed(1)} m/s</b></label>}
+ <div>{options.map((label,i)=><button key={label} type="button" aria-pressed={fan||kind==='shot'?undefined:step===i} onClick={()=>{if(run&&!moving)remember((fan?'':kind==='shot'?(speed/10).toFixed(1)+' m/s · ':options[n]+' · ')+result)
+ launch(power);setStep(fan?(n+1)%4:i);progress(0);replay(v=>v+1)}}>{label}</button>)}</div>
+ <aside><span role="status">{moving?t('실험 중…','Testing…'):run?(kind==='shot'?(speed/10).toFixed(1)+' m/s · '+result:result):t('원리 체험 · 버튼을 눌러 보세요.','Simulation · Try a setting.')}</span>
+ <button type="button" onClick={()=>{remember("");change(40);launch(40);setStep(-1);replay(0);progress(0)}}>{t('초기화','Reset')}</button></aside>
+ {last&&<div className="mcLast">{t('이전 실험','Previous')} · {last}</div>}
  </div>
 }
-
-

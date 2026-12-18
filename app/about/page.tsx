@@ -102,6 +102,31 @@ export default function AboutPage() {
         </article>
       </section>
 
+      {/* Stance: why no winter crash course */}
+      <div className="bg-gray-50">
+        <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24 break-keep">
+          <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Our Stance</p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-snug [text-wrap:balance]">우리가 겨울방학 단기 특강을 하지 않는 이유</h2>
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+            <div>
+              <p className="border-t border-black/80 pt-6 text-xl sm:text-2xl font-semibold leading-[1.55] [text-wrap:balance]">
+                4주 만에 실력이 늘기를 바라신다면, 저희와는 맞지 않습니다.
+              </p>
+              <p className="mt-5 text-[13px] text-gray-400">변경빈 대표원장 · 메카코딩학원</p>
+            </div>
+            <div className="space-y-5 text-[15px] leading-[1.85] text-gray-600 [text-wrap:pretty]">
+              <p>빨리 완성된 로봇을 보고 싶은 조급함이, 아이가 스스로 생각할 시간을 빼앗습니다.</p>
+              <p>로봇은 한 번 움직였다고 익히는 것이 아닙니다. 같은 조건에서 다시 달리고, 실패한 이유를 적고, 다음 시도를 스스로 정하는 데 시간이 걸립니다.</p>
+              <p>짧은 특강은 그 시간을 대신 채워 줄 뿐입니다. 그래서 겨울방학에도 정규 과정과 같은 기준으로 수업합니다. 진도를 앞당기는 대신, 아이가 설명할 수 있는 것을 늘립니다.</p>
+              <Link href="/contact" className="inline-flex items-center gap-2 border-b border-black/20 pb-1 text-sm font-semibold text-black transition-colors hover:border-black">
+                겨울방학 수업 일정 문의
+                <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* CTA */}
       <div className="text-center bg-gray-50 rounded-2xl p-10">
         <h3 className="text-2xl font-bold mb-3">첫 수업을 위한 상담</h3>
