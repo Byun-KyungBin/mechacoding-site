@@ -30,7 +30,7 @@ function record(action:string,n=0){
   v.time=time
   memory=v
   try{sessionStorage.setItem(key,JSON.stringify(v))}catch{}
-  if(pending.length)fetch('/api/interest',{method:'POST',body:pending.join('.'),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})
+  if(pending.length)fetch('/api/interest',{method:'POST',body:pending.join('.'),keepalive:true,credentials:'omit',referrerPolicy:'origin'}).catch(()=>{})
 }
 export default function Interest(){
  const path=usePathname()
