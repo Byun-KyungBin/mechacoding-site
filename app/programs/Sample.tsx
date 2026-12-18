@@ -3,10 +3,19 @@ import {useState} from 'react'
 import styles from './Sample.module.css'
 
 export default function Sample({num,en}:{num:number,en:boolean}) {
-  const [choice,set] = useState(0)
+  const [choice,set] = useState(num===5?1:0)
   const [inclusive,fix] = useState(false)
   const [run,repeat] = useState(0)
   const t = (k:string,e:string)=>en?e:k
+  const hints=[
+    t('명령 순서를 골라 보세요','Pick a sequence'),
+    t('컵까지의 거리를 바꿔 보세요','Change the distance'),
+    t('바퀴 쪽 톱니 수를 골라 보세요','Choose a gear'),
+    t('한 번에 얼마나 고칠까요?','Choose a correction'),
+    t('거리를 골라 코드를 시험해 보세요','Test a distance'),
+    t('왼쪽부터 차례로 눌러 보세요','Try each step in order'),
+    t('허용 범위를 좁혀 보세요','Narrow the target zone')
+  ]
   const green='#08745f', amber='#b45309', ink='#193247'
   let question='', task='', result='', concept='', options:string[]=[], plot:React.ReactNode
   const labels=(x:number,y:number,text:string,c=ink)=><text x={x} y={y} textAnchor="middle" fill={c} fontSize="12" fontWeight={600}>{text}</text>
@@ -20,8 +29,8 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
   if(num===1){
     concept=t('명령 순서','Sequence')
     question=t('집에 가려면 무엇부터 할까요?','Which step takes us home?')
-    task=t('로봇은 위를 보고 있어요. 두 명령의 순서를 바꿔 보세요.','The robot faces up. Swap the two steps.')
-    options=[t('오른쪽 → 한 칸','Right → move'),t('한 칸 → 오른쪽','Move → right')]
+    task=t('위쪽을 보는 로봇을 집까지 보내세요.','The robot faces up. Guide it home.')
+    options=[t('돌고 → 전진','Turn → move'),t('전진 → 돌기','Move → turn')]
     plot=<>
       <path d="M75 16h38v15H75zM68 16l26-14 26 14" fill={green}/>
       <path d="M94 74V31M94 74H195" fill="none" stroke="#b1c3cc" strokeDasharray="4 4"/>
@@ -31,19 +40,19 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
     </>
     result=choice?t('도착! 먼저 위로 한 칸 가서 집 앞에서 오른쪽을 봐요.','Home! Move up one square, then turn right.'):t('먼저 돌면 오른쪽으로 가서 집에 닿지 못해요.','Turn first and the robot moves right, away from home.')
   }else if(num===2||num===5){
-    const ai=num===5,d=(ai?[10,9,11]:[25,15,5])[choice],limit=ai?10:15
+    const ai=num===5,d=(ai?[9,10,11]:[25,15,5])[choice],limit=ai?10:15
     const stop=ai&&!inclusive?d<10:d<=limit
     concept=ai?t('AI 코드 검증','Testing AI code'):t('거리 센서','Distance sensing')
     question=ai?t('AI가 쓴 코드, 10cm에서도 멈출까요?','Will the AI code stop at 10 cm?'):t('컵에 얼마나 가까워지면 멈출까요?','How close is too close?')
     task=ai?t('AI에 “10cm 이하에서 멈춰”라고 했어요. 예시 코드에 세 거리를 넣어 보세요.','We asked AI to stop at 10 cm or less. Test three distances.'):t('컵까지 15cm 이하이면 정지하도록 코딩했어요. 센서값을 바꿔 보세요.','Stop at 15 cm or less. Change the sensor reading.')
-    options=(ai?[10,9,11]:[25,15,5]).map(d=>d+' cm')
+    options=(ai?[9,10,11]:[25,15,5]).map(d=>d+' cm')
     const scale=ai?15:7,x=235-d*scale
     plot=<>{axis}{marker(235-limit*scale)}{labels(235-limit*scale,16,limit+' cm',green)}
       <path d="M235 31h22l-4 33h-14z" fill="#db8840"/>
-      <path d={'M'+x+' 49H234'} stroke={stop?amber:green} strokeWidth="2" strokeDasharray="4 2"/>
-      {rover(x-13,49)}{labels(140,87,d+' cm  ·  '+(stop?t('정지','STOP'):t('전진','GO')),stop?amber:green)}
+      <line className={styles.beam} style={{transform:"scaleX("+((234-x)/200)+")"}} x1="34" y1="49" x2="234" y2="49" stroke={stop?amber:green} strokeWidth="2" strokeDasharray="4 2"/>
+      <g className={styles.slide} style={{transform:`translateX(${x-13}px)`}}>{rover(0,49)}</g>{labels(140,87,d+' cm  ·  '+(stop?t('정지','STOP'):t('전진','GO')),stop?amber:green)}
     </>
-    result=ai?(inclusive?t('이하(≤)는 10을 포함해요. 이제 9와 10에서 정지하고 11에서 전진해요.','Now 10 is included. Stop at 9 and 10, go at 11.'):d===10?t('‘미만’은 10을 빼놓아요. 아래 조건을 ‘이하’로 고쳐 보세요.','Less than excludes 10. Change the condition below.'):t('이 값은 맞아요. 두 조건이 갈리는 10cm에서도 확인해 보세요.','This case passes. Test exactly 10 cm too.')):stop?t('15cm 이내예요. 모터에 정지 명령을 보냅니다.','Within 15 cm. Send the stop command.'):t('아직 15cm보다 멀어요. 앞으로 가며 거리를 다시 읽어요.','More than 15 cm away. Move forward and check again.')
+    result=ai?(inclusive?t('이하(≤)는 10을 포함해요. 이제 9와 10에서 정지하고 11에서 전진해요.','Now 10 is included. Stop at 9 and 10, go at 11.'):d===10?t('10 미만에는 10이 빠져요. ‘이하’로 바꾸면 여기서 멈춥니다.','Less than excludes 10. Include 10 to stop here.'):t('이 값은 맞아요. 두 조건이 갈리는 10cm에서도 확인해 보세요.','This case passes. Test exactly 10 cm too.')):stop?t('15cm 이내예요. 모터에 정지 명령을 보냅니다.','Within 15 cm. Send the stop command.'):t('아직 15cm보다 멀어요. 앞으로 가며 거리를 다시 읽어요.','More than 15 cm away. Move forward and check again.')
   }else if(num===3){
     concept=t('기어비','Gear ratio')
     question=t('모터 한 바퀴에 바퀴는 몇 번 돌까요?','One motor turn. How many wheel turns?')
@@ -56,11 +65,11 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
         <path d={'M0 0V-'+(12*k-4)} stroke="white" strokeWidth="3"/><circle r="3" fill="white"/>
       </g></g>
     plot=<g key={run}>{gear(82,1,ink,1)}{gear(94+12*(choice+1),choice+1,green,-1)}{labels(45,46,'12')}{labels(214,46,String(12*(choice+1)))}</g>
-    result='12 ÷ '+12*(choice+1)+' = '+(choice?'1/'+(choice+1):'1')+t('바퀴. 큰 기어일수록 같은 모터 속도에서 더 천천히 돌아요.',' turn. A larger driven gear turns more slowly at the same motor speed.')
+    result='12 ÷ '+12*(choice+1)+' = '+(choice?'1/'+(choice+1):'1')+t('바퀴. 큰 기어일수록 더 천천히 돌아요.',' turn. A larger driven gear turns more slowly at the same motor speed.')
   }else if(num===4){
     concept=t('비례 제어','Proportional control')
     question=t('90°에서 멈추려면 얼마나 돌려야 할까요?','How do we reach 90°?')
-    task=t('남은 각도의 몇 %를 매번 돌지 정해 보세요. 모터가 명령대로 정확히 도는 예시예요.','Choose how much of the remaining angle to turn each step. Assume perfect motor response.')
+    task=t('점선이 목표예요. 50%라면 남은 각도의 절반씩 돕니다. 모터 오차는 없다고 가정해요.','Choose how much of the remaining angle to turn each step. Assume perfect motor response.')
     options=['50%','150%','200%']
     let angle=0
     const pts=[0,...options.concat('','').map(()=>angle+=(90-angle)*[.5,1.5,2][choice])]
@@ -79,7 +88,7 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
     plot=<>
       <rect x="42" y="52" width="130" height="34" rx="7" fill={ink}/>
       <rect x="32" y="41" width="150" height="10" rx="4" fill="#91a7b5"/>
-      {choice===2&&<rect x="80" y="6" width="54" height="35" fill="#dc9654"/>}
+      {choice===2&&<rect className={styles.drop} x="80" y="6" width="54" height="35" fill="#dc9654"/>}
       {labels(106,74,grams+' g','white')}
       <circle cx="224" cy="38" r="12" fill={grams>=100?green:'#cbd5e1'}/>
       {labels(224,72,grams>=100?'ON':'OFF')}
@@ -91,7 +100,7 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
     task=t('두 로봇 모두 평균 100cm를 달렸어요. 정지 허용 범위를 바꿔 세 번 중 몇 번 성공했는지 보세요.','Both average 100 cm. Change the tolerance and count successful stops in three trials.')
     options=['±10 cm','±5 cm','±1 cm']
     const tol=[10,5,1][choice]
-    plot=<><rect x={140-9*tol} y="21" width={18*tol} height="66" rx="3" fill="#c7ecde"/>{labels(140,14,'100 cm')}{marker(140)}
+    plot=<><rect className={styles.zone} style={{transform:`scaleX(${tol/10})`}} x="50" y="21" width="180" height="66" rx="3" fill="#c7ecde"/>{labels(140,14,'100 cm')}{marker(140)}
       {[[99,100,101],[94,102,104]].map((ds,i)=><g key={i} transform={'translate(0 '+(36+i*35)+')'}>
         {labels(14,4,i?'B':'A')}<path d="M40 0H240" stroke="#94a3b8"/>
         {ds.map(d=><circle key={d} cx={140+(d-100)*9} r="4" fill={Math.abs(d-100)<=tol?green:amber}/>)}
@@ -108,8 +117,15 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
     <h4>{question}</h4>
     <p>{task}</p>
     <svg viewBox="0 0 280 94" aria-hidden="true">{plot}</svg>
-    <div className={styles.buttons}>{options.map((o,i)=><button type="button" key={o} aria-pressed={i===choice} onClick={()=>{set(i);repeat(run+1)}}>{o}</button>)}</div>
-    {num===5&&<button type="button" className={styles.fix} onClick={()=>fix(!inclusive)}><code>{inclusive?'d <= 10':'d < 10'}</code> · {inclusive?t('미만으로 되돌리기','Restore <'):t('이하로 고치기','Include 10')}</button>}
-    <p aria-live="polite">{result}</p>
+    <div className={styles.tools}>
+      <span>{hints[num-1]}</span>
+      <button type="button" onClick={()=>{set(num===5?1:0);fix(false);repeat(run+1)}}>↺ {t('처음부터','Reset')}</button>
+    </div>
+    <div className={styles.buttons}>{options.map((o,i)=><button type="button" key={o} aria-pressed={i===choice} onClick={()=>{set(i);repeat(run+1)}}>{i===choice&&<span aria-hidden="true">✓ </span>}{o}</button>)}</div>
+    {num===5&&<div className={styles.code}>
+      <span>{t('정지 조건','Stop if')} <code>{inclusive?'≤ 10 cm':'< 10 cm'}</code></span>
+      <button type="button" onClick={()=>{fix(!inclusive);set(1);repeat(run+1)}}>{inclusive?t('미만으로 복원','Restore <'):t('이하로 수정','Include 10')}</button>
+    </div>}
+    <p aria-live="polite"><span key={run} className={styles.answer}>{result}</span></p>
   </section>
 }
