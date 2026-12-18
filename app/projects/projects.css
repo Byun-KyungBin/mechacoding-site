@@ -102,3 +102,11 @@
 .studentProjects .mcView{scroll-margin-top:100px}
 .studentProjects .mcTry button{scroll-margin-block:96px}
 @media(min-width:851px){.studentProjects .workLead .workPhoto img{object-position:50% 54%!important}}
+.studentProjects button.workPhoto{width:100%;padding:0;border:none;cursor:pointer;background:#172a34}
+dialog.projectFilm{margin:auto;width:min(398px,96vw);max-width:96vw;max-height:96dvh;border:0;border-radius:16px;padding:0;background:white;color:#132b36}
+.projectFilm::backdrop{background:rgb(9 20 29/.76)}
+body:has(.projectFilm[open]){overflow:hidden}
+.projectFilm>div>header{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 16px;position:static;height:auto;background:white;color:inherit;font-size:15px}
+.projectFilm button{width:44px;height:44px;flex:none;border:0;background:none;font-size:26px;cursor:pointer;color:inherit}
+.projectFilm iframe{width:100%;height:min(76dvh,745px);display:block;border:0}
+.projectFilm a{display:grid;place-items:center;min-height:48px;text-align:center;color:#165744;font-size:14px;font-weight:600}

@@ -1,3 +1,4 @@
+import Demo from './Demo'
 import Experiment from './Experiment'
 import Binary from './Binary'
 
@@ -34,10 +35,9 @@ export default function Showcase({en,children}:{en:boolean,children:React.ReactN
     <p className="mcModelNote">{en?"Tap a photo to see the original build in action. Distances and speeds in the simulations are illustrative.":"사진을 누르면 학생이 만든 작품의 시연 영상을 볼 수 있어요. 체험에 나오는 거리와 속도는 원리를 설명하기 위한 예시입니다."}</p>
     {works.map(({title,photo,reel,area,y,what,how},index)=>
       <article id={photo} key={photo} className={index?'workItem':'workLead'}>
-        <a className="workPhoto" href={'https://www.instagram.com/mecha_coding/reel/'+reel+'/'} target="_blank" rel="noopener noreferrer" aria-label={title[i]+(en?' — Watch on Instagram':' 시연 영상 보기')}>
+        <Demo en={en} title={title[i]} reel={reel}>
           <img src={'/images/projects/'+photo+'.jpg'} alt={title[i]} style={{objectPosition:'center '+y+'%'}}/>
-          <span>▶　{en?'Watch demo':'시연 보기'}　↗</span>
-        </a>
+        </Demo>
         <div className="workText">
           <span className="tag">0{index+1}　 /　 {area}</span>
           <h2>{title[i]}</h2><p>{what[i]}</p>
