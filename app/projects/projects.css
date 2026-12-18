@@ -1,0 +1,41 @@
+.studentProjects{width:min(90%,1094px);margin:auto;color:#131515;word-break:keep-all;overflow-wrap:break-word}
+.studentProjects .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.studentProjects .intro{padding:55px 0 30px}
+.studentProjects h1{font:700 clamp(52px,7vw,100px)/1 Arial,sans-serif;letter-spacing:-.075em}
+.studentProjects :is(small,.tag){font:700 11px/1.5 Arial,sans-serif;letter-spacing:2px}
+.studentProjects .tag{color:#8b3029}
+.studentProjects h2{font-size:clamp(26px,3vw,42px);line-height:1.35;letter-spacing:-.045em;margin:18px 0;font-weight:700;text-wrap:balance}
+.studentProjects p{color:#52575b;line-height:1.85;font-size:15px;letter-spacing:-.02em;max-width:34em;text-wrap:pretty}
+.studentProjects:lang(en){word-break:normal}
+.studentProjects:lang(en) p{letter-spacing:0}
+.studentProjects figure{background:#f5f4f0;display:grid;grid-template-columns:56% 44%;overflow:hidden;border-radius:18px}
+.studentProjects figure div{position:relative;min-height:430px}
+.studentProjects img{display:block;width:100%;object-fit:cover}
+.studentProjects figure img{position:absolute;height:100%;object-position:50% 49%}
+.studentProjects figcaption{padding:10% 11%;align-self:center}
+.studentProjects details{border-top:1px solid #ccc;margin-top:26px}
+.studentProjects summary{font-size:14px;font-weight:650;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.studentProjects summary::-webkit-details-marker{display:none}
+.studentProjects summary:after{content:'＋'}
+.studentProjects details[open] summary:after{content:'−'}
+.studentProjects .section{margin:64px 0 22px;border-top:1px solid;padding-top:20px}
+.studentProjects .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.studentProjects .grid img{aspect-ratio:1.32;object-position:center 76%;border-radius:14px;margin-bottom:17px}
+.studentProjects .grid article+article img{object-position:center 52%}
+.studentProjects .grid h2{font-size:26px;margin:12px 0 8px}
+.studentProjects footer{margin:38px 0 0;padding:26px 0 48px;border-top:1px solid #ccc;font-size:14px;flex-wrap:wrap}
+.studentProjects footer a:hover{text-decoration:underline}
+@media(max-width:850px){
+ .studentProjects .intro{padding:34px 0 22px}
+ .studentProjects .intro small{display:none}
+ .studentProjects figure{display:block}
+ .studentProjects figure div{min-height:0;aspect-ratio:1.32}
+ .studentProjects figcaption{padding:26px 22px}
+ .studentProjects h2{margin:12px 0}
+ .studentProjects p{font-size:14px}
+ .studentProjects .section{margin-top:40px}
+ .studentProjects .grid{grid-template-columns:1fr;gap:36px}
+ .studentProjects .grid h2{font-size:clamp(20px,5.55vw,25px)}
+ .studentProjects .grid img{aspect-ratio:1.18}
+ .studentProjects footer{padding-bottom:38px}
+}

@@ -43,6 +43,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   const navLinks = [
     { href: '/', label: 'HOME', page: 'main' },
     { href: '/programs', label: 'PROGRAMS', page: 'programs' },
+    { href: '/projects', label: 'PROJECTS', page: 'projects' },
     { href: '/about', label: 'ABOUT', page: 'about' },
     { href: '/contact', label: 'CONTACT', page: 'contact' },
   ];

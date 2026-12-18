@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const pages = ["", "/programs", "/programs/lab", "/about", "/contact"];
+const pages = ["", "/programs", "/programs/lab", "/projects", "/about", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
