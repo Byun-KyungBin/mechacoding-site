@@ -78,7 +78,7 @@ export default function ProgramFinder({grade,en}:{grade:number,en:boolean}){
  <strong>{t('첫 프로젝트 예시','First project example')}</strong><p>{examples[stage]}</p>
  <p>{note}</p>
  <div className="finderLinks"><Link className="finderPrimary" href={prefix+'/programs#stage-'+stage}>{t('수업 체험하기','Try a lesson')} ↗</Link>
- <Link href={prefix+'/contact'}>{t('캠퍼스별 상담','Contact a campus')} ↗</Link></div>
+ <Link data-course={stage} href={prefix+'/contact'}>{t('캠퍼스별 상담','Contact a campus')} ↗</Link></div>
  <div className="finderRow"><button onClick={()=>move(count-1)}>← {t('답변 수정','Edit answers')}</button>
  <button onClick={()=>{setAnswers([]);move(0)}}>{t('처음부터','Start over')} ↺</button></div>
  </div>}

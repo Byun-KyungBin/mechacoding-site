@@ -1,6 +1,7 @@
 'use client'
 import SelectionMark from '../app/SelectionMark'
 import './motion.css';
+import Interest from './Interest'
 
 import CampusBar from './CampusBar';
 import { useState, useEffect, useRef } from 'react';
@@ -52,6 +53,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
   return (
     <>
+      <Interest/>
       <a href="#main" className="skip-link">{en?"Skip to content":"본문 바로가기"}</a>
       {/* Fixed Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/5 transition-all" style={{ height: 'var(--site-header)' }}>

@@ -2,6 +2,7 @@
 import SelectionMark from '../app/SelectionMark'
 import {useState,useEffect,useRef} from 'react'
 import './studio.css'
+import './edition.css'
 
 type Props={en:boolean}
 const courses=[
@@ -14,7 +15,9 @@ const courses=[
 ['Future Ready','Grades 7–12','/images/studio/present.jpg',48,'설계와 실험 기록을 정리하고 선택의 근거를 발표합니다.','Present a design decision using evidence from your tests.']] as const
 function Player({en}:Props){
   const ref=useRef<HTMLVideoElement>(null)
-  const bar=useRef<HTMLDivElement>(null)
+  const [chapter,setChapter]=useState(0)
+  const starts=[0,3.4,6.7,9.7]
+  const labels=en?['Robot lift','Edge detection','Kinetic sculpture','Ball transfer']:['로봇 리프트','책상 끝 감지 자동차','브릭 모빌','공 이송 로봇']
   const wanted=useRef(true)
   const [paused,setPaused]=useState(true)
   useEffect(()=>{
@@ -34,11 +37,20 @@ function Player({en}:Props){
     <video ref={ref} muted loop playsInline poster="/images/studio/poster.jpg" preload="none"
       aria-label={en?'Student robots in action':'학생 작품 작동 영상'}
       onPlay={()=>setPaused(false)} onPause={()=>setPaused(true)}
-      onTimeUpdate={({currentTarget:v})=>{if(bar.current && Number.isFinite(v.duration) && v.duration)bar.current.style.width=100*v.currentTime/v.duration+'%'}}>
+      onTimeUpdate={({currentTarget:v})=>setChapter(starts.filter(t=>t<=v.currentTime).length-1)}>
       <source media="(max-width: 760px)" src="/images/studio/640.mp4" type="video/mp4"/>
       <source src="/images/studio/840.mp4" type="video/mp4"/>
     </video>
-    <div className="play"><span className="counter">IN THE LAB</span><div className="track"><div ref={bar}/></div>
+    <div className="filmNotes">
+      <span key={chapter}><b>0{chapter+1}</b>　{labels[chapter]}</span>
+      <div className="filmChapters">{labels.map((label,j)=>
+        <button key={label} aria-pressed={j===chapter} aria-label={label} onClick={()=>{
+          const video=ref.current!
+          video.currentTime=starts[j]+.32
+          setChapter(j)
+        }}/>)}</div>
+    </div>
+    <div className="play">
       <button aria-label={paused?(en?'Play':'재생'):(en?'Pause':'일시 정지')} onClick={()=>{
         const v=ref.current!
         wanted.current=v.paused
@@ -95,17 +107,18 @@ export function PhotoNote({en}:Props){
 export default function AcademyShowcase({en}:Props){
   const url=en?'/en/contact':'/contact'
   return <div className="mcStudio">
-    <section className="hero" id="home">
+    <section className="hero edition" id="home">
       <div className="words">
-        <div className="eyebrow">{en?'Suwon · Gwanggyo & Homaesil':'수원 광교 · 호매실'}</div>
-        <h1>{en?<>I designed it.<br/>I wrote the code.<br/>Now it moves.</>:<>내가 설계한 로봇이<br/>내 코드로 움직입니다.</>}</h1>
-        <p>{en?<>Pre-K–12 · Robotics, Coding & AI<br/>Led by our director and coaches.</>:<>5세~고등학생 대상 로봇·코딩·AI 수업<br/>원장과 전담 코치가 함께 지도합니다.</>}</p>
+        <div className="eyebrow">Robotics &amp; Coding Academy</div>
+        <h1>{en?<>Built by students.<br/><em>In their own code.</em></>:<>직접 설계한 로봇을<br/><em>내 코드로 움직입니다.</em></>}</h1>
+        <p>{en?<>Our director and coaches guide students from their first build to competition robotics.</>:<>첫 조립부터 대회 로봇의 설계와 제어까지,<br/>원장과 전담 코치가 함께 지도합니다.</>}</p>
+        <div className="editionMeta">{en?'Pre-K – Grade 12':'5세 – 고등학생'}<i/>{en?'Gwanggyo · Homaesil':'수원 광교 · 호매실'}</div>
         <div className="actions">
           <a className="cta" href="#programs">{en?'Find a program':'학년별 과정 찾기'} <span>↓</span></a>
           <a href={url}>{en?'Contact us':'상담 문의'} <span>↗</span></a>
         </div>
       </div>
-      <div className="film"><Player en={en}/></div>
+      <div className="film"><div className="filmTag">Student work</div><Player en={en}/></div>
     </section>
   </div>
 }
@@ -117,11 +130,11 @@ export function CourseBrowser({en}:Props){
       <div className="courses">
         <select className="courseSelect" aria-label={en?"Select a program":"과정 선택"} value={i} onChange={e=>select(Number(e.target.value))}>{courses.map(([name],j)=><option key={name} value={j}>0{j+1}　{name}</option>)}</select>
         <div className="panel" aria-live="polite">
-          <CourseImage num={i+1} en={en}/>
+          <CourseImage key={i} num={i+1} en={en}/>
           <a key={i} className="mcCaption" href={(en?'/en':'')+'/programs#stage-'+(i+1)}><small>{[c[1],note(i,en)].filter(Boolean).join(' · ')}</small><h3>{c[0]} </h3><p>{en?c[5]:c[4]}</p><strong>{en?"Explore this program":"수업 내용과 체험 보기"} ↗</strong></a>
         </div>
         <div className="list">{courses.map(([title],j)=>
-          <button key={title} aria-pressed={i===j} onClick={e=>{
+          <button key={title} data-course={j+1} aria-pressed={i===j} onClick={e=>{
             select(j)
             const el=e.currentTarget
             if(el.parentElement!.scrollWidth>el.parentElement!.clientWidth)
@@ -134,7 +147,7 @@ export function CourseBrowser({en}:Props){
 }
 export function GuideTitle({en}:Props){
   return <div className="guideHeading">
-    <div><small>Programs</small><h2>{en?'Find a program by grade':'우리 아이에게 맞는 과정 찾기'}</h2></div>
+    <div><small>Programs</small><h2>{en?'Programs by grade':'학년별 교육과정'}</h2></div>
     <a href={en?'/en/programs':'/programs'}>{en?'Compare all 7 programs':'전체 7개 과정 비교'} ↗</a>
   </div>
 }
