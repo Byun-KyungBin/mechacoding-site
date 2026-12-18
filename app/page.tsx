@@ -7,27 +7,23 @@ import ProgramFinder from '../app/ProgramFinder'
 import HomeSections from '../app/HomeSections'
 import Link from 'next/link';
 
-import AcademyShowcase from '../app/AcademyShowcase'
+import AcademyShowcase,{CourseBrowser,GuideTitle,ClassStory} from '../app/AcademyShowcase'
 
 export default function HomePage(){
   const [grade,setGrade]=useState(0)
   return (
     <>
       <AcademyShowcase en={false}/>
-      <HomeSections area="work" en={false}/>
+
       {/* Recommended Path */}
-      <div className="bg-gray-50">
-        <div className="mcGuide mx-auto px-5 py-16 lg:py-20">
-          <div className="text-center">
-            <p className="text-sm font-medium text-black/50 uppercase tracking-[0.3em] mb-3">Academic Pathways</p>
-            <h2 className="text-3xl md:text-4xl font-bold">성장 단계에 맞춘{' '}<br className="md:hidden"/>교육과정</h2>
-            <p className="mt-4 text-gray-600">학년을 고르면 과정별 학습 주제와 프로젝트 예시를 나란히 볼 수 있습니다.</p>
-          </div>
+      <section className="gradeHub" id="programs">
+        <div className="mcGuide">
+          <GuideTitle en={false}/>
           <div className="mcGrades">
             {['전체','5~7세','초1~3','초4','초5~6','중1~3','고1~3'].map((g,i)=>
               <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}>{g}</button>)}<SelectionMark value={grade}/>
           </div>
-          <ProgramFinder key={grade} grade={grade} en={false}/>
+          {grade===0 ? <CourseBrowser en={false}/> : <ProgramFinder key={grade} grade={grade} en={false}/>}
           {grade>0 && <div aria-live="polite" className="mcPaths">
             {[
               { age: '5~7세 · Pre-K–K', title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: "블록 명령의 순서에 따라 달라지는 로봇의 경로를 관찰합니다." },
@@ -52,9 +48,13 @@ export default function HomePage(){
               </Link>
             ))}
           </div>}
-          <p className="text-center mt-6 text-sm text-gray-600">학년은 과정을 고르기 위한 기준입니다. 학생의 경험과 목표에 따라 시작 지점은 달라질 수 있습니다.</p>
+          {grade>0 && <p className="text-center mt-6 text-sm text-gray-600">학년은 과정을 고르기 위한 기준입니다. 학생의 경험과 목표에 따라 시작 지점은 달라질 수 있습니다.</p>}
         </div>
-      </div>
+      </section>
+
+      <HomeSections area="work" en={false}/>
+      <HomeSections area="coach" en={false}/>
+      <ClassStory en={false}/>
 
       {/* Why MechaCoding */}
       <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
@@ -89,7 +89,6 @@ export default function HomePage(){
         </div>
       </div>
 
-      <HomeSections area="coach" en={false}/>
       {/* Trial Section */}
       <div className="max-w-4xl mx-auto px-6 py-20 lg:py-28">
         <div className="text-center mb-16">

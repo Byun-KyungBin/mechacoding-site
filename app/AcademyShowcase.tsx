@@ -31,7 +31,7 @@ function Player({en}:Props){
     return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);v.pause()}
   },[])
   return <>
-    <video ref={ref} muted loop playsInline poster="/images/studio/poster.jpg" preload="metadata"
+    <video ref={ref} muted loop playsInline poster="/images/studio/poster.jpg" preload="none"
       aria-label={en?'Student robots in action':'학생 작품 작동 영상'}
       onPlay={()=>setPaused(false)} onPause={()=>setPaused(true)}
       onTimeUpdate={({currentTarget:v})=>{if(bar.current && Number.isFinite(v.duration) && v.duration)bar.current.style.width=100*v.currentTime/v.duration+'%'}}>
@@ -91,25 +91,34 @@ export function CourseImage({num,en}:Props & {num:number}){
 export function PhotoNote({en}:Props){
   return <>{en?'Photos from our academy illustrate the programs. V5 shows a competition scene and Software & AI features a student’s binary display.':'메카코딩 수업과 작품, 대회에서 촬영한 사진입니다. V5는 대회 현장, 소프트웨어·AI는 학생이 만든 이진수 회전판으로 소개합니다.'}</>
 }
+
 export default function AcademyShowcase({en}:Props){
+  const url=en?'/en/contact':'/contact'
+  return <div className="mcStudio">
+    <section className="hero" id="home">
+      <div className="words">
+        <div className="eyebrow">{en?'Suwon · Gwanggyo & Homaesil':'수원 광교 · 호매실'}</div>
+        <h1>{en?<>I designed it.<br/>I wrote the code.<br/>Now it moves.</>:<>내가 설계한 로봇이<br/>내 코드로 움직입니다.</>}</h1>
+        <p>{en?<>Pre-K–12 · Robotics, Coding & AI<br/>Led by our director and coaches.</>:<>5세~고등학생 대상 로봇·코딩·AI 수업<br/>원장과 전담 코치가 함께 지도합니다.</>}</p>
+        <div className="actions">
+          <a className="cta" href="#programs">{en?'Find a program':'학년별 과정 찾기'} <span>↓</span></a>
+          <a href={url}>{en?'Contact us':'상담 문의'} <span>↗</span></a>
+        </div>
+      </div>
+      <div className="film"><Player en={en}/></div>
+    </section>
+  </div>
+}
+
+export function CourseBrowser({en}:Props){
   const [i,select]=useState(0)
-  useEffect(()=>{if(matchMedia('(min-width:761px)').matches)select(2)},[])
   const c=courses[i]
   return <div className="mcStudio">
-<div className="hero" id="home"><div className="words"><div className="eyebrow">Robotics　·　Software　·　AI</div><h1>{en?<>I designed it.<br/>I wrote the code.<br/>Now it moves.</>:<>내가 설계한 로봇이<br/>내 코드로 움직입니다.</>}</h1><p>{en?<>Students build, test and explain their own designs.</>:<>첫 조립부터 마지막 테스트까지,<br/>학생이 직접 만들고 설명합니다.</>}</p><a className="cta" href="#programs"><span>{en?<>Explore programs</>:<>교육과정 살펴보기</>}</span> ↓</a></div>
-<div className="film"><Player en={en}/></div></div>
-<section className="wrap" id="projects"><div className="eyebrow">Student projects</div><h2>{en?<>From the first build to a team decision.</>:<>직접 만들고, 시험하고,<br/>팀과 함께 결정합니다.</>}</h2><div className="story">
-<article><img src="/images/studio/build.jpg" style={{objectPosition:"50% 48%"}} loading="lazy" alt=""/><small>01　 /　 BUILD</small><h3>{en?<>Start with a wheel</>:<>바퀴 하나부터</>}</h3><p>{en?<>Before turning on the motor, spin the wheel by hand. If it catches, check the axle and the space around it.</>:<>모터를 켜기 전에 바퀴를 손으로 돌려 봅니다. 뻑뻑하면 축이 기울었는지, 바퀴가 차체에 닿는지 살펴봅니다.</>}</p></article>
-<article><Highlight story photo="/images/studio/edge.jpg" clip="/images/projects/edge.mp4" alt={en?"Edge detection":"책상 끝 감지"} en={en} position={53}/><small>02　 /　 TEST</small><h3>{en?<>Find the stopping point</>:<>책상 끝에서 멈추려면</>}</h3><p>{en?<>The car keeps rolling after the sensor detects the edge. Move the sensor forward and measure the distance left.</>:<>센서가 책상 끝을 감지해도 차는 조금 더 굴러갑니다. 센서를 앞쪽으로 옮기고, 멈춘 뒤 얼마나 여유가 남는지 잽니다.</>}</p></article>
-<article><img src="/images/studio/team.jpg" style={{objectPosition:"50% 56%"}} loading="lazy" alt=""/><small>03　 /　 TEAMWORK</small><h3>{en?<>Choose a route together</>:<>팀의 주행 경로를 정할 때</>}</h3><p>{en?<>Which route should we take in a match? Teammates compare times and success rates over several runs.</>:<>한 번 가장 빨랐던 길과 여러 번 성공한 길 중 어느 쪽을 고를까요? 팀원들이 기록을 비교해 결정합니다.</>}</p></article>
-</div></section>
-
-    <div className="catalog" id="programs"><section className="wrap">
-      <div className="eyebrow">Programs</div><h2>{en?'Seven programs. A closer look.':'일곱 가지 교육과정'}</h2>
       <div className="courses">
+        <select className="courseSelect" aria-label={en?"Select a program":"과정 선택"} value={i} onChange={e=>select(Number(e.target.value))}>{courses.map(([name],j)=><option key={name} value={j}>0{j+1}　{name}</option>)}</select>
         <div className="panel" aria-live="polite">
           <CourseImage num={i+1} en={en}/>
-          <a key={i} className="mcCaption" href={(en?'/en':'')+'/programs#stage-'+(i+1)}><small>{[c[1],note(i,en)].filter(Boolean).join(' · ')}</small><h3>{c[0]} ↗</h3><p>{en?c[5]:c[4]}</p></a>
+          <a key={i} className="mcCaption" href={(en?'/en':'')+'/programs#stage-'+(i+1)}><small>{[c[1],note(i,en)].filter(Boolean).join(' · ')}</small><h3>{c[0]} </h3><p>{en?c[5]:c[4]}</p><strong>{en?"Explore this program":"수업 내용과 체험 보기"} ↗</strong></a>
         </div>
         <div className="list">{courses.map(([title],j)=>
           <button key={title} aria-pressed={i===j} onClick={e=>{
@@ -120,6 +129,23 @@ export default function AcademyShowcase({en}:Props){
           }}><span>0{j+1}</span>{title}<em>{i===j?'↙':'↗'}</em></button>
         )}<SelectionMark value={i}/></div>
       </div>
-    </section></div>
+
+  </div>
+}
+export function GuideTitle({en}:Props){
+  return <div className="guideHeading">
+    <div><small>Programs</small><h2>{en?'Find a program by grade':'우리 아이에게 맞는 과정 찾기'}</h2></div>
+    <a href={en?'/en/programs':'/programs'}>{en?'Compare all 7 programs':'전체 7개 과정 비교'} ↗</a>
+  </div>
+}
+export function ClassStory({en}:Props){
+  return <div className="mcStudio">
+<section className="wrap" id="projects"><div className="eyebrow">In the classroom</div><h2>{en?<>Three challenges in class</>:<>수업에서 마주하는 세 가지 문제</>}</h2><div className="story">
+<article><img src="/images/studio/build.jpg" style={{objectPosition:"50% 48%"}} loading="lazy" alt=""/><small>01　 /　 BUILD</small><h3>{en?<>Will the frame stay square?</>:<>차체가 비뚤어졌을 때</>}</h3><p>{en?<>Measure both diagonals of the rectangular frame. If they differ, realign the corners before tightening the screws.</>:<>직사각형 차체의 두 대각선 길이를 재 봅니다. 길이가 다르면 모서리 각도를 바로잡고 나사를 다시 조입니다.</>}</p></article>
+<article><Highlight story photo="/images/studio/edge.jpg" clip="/images/projects/edge.mp4" alt={en?"Edge detection":"책상 끝 감지"} en={en} position={53}/><small>02　 /　 TEST</small><h3>{en?<>Find the stopping point</>:<>책상 끝에서 멈추려면</>}</h3><p>{en?<>The car keeps rolling after the sensor detects the edge. Move the sensor forward and measure the distance left.</>:<>센서가 책상 끝을 감지해도 차는 조금 더 굴러갑니다. 센서를 앞쪽으로 옮기고, 멈춘 뒤 얼마나 여유가 남는지 잽니다.</>}</p></article>
+<article><img src="/images/studio/team.jpg" style={{objectPosition:"50% 56%"}} loading="lazy" alt=""/><small>03　 /　 TEAMWORK</small><h3>{en?<>Choose a route together</>:<>팀의 주행 경로를 정할 때</>}</h3><p>{en?<>Which route should we take in a match? Teammates compare times and success rates over several runs.</>:<>한 번 가장 빨랐던 길과 여러 번 성공한 길 중 어느 쪽을 고를까요? 팀원들이 기록을 비교해 결정합니다.</>}</p></article>
+</div></section>
+
+
   </div>
 }
