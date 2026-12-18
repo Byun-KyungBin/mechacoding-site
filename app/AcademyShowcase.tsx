@@ -1,4 +1,5 @@
 'use client'
+import SelectionMark from '../app/SelectionMark'
 import {useState,useEffect,useRef} from 'react'
 import './studio.css'
 
@@ -108,7 +109,7 @@ export default function AcademyShowcase({en}:Props){
       <div className="courses">
         <div className="panel" aria-live="polite">
           <CourseImage num={i+1} en={en}/>
-          <a className="mcCaption" href={(en?'/en':'')+'/programs#stage-'+(i+1)}><small>{[c[1],note(i,en)].filter(Boolean).join(' · ')}</small><h3>{c[0]} ↗</h3><p>{en?c[5]:c[4]}</p></a>
+          <a key={i} className="mcCaption" href={(en?'/en':'')+'/programs#stage-'+(i+1)}><small>{[c[1],note(i,en)].filter(Boolean).join(' · ')}</small><h3>{c[0]} ↗</h3><p>{en?c[5]:c[4]}</p></a>
         </div>
         <div className="list">{courses.map(([title],j)=>
           <button key={title} aria-pressed={i===j} onClick={e=>{
@@ -117,7 +118,7 @@ export default function AcademyShowcase({en}:Props){
             if(el.parentElement!.scrollWidth>el.parentElement!.clientWidth)
               el.parentElement!.scrollTo({left:el.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
           }}><span>0{j+1}</span>{title}<em>{i===j?'↙':'↗'}</em></button>
-        )}</div>
+        )}<SelectionMark value={i}/></div>
       </div>
     </section></div>
   </div>

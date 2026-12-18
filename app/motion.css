@@ -1,0 +1,34 @@
+.selectionMark{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .mcGrades,header nav:has(.selectionMark){position:relative;isolation:isolate}
+  [data-marked]>.selectionMark{display:block;pointer-events:none;position:absolute;left:0;top:0;transition:transform .31s cubic-bezier(.2,.8,.2,1),width .26s ease}
+  .mcGrades .selectionMark{background:#141414;border-radius:32px;z-index:-1}
+  .mcGrades[data-marked] button[aria-pressed=true]{background:transparent;border-color:transparent}
+  .mcGrades[data-marked] button{transition:color .2s ease,background-color .19s ease,border-color .2s ease}
+  header nav[data-marked] .nav-link.active::after{width:0}
+  header nav[data-marked] .selectionMark:after,.mcStudio .list .selectionMark:after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:currentColor}
+  .mcStudio .list[data-marked] .selectionMark:after{bottom:0;color:#165945}
+  .mcStudio .list[data-marked] button[aria-pressed=true]{border-color:transparent}
+  .mcStudio .list button{transition:color .2s,background-color .2s}
+  :is(.mcGrades,.mcFinder,.languageMC,.mcStudio,.mcHighlight,header) button,.mcStudio .cta,.finderPrimary,.mcPaths a{transition-property:scale,background-color,border-color,color;transition-duration:.24s;transition-timing-function:cubic-bezier(.2,.85,.25,1.35)}
+  .mcGrades[data-marked] button{transition-property:scale,background-color,border-color,color}
+  :is(.mcGrades,.mcFinder,.languageMC,.mcStudio,.mcHighlight,header) button:active,.mcStudio .cta:active,.finderPrimary:active,.mcPaths a:active{scale:.96;transition-duration:80ms}
+  .faq-item .faq-answer,.faq-item .faq-answer.open{display:grid;grid-template-rows:0fr;max-height:none;opacity:0;transition:grid-template-rows .28s ease,opacity .2s ease,padding .28s ease}
+  .faq-item .faq-answer.open{grid-template-rows:1fr;opacity:1}
+  .faq-item .faq-answer>p{min-height:0;overflow:hidden}
+  .mcFinder,.mcFinder .finderChoices,.mcFinder .finderResult,.mcPaths a,.mcStudio .panel .mcCaption{animation:mcAnswer .28s cubic-bezier(.2,.75,.25,1)}
+  .mcPaths a:nth-child(2){animation-delay:35ms;animation-fill-mode:backwards}
+  .mcPaths a:nth-child(n+3){animation-delay:65ms;animation-fill-mode:backwards}
+  .mcHighlight video{animation:mcFilm .25s ease-out}
+  .mcHighlight button,.mcStudio .play button{transition:scale .2s,background-color .2s}
+  .mobile-menu.open nav a{animation:mcAnswer .32s ease-out backwards}
+  .mobile-menu.open nav a:nth-child(2){animation-delay:40ms}
+  .mobile-menu.open nav a:nth-child(3){animation-delay:80ms}
+  .mobile-menu.open nav a:nth-child(n+4){animation-delay:120ms}
+}
+@keyframes mcAnswer{from{opacity:.15;translate:0 6px}to{opacity:1;translate:0 0}}
+@keyframes mcFilm{from{opacity:.4}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .mobile-menu,.nav-link:after,.faq-icon,.faq-answer,.mcGrades button,.mcFinder button,.mcStudio *{animation:none!important;transition:none!important}
+}
+header nav .selectionMark{margin:0!important}

@@ -1,4 +1,5 @@
-'use client';
+'use client'
+import SelectionMark from '../app/SelectionMark';
 
 import { useState } from 'react';
 import {VisitSteps,parentQuestions} from '../app/ParentGuide'
@@ -24,7 +25,7 @@ export default function HomePage(){
           </div>
           <div className="mcGrades">
             {['전체','5~7세','초1~3','초4','초5~6','중1~3','고1~3'].map((g,i)=>
-              <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}>{g}</button>)}
+              <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}>{g}</button>)}<SelectionMark value={grade}/>
           </div>
           <ProgramFinder key={grade} grade={grade} en={false}/>
           {grade>0 && <div aria-live="polite" className="mcPaths">

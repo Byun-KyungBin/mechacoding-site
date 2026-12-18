@@ -1,4 +1,6 @@
-'use client';
+'use client'
+import SelectionMark from '../app/SelectionMark'
+import './motion.css';
 
 import CampusBar from './CampusBar';
 import { useState, useEffect, useRef } from 'react';
@@ -74,7 +76,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                 {link.label}
               </Link>
             ))}
-          </nav>
+          <SelectionMark value={base}/></nav>
           <div className="languageMC" role="group" aria-label={en?'Language':'언어 선택'}>
             <button aria-label="한국어" aria-pressed={!en} onClick={()=>en&&switchLanguage()}>KR</button><i/>
             <button aria-label="English" aria-pressed={en} onClick={()=>!en&&switchLanguage()}>EN</button>
