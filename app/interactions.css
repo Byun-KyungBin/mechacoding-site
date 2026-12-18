@@ -97,3 +97,39 @@ main[lang=en] .slide-text-content h1{font-size:clamp(22px,4.8vw,54px)}
 
 main[lang=en] .contact-guide-title{font-size:25px;line-height:1.3;text-wrap:balance}
 main[lang=en] .contact-guide-title br{display:none}
+.mcGuide:lang(en),.visitGrid:lang(en){word-break:normal}
+.finderHint{font-size:15px;color:#235747;font-weight:600;text-align:center;margin:4px auto 24px}
+.mcFinder{background:white;border:1px solid #cedbd5;box-shadow:0 5px 25px #143c2510;border-radius:18px;padding:22px 28px;margin-bottom:24px;scroll-margin-top:88px;color:#142e27;overflow-wrap:anywhere;outline:none}
+.mcFinder button,.mcFinder a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;font-weight:600;line-height:1.45;transition:background-color .18s}
+.finderIntro,.finderRow,.finderLinks{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.finderRow small{font-weight:700;font-size:14px;color:#20634d}
+.finderRow button,.mcFinder .finderBack{font-size:14px;color:#485953}
+.mcFinder .finderPrimary{background:#112925;color:white;border-radius:30px;padding:12px 22px}
+.mcFinder .finderPrimary:hover{background:#235747}
+.mcFinder h3{font-size:clamp(21px,3vw,29px);font-weight:700;letter-spacing:-.035em;line-height:1.36;margin:10px 0 17px}
+.mcFinder p{font-size:15px;line-height:1.75;color:#495653;margin-top:5px}
+.finderChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.finderChoices button{border-radius:12px;padding:14px 16px;justify-content:space-between;border:1px solid #d7dfda;text-align:left;gap:12px}
+.finderChoices button:is(:hover,[aria-pressed=true]){background:#eff6f2;border-color:#417b67}
+.finderResult strong{display:block;margin-top:18px}
+.finderResult .finderSummary{font-size:14px;margin-top:12px;padding-left:14px;border-left:2px solid #bdd2c9}
+.finderLinks{justify-content:flex-start;gap:24px;margin:20px 0 8px}
+.finderResult .finderRow{border-top:1px solid #e4eae6;padding-top:6px;margin-top:16px}
+.mcFinder :is(button,a):focus-visible{outline:3px solid #256b55;outline-offset:3px}
+.faq-item{overflow-wrap:anywhere}
+.faq-item:lang(ko),.visitGrid:lang(ko){word-break:keep-all}
+.faq-item .faq-answer.open{max-height:40rem}
+.faq-item .faq-answer p{color:#47545c;line-height:1.8;font-size:15px}
+@media(max-width:680px){
+ .mcFinder{padding:14px 17px 18px}
+ .finderIntro,.finderLinks{flex-direction:column;align-items:stretch;gap:8px}
+ .finderIntro{padding-top:6px}
+ .finderChoices{grid-template-columns:1fr;gap:7px}
+ .finderChoices button{padding:12px}
+ .mcFinder p{font-size:14px}
+ .finderIntro .finderPrimary{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.mcFinder button,.faq-item .faq-answer{transition:none}}
+.mcFinder .finderRow button{white-space:nowrap;flex-shrink:0}
+.mcFinder .finderRow small{line-height:1.5;text-wrap:balance}
+@media(max-width:450px){.mcFinder .finderRow small{font-size:13px}}

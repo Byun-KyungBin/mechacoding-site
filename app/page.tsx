@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import {VisitSteps,parentQuestions} from '../app/ParentGuide'
+import ProgramFinder from '../app/ProgramFinder'
 import HomeSections from '../app/HomeSections'
 import Link from 'next/link';
 
@@ -125,6 +127,7 @@ export default function HomePage() {
             {['전체','5~7세','초1~3','초4','초5~6','중1~3','고1~3'].map((g,i)=>
               <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}>{g}</button>)}
           </div>
+          <ProgramFinder key={grade} grade={grade} en={false}/>
           <div aria-live="polite" className="mcPaths">
             {[
               { age: '5~7세 · Pre-K–K', title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: "블록 명령의 순서에 따라 달라지는 로봇의 경로를 관찰합니다." },
@@ -238,22 +241,7 @@ export default function HomePage() {
           <p className="text-gray-500 text-base sm:text-lg">첫 상담부터 과정 선택까지, 네 단계로 진행합니다.</p>
         </div>
         <div>
-          {[
-            { step: '01', title: '상담 신청', desc: "전화 또는 네이버 톡톡으로 학생의 학년과 관심 분야를 알려주세요." },
-            { step: '02', title: '레벨 진단', desc: "1시간 동안 학생이 문제를 이해하고 해결해 가는 과정을 살펴봅니다." },
-            { step: '03', title: "체험 수업", desc: "정규 수업과 같은 환경에서 프로젝트 수업을 한 차례 진행합니다." },
-            { step: '04', title: '과정 안내', desc: "진단 결과와 체험 수업에서 관찰한 내용을 바탕으로 과정과 일정을 제안합니다." },
-          ].map((item, i) => (
-            <div key={i} className="trial-step">
-              <div className="flex items-start gap-4">
-                <span className="text-2xl font-bold text-black/10 flex-shrink-0 w-10">{item.step}</span>
-                <div>
-                  <h3 className="text-lg font-bold mb-1">{item.title}</h3>
-                  <p className="text-gray-500 text-sm">{item.desc}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+          <VisitSteps en={false}/>
         </div>
         <div className="text-center mt-8">
           <Link href="/contact" className="hero-cta-btn hero-cta-btn--black">
@@ -270,7 +258,7 @@ export default function HomePage() {
             <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">FAQ</p>
             <h2 className="text-3xl sm:text-4xl font-bold">자주 묻는 질문</h2>
           </div>
-          <FaqSection />
+          <FaqSection en={false} />
         </div>
       </div>
 
@@ -302,22 +290,16 @@ export default function HomePage() {
   );
 }
 
-function FaqSection() {
+function FaqSection({en}:{en:boolean}) {
   const [open, setOpen] = useState<number | null>(null);
-  const faqs = [
-    { q: '몇 살부터 수업이 가능한가요?', a: "5세부터 참여할 수 있습니다. 입문 과정에서는 로봇을 조립하고 움직임의 순서를 익힙니다." },
-    { q: "처음 코딩을 배우는 학생도 참여할 수 있나요?", a: "네. 블록으로 명령을 만들고 로봇이 움직이는지 확인하는 활동부터 시작합니다." },
-    { q: 'VEX Robotics 대회는 어떻게 참가하나요?', a: "대회반에서 팀을 구성하고 경기 규칙과 설계 전략을 익힙니다. 참가 대회는 학생의 연령과 대회별 자격 요건에 따라 안내합니다." },
-    { q: '수업 일정과 횟수는 어떻게 되나요?', a: "일반 과정은 주 1~2회이고, 대회반은 시즌에 따라 훈련 일정이 달라집니다." },
-    { q: "광교와 호매실의 교육과정은 어떻게 다른가요?", a: "두 캠퍼스는 같은 교육과정을 운영합니다. 통학 거리와 희망 시간대를 고려해 선택하시면 됩니다." },
-  ];
+  const faqs = parentQuestions(en)
 
   return (
     <div>
       {faqs.map((faq, i) => (
         <div key={i} className="faq-item">
           <button
-            aria-expanded={open===i} className="faq-question flex items-center justify-between py-5 text-gray-600"
+            aria-controls={"parent-answer-"+i} aria-expanded={open===i} className="faq-question flex items-center justify-between py-5 text-gray-600"
             onClick={() => setOpen(open === i ? null : i)}
           >
             <span className="font-medium pr-4">{faq.q}</span>
@@ -325,7 +307,7 @@ function FaqSection() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
-          <div aria-hidden={open!==i} className={`faq-answer ${open === i ? 'open' : ''}`}>
+          <div id={"parent-answer-"+i} aria-hidden={open!==i} className={`faq-answer ${open === i ? 'open' : ''}`}>
             <p className="text-gray-500 text-sm leading-relaxed">{faq.a}</p>
           </div>
         </div>

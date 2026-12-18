@@ -1,3 +1,5 @@
+import {VisitSteps} from '../../app/ParentGuide'
+
 const campuses = [
   {
     index: '01',
@@ -21,12 +23,6 @@ const campuses = [
     map: 'https://maps.google.com/maps?q=37.2736905,126.9519232&z=16&hl=ko&output=embed',
     mapLink: 'https://map.naver.com/v5/search/%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%A1%9C196%EB%B2%88%EA%B8%B8%2061',
   },
-];
-
-const beforeVisit = [
-  { num: '01', title: '상담 예약', desc: '원하는 캠퍼스로 전화하거나 네이버 톡톡으로 방문 일정을 잡아 주세요.' },
-  { num: '02', title: '1시간 레벨 진단', desc: '학생이 직접 과제를 해결합니다. 막힌 지점에서 무엇을 관찰하고 어떻게 다시 시도하는지 살펴봅니다.' },
-  { num: '03', title: '과정 제안', desc: '학생이 스스로 해결한 부분을 함께 돌아보고, 다음에 도전할 프로젝트와 수업 과정을 제안합니다.' },
 ];
 
 const guide = [
@@ -107,14 +103,8 @@ export default function ContactPage() {
           <h2 className="text-[20px] font-semibold tracking-[-0.01em] break-keep">첫 상담부터 수업 설계까지</h2>
           <p className="text-[11px] uppercase tracking-[0.32em] text-black/25">FIRST VISIT</p>
         </div>
-        <div className="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-3">
-          {beforeVisit.map(item => (
-            <div key={item.num} className="border-t border-black/10 pt-5">
-              <span className="text-[11px] tracking-[0.24em] text-black/25">{item.num}</span>
-              <p className="mt-2 text-[15px] font-medium tracking-tight text-black break-keep">{item.title}</p>
-              <p className="mt-2 text-[14px] leading-[1.8] text-black/65 break-keep [text-wrap:pretty]">{item.desc}</p>
-            </div>
-          ))}
+        <div className="visitGrid mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          <VisitSteps contact en={false}/>
         </div>
       </section>
 
