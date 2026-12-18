@@ -97,8 +97,11 @@ function Play({id,save,done}){
  <div className="note"><b>학부모를 위한 관찰 안내</b><p>{courses[id][2]} {goals[Math.floor(id/4)].split('. ')[1]}</p></div></>
 }
 export default function Journey(){
+ const [origin,setOrigin]=state('')
  const [hash,set]=state(''),[scores,update]=state({}),[local,offline]=state(true)
- effect(()=>{function sync(){set(location.hash.slice(1));window.scrollTo(0,0)}sync()
+ effect(()=>{const stage=new URLSearchParams(location.search).get('stage')
+ if(/^[1-7]$/.test(stage))setOrigin('#stage-'+stage)
+ function sync(){set(location.hash.slice(1));window.scrollTo(0,0)}sync()
  try{update(JSON.parse(localStorage.getItem('mc-lab-1'))||{})}catch{offline(false)}
  window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync)},[])
  const eng=['stop','line','gears','arm','pid','vision'].includes(hash),id=/^course-([0-9]|1[0-9]|2[0-3])$/.test(hash)?+hash.slice(7):-1
@@ -114,5 +117,5 @@ export default function Journey(){
  let i=age*4+j
  return <a key={i} href={'#course-'+i}><small>0{j+1}　 /　{scores[i]||0} OF 3</small><h2>{title}</h2><p>{desc}</p><strong>{scores[i]===3?'다시 도전':scores[i]?'이어서 실험':'미션 시작'}　↗</strong></a>})}</div>
  <p>{local?'진행 기록은 이 브라우저에만 저장됩니다.':"현재 브라우저에서는 진행 기록이 저장되지 않을 수 있습니다."} 미국식 학년은 미션 난이도를 선택하기 위한 기준입니다. 실제 수업은 학생의 경험과 이해도를 함께 고려합니다.</p></>}
- <div className="jrow bottom"><a href="/programs">교육과정 보기　↗</a><a href="/contact">체험수업 상담　↗</a></div></section>}</>
+ <div className="jrow bottom"><a href={"/programs"+origin}>교육과정 보기　↗</a><a href="/contact">체험수업 상담　↗</a></div></section>}</>
 }

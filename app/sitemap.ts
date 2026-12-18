@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const pages = ["", "/programs", "/robotics-lab", "/about", "/contact"];
+const pages = ["", "/programs", "/programs/lab", "/about", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: "https://www.mechacoding.kr" + p,
       lastModified,
       changeFrequency: i === 0 ? ("weekly" as const) : ("monthly" as const),
-      priority: i === 0 ? 1 : p === "/robotics-lab" ? 0.9 : 0.8,
+      priority: i === 0 ? 1 : p === "/programs/lab" ? 0.9 : 0.8,
       alternates: {
         languages: {
           ko: "https://www.mechacoding.kr" + p,

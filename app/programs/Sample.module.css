@@ -33,3 +33,6 @@
 .arm{transform-origin:140px 94px;transform:rotate(var(--end));animation:turnArm 2.4s ease-in-out}
 @keyframes turnArm{0%,8%{transform:rotate(-90deg)}36%,43%{transform:rotate(var(--first))}60%{transform:rotate(var(--second))}80%{transform:rotate(var(--third))}100%{transform:rotate(var(--end))}}
 @media(prefers-reduced-motion:reduce){.arm{animation:none}.ray{transition:none}}
+
+.mission{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #0002;margin-top:12px;padding-top:12px;min-height:44px;font-size:14px;font-weight:650;color:#191919;word-break:keep-all}
+.mission:hover,.mission:focus-visible{text-decoration:underline;text-underline-offset:4px}

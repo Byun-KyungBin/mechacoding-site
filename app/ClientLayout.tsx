@@ -43,7 +43,6 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   const navLinks = [
     { href: '/', label: 'HOME', page: 'main' },
     { href: '/programs', label: 'PROGRAMS', page: 'programs' },
-    { href: '/robotics-lab', label: 'ROBOTICS LAB', page: 'lab' },
     { href: '/about', label: 'ABOUT', page: 'about' },
     { href: '/contact', label: 'CONTACT', page: 'contact' },
   ];
@@ -69,7 +68,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
               <Link
                 key={link.href}
                 href={local(link.href)}
-                className={`nav-link text-sm font-medium hover:text-black ${base === link.href ? 'active text-black' : 'text-black/60'}`}
+                className={`nav-link text-sm font-medium hover:text-black ${(base === '/programs/lab' ? '/programs' : base) === link.href ? 'active text-black' : 'text-black/60'}`}
               >
                 {link.label}
               </Link>
@@ -166,7 +165,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         </div>
       </footer>
 
-      {base !== '/robotics-lab' && <CampusBar key={pathname} en={en}/>}
+      {base !== '/programs/lab' && <CampusBar key={pathname} en={en}/>}
     </>
   );
 }

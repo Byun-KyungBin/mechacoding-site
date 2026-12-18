@@ -1,6 +1,6 @@
-import '../../robotics-lab/journey.css'
-import '../../robotics-lab/lab.css'
-import English from '../../../generated-en/robotics-lab/Journey'
+import '../../../robotics-lab/journey.css'
+import '../../../robotics-lab/lab.css'
+import English from '../../../../generated-en/robotics-lab/Journey'
 export const metadata = {
   "title": "Robotics Lab | MechaCoding Academy",
   "description": "Try 72 missions and six interactive engineering experiments.",
@@ -11,16 +11,16 @@ export const metadata = {
     "coding"
   ],
   "alternates": {
-    "canonical": "https://www.mechacoding.kr/en/robotics-lab",
+    "canonical": "https://www.mechacoding.kr/en/programs/lab",
     "languages": {
-      "ko": "https://www.mechacoding.kr/robotics-lab",
-      "en": "https://www.mechacoding.kr/en/robotics-lab"
+      "ko": "https://www.mechacoding.kr/programs/lab",
+      "en": "https://www.mechacoding.kr/en/programs/lab"
     }
   },
   "openGraph": {
     "title": "Robotics Lab | MechaCoding Academy",
     "description": "Try 72 missions and six interactive engineering experiments.",
-    "url": "https://www.mechacoding.kr/en/robotics-lab",
+    "url": "https://www.mechacoding.kr/en/programs/lab",
     "locale": "en_US",
     "images": [
       "https://www.mechacoding.kr/images/og-image.png"

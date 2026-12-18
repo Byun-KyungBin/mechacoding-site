@@ -24,6 +24,7 @@ function translate(file){
  for(const [a,b,v] of edits.reverse())s=s.slice(0,a)+v+s.slice(b)
  s=s.replace(/href="\/(contact|about|programs|robotics-lab)"/g,'href="/en/$1"')
    .replace('"/programs#stage-"','"/en/programs#stage-"')
+   .replace('href={"/programs"+origin}', 'href={"/en/programs"+origin}')
    .replace('src="/track.html"','src="/track-en.html"')
    .replace("import '../path.css'","import '../../app/path.css'")
    .replaceAll("from './motion'","from '../../app/robotics-lab/motion'")

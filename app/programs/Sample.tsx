@@ -142,6 +142,15 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
       t('A는 99·100·101cm로 모두 성공하지만 B는 94·102·104cm로 모두 실패해요. 평균만으로는 차이가 보이지 않죠.','A passes at 99, 100 and 101 cm. B misses at 94, 102 and 104 cm. Both still average 100 cm.')
     ][choice]
   }
+  const [mission,title] = [
+    [0,t('로봇 경로 설계','Plan a robot route')],
+    [8,t('정지 거리 조절','Tune stopping distance')],
+    [9,t('기어로 무게 들어 올리기','Lift a load with gears')],
+    [17,t('PID 제어 조정','Tune a PID controller')],
+    [16,t('Python 주행 명령','Drive with Python')],
+    [15,t('거리 센서 보정','Calibrate a distance sensor')],
+    [22,t('두 센서의 측정값 비교','Combine sensor readings')]
+  ][num-1]
   return <section className={styles.sample} aria-label={concept}>
     <div className={styles.label}>{t('수업 체험','Try it')} · {concept}</div>
     <h4>{question}</h4>
@@ -153,5 +162,8 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
     </div>
     <div className={styles.buttons}>{options.map((o,i)=><button type="button" key={o} aria-pressed={i===choice} onClick={()=>{set(i);repeat(run+1)}}>{i===choice&&<span aria-hidden="true">✓ </span>}{o}</button>)}</div>
     <p aria-live="polite"><span key={run} className={styles.answer}>{result}</span></p>
+    <a className={styles.mission} href={(en?'/en':'')+'/programs/lab?stage='+num+'#course-'+mission}>
+      <span>{t('실습 미션','Lab')} · {title}</span><span aria-hidden="true">→</span>
+    </a>
   </section>
 }
