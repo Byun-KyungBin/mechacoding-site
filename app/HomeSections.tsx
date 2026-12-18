@@ -1,3 +1,4 @@
+import WorkLoops from './WorkLoops'
 import Link from 'next/link'
 
 export default function HomeSections({area,en}:{area:'work'|'growth'|'coach',en:boolean}){
@@ -6,15 +7,18 @@ export default function HomeSections({area,en}:{area:'work'|'growth'|'coach',en:
  if(area==='work')return <section className="mcStory mcWorks">
  <small>Student work</small>
  <h2>{t('학생이 만든 로봇을 직접 움직여 보세요.','Explore the robots our students built.')}</h2>
- <div className="mcCases">
+ <WorkLoops en={en}>
  {[
  ['binary',t('숫자판 네 개로 5를 만드는 법','Make five with four digits'),t('0과 1을 바꿔 가며 이진수의 규칙을 찾습니다.','Flip the digits to see how binary works.')],
  ['mobile',t('같은 속도인데 왜 부채처럼 펼쳐질까?','Same speed, different angles?'),t('브릭 모빌의 막대가 출발하는 시간 차이를 바꿔 봅니다.','Change the delay between the spinning arms of a brick mobile.')],
  ['shot',t('공을 얼마나 세게 쏴야 할까?','How fast should the ball leave the arm?'),t('발사 각도는 그대로 두고 속도만 바꿔 골대를 겨냥합니다.','Keep the angle fixed and adjust launch speed.')]
  ].map(([id,title,desc])=><Link key={id} href={prefix+'/projects#'+id}>
+ <span className="workClip" data-id={id}>
  <img src={'/images/projects/'+id+'.jpg'} alt="" loading="lazy"/>
+ <video data-clip={'/images/projects/'+id+'-home.mp4'} muted loop playsInline preload="none" aria-hidden="true" onPlaying={e=>e.currentTarget.classList.add('ready')} onError={e=>e.currentTarget.classList.remove('ready')}/>
+ </span>
  <h3>{title} <span aria-hidden="true">↗</span></h3><p>{desc}</p></Link>)}
- </div><Link className="mcNext" href={prefix+'/projects'}>{t('작품 6개와 실제 시연 보기','View all six projects and demos')} ↗</Link>
+ </WorkLoops><Link className="mcNext" href={prefix+'/projects'}>{t('작품 6개와 실제 시연 보기','View all six projects and demos')} ↗</Link>
  </section>
  if(area==='growth')return <section className="mcInk"><div className="mcStory">
  <small>How students grow</small>
