@@ -1,0 +1,20 @@
+.sample{margin-top:1.25rem;border-top:1px solid #dde4e7;padding-top:1rem;color:#193247;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.label{font-size:12px;letter-spacing:.04em;font-weight:700;color:#08745f}
+.sample h4{font-size:18px;font-weight:700;line-height:1.45;margin:6px 0}
+.sample p{font-size:14px;line-height:1.65;color:#405165}
+.sample svg{display:block;background:#f5f8fa;border-radius:12px;margin:14px auto 10px;width:100%;height:clamp(92px,30vw,136px);padding:5px}
+.buttons{display:flex;gap:5px}
+.sample button{min-width:0;flex:1;border-radius:9px;border:1px solid #ccd6dc;font-size:13px;font-weight:600;padding:7px 3px;min-height:44px;transition:background-color .2s;color:#193247;line-height:1.35}
+.sample button:focus-visible{outline:3px solid #078760;outline-offset:2px}
+.sample button[aria-pressed=true]{color:white;background:#193247;border-color:#193247}
+.sample .fix{width:100%;margin-top:6px;color:#066554;background:#effaf7}
+.sample p:last-child{margin-top:12px;min-height:4.95em;color:#193247}
+@keyframes spin{from{transform:rotate(0deg)}}
+.spin{animation:spin 1.8s ease-in-out}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:1;animation:draw 1.4s ease-out}
+@keyframes up{0%{transform:translate(0,49px) rotate(-90deg)}65%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@keyframes right{0%{transform:translate(-101px,0) rotate(-90deg)}35%{transform:translate(-101px,0)}100%{transform:translate(0,0)}}
+.up,.right{transform-box:fill-box;transform-origin:center;animation:up 1.4s ease-in-out}
+.right{animation-name:right}
+@media(prefers-reduced-motion:reduce){.spin,.draw,.up,.right{animation:none}}
