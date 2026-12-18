@@ -43,6 +43,7 @@ export default function ProgramsPage() {
                   <div className="bg-gray-50 rounded-lg p-4">
                     <p className="text-sm font-medium text-gray-900">목표: <span className="text-gray-500 font-normal">{s.goal}</span></p>
                   </div>
+                  <Example num={s.num} color={s.color} />
                 </div>
                 <div className="h-56 sm:h-64 lg:h-auto order-1 lg:order-2">
                   <img src={s.img} loading="lazy" decoding="async" className="w-full h-full object-cover" alt={s.title} />
@@ -72,17 +73,7 @@ export default function ProgramsPage() {
                   <div className="bg-gray-50 rounded-lg p-4">
                     <p className="text-sm font-medium text-gray-900">목표: <span className="text-gray-500 font-normal">{s.goal}</span></p>
                   </div>
-                  {s.num === 5 && (
-                    <details className="mt-5 border-t pt-4 text-sm leading-relaxed break-keep [text-wrap:pretty]">
-                      <summary className="cursor-pointer font-semibold text-purple-700 py-1">AI 프로젝트 예시 · 로봇의 정지 조건 설계</summary>
-                      <h4 className="font-semibold mt-4 mb-1">먼저 학생이 정합니다</h4>
-                      <p className="text-gray-600">센서가 10cm를 읽었을 때도 정지 명령을 보낼지 먼저 정합니다. 그런 다음 입력값과 원하는 결과를 적습니다.</p>
-                      <h4 className="font-semibold mt-4 mb-1">학생이 직접 쓰는 프롬프트</h4>
-                      <p className="text-gray-600">“거리(cm)를 입력받아 10 이하면 STOP, 10보다 크면 GO를 반환하는 Python 함수를 작성해 줘. 9, 10, 11을 넣었을 때 결과와 이유를 표로 보여 줘.”</p>
-                      <h4 className="font-semibold mt-4 mb-1">실행하고 다시 묻습니다</h4>
-                      <p className="text-gray-600">예상한 결과는 STOP, STOP, GO입니다. 직접 실행해 비교한 뒤, 10에서 오류가 나면 “10일 때 어떤 조건이 거짓이 되는지 힌트만 줘”라고 요청합니다. 수정은 학생이 맡습니다.</p>
-                    </details>
-                  )}
+                  <Example num={s.num} color={s.color} />
                 </div>
               </>
             )}
@@ -99,5 +90,76 @@ export default function ProgramsPage() {
         </Link>
       </div>
     </div>
+  );
+}
+
+const lessons = [
+  [
+    "먼저 돌면 어디에 도착할까요?",
+    "출발점에서 앞으로 한 칸 떨어진 곳에 집을 놓습니다. 아이가 손가락으로 집까지 가는 길을 그려 봅니다.",
+    "‘앞으로 한 칸 → 오른쪽 돌기’를 실행한 뒤, 같은 자리에서 같은 방향을 보고 두 명령의 순서만 바꿔 봅니다.",
+    "두 길을 손으로 짚으며 집에 도착하려면 어떤 명령을 먼저 써야 하는지 말해 봅니다."
+  ],
+  [
+    "로봇이 종이컵을 밀지 않으려면?",
+    "로봇 앞에 종이컵을 놓고, 컵에 닿기 전에 멈출 위치를 테이프로 표시합니다.",
+    "센서가 컵까지의 거리를 계속 읽도록 합니다. 처음에는 15cm 이내에서, 다음에는 20cm 이내에서 정지 명령을 보냅니다.",
+    "같은 속도로 달려 보고 실제로 멈춘 곳을 표시합니다. 어느 설정이 테이프에 더 가까웠는지 비교합니다."
+  ],
+  [
+    "가장 짧은 길이 경기에서도 유리할까요?",
+    "같은 목표물까지 급하게 꺾는 지름길과 완만하게 도는 길을 그립니다.",
+    "한 명은 로봇을 조종하고 다른 한 명은 시간을 잽니다. 각 경로를 다섯 번씩 달리며 목표물을 놓친 횟수도 기록합니다.",
+    "가장 빠른 한 번과 다섯 번의 성공 횟수를 나란히 놓고, 팀이 어떤 길을 선택할지 근거를 들어 설명합니다."
+  ],
+  [
+    "90°를 돌렸는데 왜 선을 넘을까요?",
+    "바닥에 직각을 표시하고 회전 센서가 90°를 가리키면 모터를 멈추도록 코드를 작성합니다.",
+    "정지 명령을 내려도 로봇은 관성으로 더 돌 수 있습니다. 목표 각도에 가까워질 때 미리 속도를 줄여 봅니다.",
+    "두 방식으로 여러 번 돌려 보고, 완전히 멈춘 각도가 90°에서 얼마나 벗어났는지 비교합니다."
+  ],
+  [
+    "정확히 10cm일 때도 멈춰야 할까요?",
+    "“10cm보다 가까우면 멈춰.” 이렇게 말하면 딱 10cm에서는 계속 갑니다. 이번에는 10cm도 정지 범위에 넣기로 합니다.",
+    "AI에 이렇게 요청합니다. “거리를 cm로 받아 10 이하면 정지, 10보다 크면 전진을 알려 주는 파이썬 함수를 만들어 줘.”",
+    "코드를 실행해 표의 예상 결과와 비교합니다. 10cm에서 전진한다면 ‘10 미만’으로 적힌 조건을 찾아 ‘10 이하’로 고치고 다시 시험합니다."
+  ],
+  [
+    "손을 대지 않고 뚜껑을 열 수 있을까요?",
+    "손을 가까이 대면 뚜껑이 열리는 작은 상자를 만듭니다. 옆을 지날 때는 열리지 않아야 합니다.",
+    "센서를 고정할 받침을 설계해 3D 프린터로 만듭니다. 아두이노가 거리를 읽고 모터로 뚜껑을 열도록 연결합니다.",
+    "손을 위에서 내밀 때와 옆으로 지나갈 때를 비교합니다. 엉뚱한 순간에 열리면 받침의 각도를 바꿔 다시 시험합니다."
+  ],
+  [
+    "평균이 같으면 두 로봇의 실력도 같을까요?",
+    "목표는 100cm입니다. 한 로봇은 99·100·101cm, 다른 로봇은 90·100·110cm를 달렸다고 해 봅시다.",
+    "평균은 둘 다 100cm입니다. 이번에는 매번 목표에서 얼마나 벗어났는지 그래프에 표시합니다.",
+    "가장 크게 빗나간 거리는 각각 1cm와 10cm입니다. 좁은 구역에 정차할 때 어떤 로봇을 선택할지 그래프와 함께 연구 노트에 남깁니다."
+  ]
+];
+
+function Example({num,color}:{num:number; color:string}) {
+  const [question, setup, test, result] = lessons[num-1];
+  return (
+    <details className="group mt-5 border-t border-gray-200 pt-4 text-sm leading-relaxed break-keep [text-wrap:pretty]">
+      <summary className="cursor-pointer list-none py-1 [&::-webkit-details-marker]:hidden">
+        <span className={`block text-xs font-semibold ${color}`}>수업 예시<span aria-hidden="true" className="float-right text-lg group-open:rotate-45">+</span></span>
+        <span className="block mt-1 text-base font-semibold text-gray-900">{question}</span>
+      </summary>
+      <div className="space-y-4 mt-3 text-gray-600 leading-7">
+        <p>{setup}</p>
+        <p className="border-l-2 border-gray-200 pl-4">{test}</p>
+        {num === 5 && (
+          <div className="grid grid-cols-3 gap-1 text-center">
+            {[9,10,11].map(cm => (
+              <div key={cm} className={cm===10?'rounded-lg py-2 bg-purple-50 text-purple-800':'rounded-lg py-2 bg-gray-50'}>
+                {cm} cm<strong className="block">{cm<=10?'정지':'전진'}</strong>
+              </div>
+            ))}
+          </div>
+        )}
+        <p>{result}</p>
+      </div>
+    </details>
   );
 }
