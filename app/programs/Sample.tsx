@@ -3,11 +3,11 @@ import {useState} from 'react'
 import styles from './Sample.module.css'
 
 export default function Sample({num,en}:{num:number,en:boolean}) {
-  const [choice,set] = useState(0)
+  const [choice,set] = useState(num===1?-1:0)
   const [run,repeat] = useState(0)
   const t = (k:string,e:string)=>en?e:k
   const hints=[
-    t('명령 순서를 골라 보세요','Pick a sequence'),
+    t('오른쪽으로 돌 시점을 고르세요','When should it turn right?'),
     t('컵의 위치를 골라 보세요','Change the distance'),
     t('초록색 기어 크기를 골라 보세요','Choose a gear'),
     t('한 번에 얼마나 돌릴까요?','Choose a correction'),
@@ -26,18 +26,20 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
   </g>
   if(num===1){
     concept=t('명령 순서','Sequence')
-    question=t('어느 길로 가야 집에 도착할까요?','Which way takes the robot home?')
-    task=t('로봇은 위를 보고 출발해요. 오른쪽으로 먼저 돌면 어디로 갈까요?','Start facing up. What happens if you turn right first?')
-    options=[t('오른쪽 돌고 걷기','Turn then go'),t('걷고 오른쪽 돌기','Go then turn')]
+    question=t('언제 오른쪽으로 돌아야 집 앞에 도착할까요?','When should the robot turn right to reach the door?')
+    task=t('로봇은 위를 보고 출발해요. 두 칸을 가는 동안 오른쪽으로 한 번만 돌 수 있어요.','Start facing up. Move two squares and make one right turn.')
+    options=[t('출발하자마자','At the start'),t('한 칸 간 뒤','After one square')]
+    const ready=choice<0, home=choice===1
     plot=<>
-      <path d="M102 20V92M102 92H174" stroke="#d7e3e9" strokeWidth="9" fill="none" strokeLinecap="round"/>
-      <path d="M84 17L102 3 120 17V36H84Z" fill={green}/>
-      <path d={choice?'M102 92V20':'M102 92H174'} stroke={choice?green:amber} strokeDasharray="4 4" strokeWidth="2"/>
-      {labels(60,24,t('집','Home'),green)}{labels(60,96,t('출발 ↑','Start ↑'))}
-      {labels(219,96,t('막힌 길','Dead end'),amber)}
-      <g key={run} className={choice?styles.up:styles.right}>{rover(choice?102:174,choice?20:92)}</g>
+      <path d="M146 26H86V86H206" stroke="#d7e3e9" strokeWidth="10" fill="none" strokeLinejoin="round" strokeLinecap="round"/>
+      {[ [86,26],[146,26],[86,86],[146,86],[206,86] ].map(([x,y])=><circle key={x+'-'+y} cx={x} cy={y} r="6" stroke="#91a8b4" strokeWidth="2" fill="white"/>)}
+      <path d="M166 22L181 10 196 22V41H166Z" fill={green}/><path d="M166 26h8v12h-8Z" fill="white"/>
+      {labels(222,31,t('집','Home'),green)}{labels(40,90,t('출발 ↑','Start ↑'))}
+      <path d="M227 73V99" stroke={amber} strokeWidth="5" strokeLinecap="round"/>
+      {!ready&&<path d={home?'M86 86V26H146':'M86 86H206'} stroke={home?green:amber} strokeDasharray="4 4" strokeWidth="2" fill="none"/>}
+      {ready?rover(86,86,-90):<g key={run} className={home?styles.up:styles.right}>{rover(home?146:206,home?26:86)}</g>}
     </>
-    result=choice?t('도착! 먼저 앞으로 가면 집에 닿아요. 그 자리에서 오른쪽으로 돌아요.','Home! Move forward to reach the house, then turn in place.'):t('오른쪽으로 가면 막힌 길이에요. 이번에는 먼저 걸어 보세요.','Turning first leads to a dead end. Try moving first.')
+    result=ready?t('동그라미 하나에서 다음 동그라미까지가 한 칸이에요.','Each step takes you from one circle to the next.'):home?t('집 앞에 도착했어요! 위로 한 칸 간 뒤 오른쪽으로 돌아 한 칸 더 갔어요.','Home! The robot moved up one square, turned right and moved one more square.'):t('바로 돌면 오른쪽으로 두 칸 가서 벽 앞에 멈춰요.','Turning at the start takes the robot two squares to the right, up to the wall.')
   }else if(num===2){
     concept=t('거리 센서','Distance sensor')
     question=t('컵 앞에서 언제 멈출까요?','When should the robot stop?')
@@ -158,7 +160,7 @@ export default function Sample({num,en}:{num:number,en:boolean}) {
     <svg viewBox="0 0 280 112" aria-hidden="true">{plot}</svg>
     <div className={styles.tools}>
       <span>{hints[num-1]}</span>
-      <button type="button" onClick={()=>{set(0);repeat(run+1)}}>↺ {t('처음부터','Reset')}</button>
+      <button type="button" onClick={()=>{set(num===1?-1:0);repeat(run+1)}}>↺ {t('처음부터','Reset')}</button>
     </div>
     <div className={styles.buttons}>{options.map((o,i)=><button type="button" key={o} aria-pressed={i===choice} onClick={()=>{set(i);repeat(run+1)}}>{i===choice&&<span aria-hidden="true">✓ </span>}{o}</button>)}</div>
     <p aria-live="polite"><span key={run} className={styles.answer}>{result}</span></p>
