@@ -1,119 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {VisitSteps,parentQuestions} from '../app/ParentGuide'
 import ProgramFinder from '../app/ProgramFinder'
 import HomeSections from '../app/HomeSections'
 import Link from 'next/link';
 
-const slides = [
-  {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-robotics-lab.webp')",
-    label: 'Robotics · Software · AI',
-    title: "내가 설계한 로봇이\n내 코드로 움직입니다.",
-    desc: "첫 조립부터 마지막 테스트까지, 학생이 직접 만들고 설명합니다.",
-    sub: ['5세~고3 · Pre-K–Grade 12', 'VEX Robotics · Python · Arduino · AI', "체험 수업 · 레벨 진단"],
-  },
-  {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-debugging.webp')",
-    label: 'Project-Based Learning',
-    title: "한 번에 고쳐 주면,\n한 번 배울 기회가\n사라집니다.",
-    desc: "코치는 어디를 살펴볼지 묻고, 학생은 원인을 찾아 고칩니다.",
-    sub: [],
-  },
-  {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-competition.webp')",
-    label: 'VEX Robotics Competition',
-    title: "경기가 끝나면\n다음 설계가 시작됩니다.",
-    desc: "경기 영상과 주행 기록을 나란히 놓고 팀이 함께 다음 실험을 정합니다.",
-    sub: [],
-  },
-  {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-explaining.webp')",
-    label: 'Design Review',
-    title: "왜 여기서\n속도를 줄였나요?",
-    desc: "학생이 센서값과 코드를 짚어 가며 자신의 선택을 설명합니다.",
-    sub: [],
-  },
-  {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-desk.webp')",
-    label: 'Software & AI',
-    title: "AI가 코드를 쓰면,\n학생은 어떻게 검증할까요?",
-    desc: "먼저 결과를 예상하고, 틀리기 쉬운 조건부터 시험합니다.",
-    sub: [],
-  },
-];
+import AcademyShowcase from '../app/AcademyShowcase'
 
-export default function HomePage() {
-  const [paused,pause]=useState(false); const [grade,setGrade] = useState(0);
-  const [current, setCurrent] = useState(0);
-  const [ready, setReady] = useState<number[]>([0]);
-
-  useEffect(() => {
-    const t = window.setTimeout(() => setReady(slides.map((_, i) => i)), 1500);
-    return () => window.clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    if(paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const timer = setInterval(() => {
-      if(!document.activeElement?.closest(".slide"))setCurrent(prev => (prev + 1) % slides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [paused]);
-
+export default function HomePage(){
+  const [grade,setGrade]=useState(0)
   return (
     <>
-      {/* Hero Slider */}
-      <div className="relative overflow-hidden bg-black" style={{ height: 'calc(100vh - var(--site-header))' }}>
-        {slides.map((slide, i) => (
-          <div
-            aria-hidden={i!==current} key={i}
-            className={`slide ${i === current ? 'active' : ''}`}
-            style={{ backgroundImage: ready.includes(i) ? slide.bg : 'linear-gradient(180deg, #0b1116 0%, #16202a 100%)' }}
-          >
-            <div className="slide-inner">
-              <div className="slide-content slide-text-content w-full">
-                <p className="text-white/75 text-xs sm:text-sm uppercase tracking-[0.3em] mb-4 [text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">{slide.label}</p>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-5 sm:mb-6 leading-tight whitespace-pre-line break-keep [text-shadow:0_3px_30px_rgba(0,0,0,0.5)]">
-                  {slide.title}
-                </h1>
-                <p className="text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mx-auto font-light leading-relaxed px-4 break-keep [text-wrap:balance] [text-shadow:0_2px_20px_rgba(0,0,0,0.85)]">
-                  {slide.desc}
-                </p>
-                {slide.sub.length > 0 && (
-                  <div className="mt-6 sm:mt-7 flex flex-wrap justify-center gap-2 sm:gap-2.5 text-[12px] sm:text-[13px] font-medium text-white/85">
-                    {slide.sub.map((s, j) => (
-                      <span key={j} className="rounded-full border border-white/25 bg-white/10 px-3 sm:px-3.5 py-1.5 leading-none backdrop-blur-[2px] [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="slide-buttons">
-              <Link href="/contact" tabIndex={current===i?0:-1} className="hero-cta-btn hero-cta-btn--white">
-                교육 상담 및 레벨 진단
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              </Link>
-            </div>
-          </div>
-        ))}
-        {/* Dots */}
-        <div className="absolute bottom-24 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex items-center gap-1">
-          <button type="button" className="mcPause" aria-label={paused?"슬라이드 재생":"슬라이드 멈춤"} onClick={()=>pause(!paused)}>{paused?"▶":"Ⅱ"}</button>{slides.map((_, i) => (
-            <button
-              key={i}
-              aria-label={"Slide "+(i+1)} aria-pressed={i===current} onClick={() => {setReady(slides.map((_,k)=>k));setCurrent(i);pause(true)}}
-              className="p-2"
-            >
-              <span className={`block h-1 w-8 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/35'}`} />
-            </button>
-          ))}
-        </div>
-      </div>
-
+      <AcademyShowcase en={false}/>
       <HomeSections area="work" en={false}/>
       {/* Recommended Path */}
       <div className="bg-gray-50">
@@ -128,7 +27,7 @@ export default function HomePage() {
               <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}>{g}</button>)}
           </div>
           <ProgramFinder key={grade} grade={grade} en={false}/>
-          <div aria-live="polite" className="mcPaths">
+          {grade>0 && <div aria-live="polite" className="mcPaths">
             {[
               { age: '5~7세 · Pre-K–K', title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: "블록 명령의 순서에 따라 달라지는 로봇의 경로를 관찰합니다." },
               { age: '초1~3 · 초4 입문 | Grades 1–4', title: 'Foundation', desc: '로보틱스 · 코딩 기초', groups: [2,3], example: "거리 센서의 측정값을 기준으로 로봇의 정지 조건을 설계합니다." },
@@ -151,50 +50,8 @@ export default function HomePage() {
                 <span className="mcMore">과정 상세 <span aria-hidden="true">↗</span></span>
               </Link>
             ))}
-          </div>
+          </div>}
           <p className="text-center mt-6 text-sm text-gray-600">학년은 과정을 고르기 위한 기준입니다. 학생의 경험과 목표에 따라 시작 지점은 달라질 수 있습니다.</p>
-        </div>
-      </div>
-
-      {/* Programs Preview */}
-      <div className="max-w-7xl mx-auto px-6 py-12 lg:py-16">
-        <div className="text-center mb-16">
-          <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Programs</p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">분야별 교육과정</h2>
-          <p className="text-black/50 text-base sm:text-lg max-w-2xl mx-auto px-4 sm:px-0">
-            로봇 설계의 기초부터 대회 전략, 인공지능 프로젝트까지. 대표 과정 네 가지를 소개합니다.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 course-list">
-          {[
-            { img: '/images/projects/build.jpg', badge: 'bg-green-500', badgeText: '입문', age: '5~7세 · Pre-K–K', label: 'DISCOVERY', title: '로보틱스 · 코딩 입문', desc: "블록 명령의 순서를 바꾸면 로봇의 움직임이 어떻게 달라지는지 관찰합니다.", color: 'text-green-400' },
-            { img: '/images/projects/edge.jpg', badge: 'bg-blue-600', badgeText: '기초', age: '초1~3 · 초4 입문 | Grades 1–4', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: "센서가 읽은 거리에 따라 로봇의 속도와 방향을 조절합니다.", color: 'text-blue-400' },
-            { img: '/images/projects/relay.jpg', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3 · Grades 1–9', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: "역할을 나누고, 경기 전략에 맞춰 로봇의 구조와 코드를 조정합니다.", color: 'text-red-400' },
-            { img: '/images/hero-debugging.webp', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: "로봇의 동작을 논리로 설계하고, AI가 쓴 코드를 직접 확인합니다.", color: 'text-purple-400' },
-          ].map((card, i) => (
-            <Link key={i} href={"/programs#stage-"+[1,2,3,5][i]} className="course-card aspect-[3/4] block">
-              <img src={card.img} loading="lazy" decoding="async" className="w-full h-full object-cover" alt={card.title} />
-              <div className={`level-badge ${card.badge} text-white`}>{card.badgeText}</div>
-              <div className="age-badge">{card.age}</div>
-              <div className="course-overlay" />
-              <div className="course-info text-white">
-                <p className="text-xs text-white/60 mb-1">{card.label}</p>
-                <h3 className="text-lg font-bold mb-1">{card.title}</h3>
-                <div className="course-desc">
-                  <p className="text-sm text-white/70 leading-relaxed">{card.desc}</p>
-                  <span className={`mt-3 ${card.color} text-sm font-medium flex items-center gap-1`}>
-                    자세히 보기 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <div className="text-center mt-12">
-          <Link href="/programs" className="hero-cta-btn hero-cta-btn--black">
-            전체 교육과정
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
-          </Link>
         </div>
       </div>
 

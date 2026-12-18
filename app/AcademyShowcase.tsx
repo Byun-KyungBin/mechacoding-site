@@ -1,0 +1,92 @@
+'use client'
+import {useState,useEffect,useRef} from 'react'
+import './studio.css'
+
+type Props={en:boolean}
+const courses=[
+['Discovery','Pre-K – K','/images/studio/young.jpg',54,'조립한 로봇에 명령을 하나씩 더하며 움직임의 순서를 배웁니다.','Build a robot and test one command at a time.'],
+['Foundation','Grades 1–4','/images/studio/car.jpg',42,'거리 센서가 읽은 값에 따라 로봇을 멈추는 조건을 정합니다.','Decide when a robot should stop using distance readings.'],
+['VEX IQ Competition','Grades 1–9','/images/studio/relay.jpg',40,'공을 안정적으로 받아낼 수 있도록 입구의 너비와 각도를 조정합니다.','Adjust the intake to collect a ball consistently.'],
+['VEX V5 Competition','Grades 7–12','/images/studio/championship.jpg',50,'기어비에 따라 달라지는 속도와 힘을 비교해 경기 전략을 세웁니다.','Compare torque and speed when choosing a gear ratio for competition.'],
+['Software & AI','Grades 5–12','/images/studio/binary.jpg',50,'AI가 제안한 코드를 실행하기 전, 입력에 따른 결과를 먼저 예상합니다.','Predict the result before running code suggested by AI.'],
+['Maker & Innovation','Grades 5–12','/images/studio/mobile.jpg',36,'막대가 서로 다른 시점에 움직이도록 회전 구조를 설계합니다.','Design a mechanism that moves each arm at a different time.'],
+['Future Ready','Grades 7–12','/images/studio/present.jpg',48,'설계와 실험 기록을 정리하고 선택의 근거를 발표합니다.','Present a design decision using evidence from your tests.']] as const
+function Player({en}:Props){
+  const ref=useRef<HTMLVideoElement>(null)
+  const bar=useRef<HTMLDivElement>(null)
+  const wanted=useRef(true)
+  const [paused,setPaused]=useState(true)
+  useEffect(()=>{
+    const v=ref.current!
+    wanted.current=!matchMedia('(prefers-reduced-motion: reduce)').matches
+    let visible=false
+    const sync=()=>{
+      if(visible && wanted.current && !document.hidden) v.play().catch(()=>setPaused(v.paused))
+      else v.pause()
+    }
+    const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()})
+    observer.observe(v)
+    document.addEventListener('visibilitychange',sync)
+    return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);v.pause()}
+  },[])
+  return <>
+    <video ref={ref} muted loop playsInline poster="/images/studio/poster.jpg" preload="metadata"
+      aria-label={en?'Student robots in action':'학생 작품 작동 영상'}
+      onPlay={()=>setPaused(false)} onPause={()=>setPaused(true)}
+      onTimeUpdate={({currentTarget:v})=>{if(bar.current && Number.isFinite(v.duration) && v.duration)bar.current.style.width=100*v.currentTime/v.duration+'%'}}>
+      <source media="(max-width: 760px)" src="/images/studio/640.mp4" type="video/mp4"/>
+      <source src="/images/studio/840.mp4" type="video/mp4"/>
+    </video>
+    <div className="play"><span className="counter">IN THE LAB</span><div className="track"><div ref={bar}/></div>
+      <button aria-label={paused?(en?'Play':'재생'):(en?'Pause':'일시 정지')} onClick={()=>{
+        const v=ref.current!
+        wanted.current=v.paused
+        if(v.paused)v.play().catch(()=>setPaused(true))
+        else v.pause()
+      }}>{paused?'▶':'Ⅱ'}</button>
+    </div>
+  </>
+}
+
+function note(i:number,en:boolean){
+  return i===3?(en?'Competition archive':'대회 자료 사진'):i===4?(en?'Binary display project':'이진수 회전판 작품'):''
+}
+export function CourseImage({num,en}:Props & {num:number}){
+  const c=courses[num-1]
+  return <img src={c[2]} loading="lazy" decoding="async" className="w-full h-full object-cover lg:absolute lg:inset-0" style={{objectPosition:'50% '+c[3]+'%'}} alt={note(num-1,en)||c[0]}/>
+}
+export function PhotoNote({en}:Props){
+  return <>{en?'Photos from our academy illustrate the programs. V5 shows a competition scene and Software & AI features a student’s binary display.':'메카코딩 수업과 작품, 대회에서 촬영한 사진입니다. V5는 대회 현장, 소프트웨어·AI는 학생이 만든 이진수 회전판으로 소개합니다.'}</>
+}
+export default function AcademyShowcase({en}:Props){
+  const [i,select]=useState(0)
+  useEffect(()=>{if(matchMedia('(min-width:761px)').matches)select(2)},[])
+  const c=courses[i]
+  return <div className="mcStudio">
+<div className="hero" id="home"><div className="words"><div className="eyebrow">Robotics　·　Software　·　AI</div><h1>{en?<>I designed it.<br/>I wrote the code.<br/>Now it moves.</>:<>내가 설계한 로봇이<br/>내 코드로 움직입니다.</>}</h1><p>{en?<>Students build, test and explain their own designs.</>:<>첫 조립부터 마지막 테스트까지,<br/>학생이 직접 만들고 설명합니다.</>}</p><a className="cta" href="#programs"><span>{en?<>Explore programs</>:<>교육과정 살펴보기</>}</span> ↓</a></div>
+<div className="film"><Player en={en}/></div></div>
+<section className="wrap" id="projects"><div className="eyebrow">Student projects</div><h2>{en?<>From the first build to a team decision.</>:<>직접 만들고, 시험하고,<br/>팀과 함께 결정합니다.</>}</h2><div className="story">
+<article><img src="/images/studio/build.jpg" style={{objectPosition:"50% 48%"}} loading="lazy" alt=""/><small>01　 /　 BUILD</small><h3>{en?<>Start with a wheel</>:<>바퀴 하나부터</>}</h3><p>{en?<>Before turning on the motor, spin the wheel by hand. If it catches, check the axle and the space around it.</>:<>모터를 켜기 전에 바퀴를 손으로 돌려 봅니다. 뻑뻑하면 축이 기울었는지, 바퀴가 차체에 닿는지 살펴봅니다.</>}</p></article>
+<article><img src="/images/studio/edge.jpg" style={{objectPosition:"50% 53%"}} loading="lazy" alt=""/><small>02　 /　 TEST</small><h3>{en?<>Find the stopping point</>:<>책상 끝에서 멈추려면</>}</h3><p>{en?<>The car keeps rolling after the sensor detects the edge. Move the sensor forward and measure the distance left.</>:<>센서가 책상 끝을 감지해도 차는 조금 더 굴러갑니다. 센서를 앞쪽으로 옮기고, 멈춘 뒤 얼마나 여유가 남는지 잽니다.</>}</p></article>
+<article><img src="/images/studio/team.jpg" style={{objectPosition:"50% 56%"}} loading="lazy" alt=""/><small>03　 /　 TEAMWORK</small><h3>{en?<>Choose a route together</>:<>팀의 주행 경로를 정할 때</>}</h3><p>{en?<>Which route should we take in a match? Teammates compare times and success rates over several runs.</>:<>한 번 가장 빨랐던 길과 여러 번 성공한 길 중 어느 쪽을 고를까요? 팀원들이 기록을 비교해 결정합니다.</>}</p></article>
+</div></section>
+
+    <div className="catalog" id="programs"><section className="wrap">
+      <div className="eyebrow">Programs</div><h2>{en?'Seven programs. A closer look.':'일곱 가지 교육과정'}</h2>
+      <div className="courses">
+        <a className="panel" aria-live="polite" href={(en?'/en':'')+'/programs#stage-'+(i+1)}>
+          <CourseImage num={i+1} en={en}/>
+          <div><small>{[c[1],note(i,en)].filter(Boolean).join(' · ')}</small><h3>{c[0]} ↗</h3><p>{en?c[5]:c[4]}</p></div>
+        </a>
+        <div className="list">{courses.map(([title],j)=>
+          <button key={title} aria-pressed={i===j} onClick={e=>{
+            select(j)
+            const el=e.currentTarget
+            if(el.parentElement!.scrollWidth>el.parentElement!.clientWidth)
+              el.parentElement!.scrollTo({left:el.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+          }}><span>0{j+1}</span>{title}<em>{i===j?'↙':'↗'}</em></button>
+        )}</div>
+      </div>
+    </section></div>
+  </div>
+}
