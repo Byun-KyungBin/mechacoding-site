@@ -48,11 +48,43 @@ function Player({en}:Props){
   </>
 }
 
+function Highlight({photo,clip,alt,en,position,story=false}:{photo:string,clip:string,alt:string,en:boolean,position:number,story?:boolean}){
+  const ref=useRef<HTMLVideoElement>(null)
+  const [paused,setPaused]=useState(true)
+  const manual=useRef(false)
+  useEffect(()=>{
+    const v=ref.current!
+    manual.current=matchMedia('(prefers-reduced-motion: reduce)').matches
+    let visible=false
+    const sync=()=>{
+      if(visible && !manual.current && !document.hidden){
+        if(!v.src)v.src=clip
+        v.play().catch(()=>setPaused(v.paused))
+      }else v.pause()
+    }
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting && entry.intersectionRatio>=0.15;sync()},{threshold:[0,.15]})
+    observer.observe(v)
+    document.addEventListener('visibilitychange',sync)
+    return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);v.pause()}
+  },[clip])
+  return <div className={'mcHighlight'+(story?' mcStoryFilm':'')}>
+    <img src={photo} alt={alt} loading="lazy" style={{objectPosition:'50% '+position+'%'}}/>
+    <video ref={ref} poster={photo} muted playsInline loop preload="none" aria-label={alt} onPlaying={()=>setPaused(false)} onPause={()=>setPaused(true)}/>
+    <button type="button" aria-label={(paused?(en?'Play':'재생'):(en?'Pause':'일시 정지'))+' · '+alt} onClick={()=>{
+      const v=ref.current!
+      manual.current=!v.paused
+      if(v.paused){if(!v.src)v.src=clip;v.play().catch(()=>setPaused(true))}
+      else v.pause()
+    }}>{paused?'▶':'Ⅱ'}</button>
+  </div>
+}
 function note(i:number,en:boolean){
   return i===3?(en?'Competition archive':'대회 자료 사진'):i===4?(en?'Binary display project':'이진수 회전판 작품'):''
 }
 export function CourseImage({num,en}:Props & {num:number}){
   const c=courses[num-1]
+  const clip=['','edge','relay','','binary','mobile','present'][num-1]
+  if(clip)return <Highlight key={clip} photo={c[2]} clip={'/images/'+(clip==='present'?'studio':'projects')+'/'+clip+'.mp4'} alt={note(num-1,en)||c[0]} en={en} position={c[3]}/>
   return <img src={c[2]} loading="lazy" decoding="async" className="w-full h-full object-cover lg:absolute lg:inset-0" style={{objectPosition:'50% '+c[3]+'%'}} alt={note(num-1,en)||c[0]}/>
 }
 export function PhotoNote({en}:Props){
@@ -67,17 +99,17 @@ export default function AcademyShowcase({en}:Props){
 <div className="film"><Player en={en}/></div></div>
 <section className="wrap" id="projects"><div className="eyebrow">Student projects</div><h2>{en?<>From the first build to a team decision.</>:<>직접 만들고, 시험하고,<br/>팀과 함께 결정합니다.</>}</h2><div className="story">
 <article><img src="/images/studio/build.jpg" style={{objectPosition:"50% 48%"}} loading="lazy" alt=""/><small>01　 /　 BUILD</small><h3>{en?<>Start with a wheel</>:<>바퀴 하나부터</>}</h3><p>{en?<>Before turning on the motor, spin the wheel by hand. If it catches, check the axle and the space around it.</>:<>모터를 켜기 전에 바퀴를 손으로 돌려 봅니다. 뻑뻑하면 축이 기울었는지, 바퀴가 차체에 닿는지 살펴봅니다.</>}</p></article>
-<article><img src="/images/studio/edge.jpg" style={{objectPosition:"50% 53%"}} loading="lazy" alt=""/><small>02　 /　 TEST</small><h3>{en?<>Find the stopping point</>:<>책상 끝에서 멈추려면</>}</h3><p>{en?<>The car keeps rolling after the sensor detects the edge. Move the sensor forward and measure the distance left.</>:<>센서가 책상 끝을 감지해도 차는 조금 더 굴러갑니다. 센서를 앞쪽으로 옮기고, 멈춘 뒤 얼마나 여유가 남는지 잽니다.</>}</p></article>
+<article><Highlight story photo="/images/studio/edge.jpg" clip="/images/projects/edge.mp4" alt={en?"Edge detection":"책상 끝 감지"} en={en} position={53}/><small>02　 /　 TEST</small><h3>{en?<>Find the stopping point</>:<>책상 끝에서 멈추려면</>}</h3><p>{en?<>The car keeps rolling after the sensor detects the edge. Move the sensor forward and measure the distance left.</>:<>센서가 책상 끝을 감지해도 차는 조금 더 굴러갑니다. 센서를 앞쪽으로 옮기고, 멈춘 뒤 얼마나 여유가 남는지 잽니다.</>}</p></article>
 <article><img src="/images/studio/team.jpg" style={{objectPosition:"50% 56%"}} loading="lazy" alt=""/><small>03　 /　 TEAMWORK</small><h3>{en?<>Choose a route together</>:<>팀의 주행 경로를 정할 때</>}</h3><p>{en?<>Which route should we take in a match? Teammates compare times and success rates over several runs.</>:<>한 번 가장 빨랐던 길과 여러 번 성공한 길 중 어느 쪽을 고를까요? 팀원들이 기록을 비교해 결정합니다.</>}</p></article>
 </div></section>
 
     <div className="catalog" id="programs"><section className="wrap">
       <div className="eyebrow">Programs</div><h2>{en?'Seven programs. A closer look.':'일곱 가지 교육과정'}</h2>
       <div className="courses">
-        <a className="panel" aria-live="polite" href={(en?'/en':'')+'/programs#stage-'+(i+1)}>
+        <div className="panel" aria-live="polite">
           <CourseImage num={i+1} en={en}/>
-          <div><small>{[c[1],note(i,en)].filter(Boolean).join(' · ')}</small><h3>{c[0]} ↗</h3><p>{en?c[5]:c[4]}</p></div>
-        </a>
+          <a className="mcCaption" href={(en?'/en':'')+'/programs#stage-'+(i+1)}><small>{[c[1],note(i,en)].filter(Boolean).join(' · ')}</small><h3>{c[0]} ↗</h3><p>{en?c[5]:c[4]}</p></a>
+        </div>
         <div className="list">{courses.map(([title],j)=>
           <button key={title} aria-pressed={i===j} onClick={e=>{
             select(j)
