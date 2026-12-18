@@ -11,6 +11,7 @@ body {
 html { scroll-behavior: smooth; }
 
 .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1200ms cubic-bezier(0.4, 0, 0.2, 1); background-size: cover; background-position: center; }
+.slide::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 86% 74% at 50% 50%, rgba(5,9,13,0.5) 0%, rgba(5,9,13,0.34) 60%, rgba(5,9,13,0) 100%); }
 .slide.active { opacity: 1; }
 .slide-content { transform: translateY(30px); opacity: 0; transition: all 800ms cubic-bezier(0.4, 0, 0.2, 1) 400ms; }
 .slide.active .slide-content { transform: translateY(0); opacity: 1; }
@@ -23,6 +24,8 @@ html { scroll-behavior: smooth; }
 .course-card:hover .course-info { transform: translateY(-8px); }
 .course-desc { max-height: 0; opacity: 0; overflow: hidden; transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1); }
 .course-card:hover .course-desc { max-height: 200px; opacity: 1; margin-top: 12px; }
+@media (hover: none) { .course-desc { max-height: 220px; opacity: 1; margin-top: 10px; } .course-info { padding-bottom: 20px; } }
+.course-card:focus-visible { outline: 3px solid #299681; outline-offset: 3px; }
 .level-badge { position: absolute; top: 16px; left: 16px; padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 .age-badge { position: absolute; top: 16px; right: 16px; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); color: white; border: 1px solid rgba(255,255,255,0.3); }
 .nav-link { position: relative; letter-spacing: 0.02em; }
@@ -36,6 +39,8 @@ html { scroll-behavior: smooth; }
 .career-item { position: relative; padding-left: 24px; border-bottom: 1px solid #eee; }
 .career-item::before { content: ''; position: absolute; left: 0; top: 14px; width: 10px; height: 3px; background: #ff4444; }
 .footer-dark { background: #0a0a0a; color: #fff; }
+.skip-link { position: fixed; top: -80px; left: 12px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: #000; color: #fff; font-size: 14px; font-weight: 600; transition: top 150ms ease; }
+.skip-link:focus { top: 12px; }
 .logo-white { filter: brightness(0) invert(1); }
 .hero-cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 32px; font-size: 16px; font-weight: 500; line-height: 1; border-radius: 9999px; cursor: pointer; border: none; outline: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; position: relative; z-index: 10; white-space: nowrap; text-align: center; vertical-align: middle; transition: all 200ms ease; }
 .hero-cta-btn svg { display: inline-block; flex-shrink: 0; width: 16px; height: 16px; vertical-align: middle; }
@@ -48,7 +53,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 768px) { .hero-cta-btn { min-height: 52px; padding: 0 28px; font-size: 15px; width: 100%; max-width: 280px; } }
 .slide-buttons { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; width: 100%; padding: 0 24px; }
 @media (max-width: 768px) { .slide-buttons { bottom: 80px; } }
-.slide-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; }
+.slide-inner { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; }
 .slide-text-content { text-align: center; max-width: 896px; }
 .director-photo { width: 100%; height: 400px; object-fit: cover; border-radius: 16px; }
 @media (min-width: 600px) { .director-photo { height: 600px; } }

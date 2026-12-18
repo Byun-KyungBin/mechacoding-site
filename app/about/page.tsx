@@ -12,7 +12,7 @@ export default function AboutPage() {
       {/* Director Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-20">
         <div>
-          <img src="/images/director.png" alt="변경빈 대표원장" className="director-photo" />
+          <img src="/images/director.jpg" alt="변경빈 대표원장" width={854} height={889} className="director-photo" />
         </div>
         <div className="flex flex-col justify-center">
           <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Director</p>
@@ -22,7 +22,7 @@ export default function AboutPage() {
             시간이 걸려도,<br />학생의 몫은 학생에게 남겨둡니다.
           </blockquote>
           <p className="text-gray-500 leading-relaxed mb-6">
-            변경빈 원장은 국제학교 로보틱스 팀과 KAIST 로보틱스 캠프에서 학생들을 지도했습니다. 네 차례의 VEX 세계대회 지도 경험을 바탕으로, 학생이 설계 의도를 설명하고 실험 결과에 따라 다음 시도를 결정하도록 지도합니다.
+            변경빈 원장은 메카코딩의 커리큘럼과 수업 기준을 직접 설계하고 관리합니다. 국제학교 로보틱스 팀과 KAIST 로보틱스 캠프에서 학생들을 지도했고, 네 차례 VEX 세계대회에서 팀을 이끌었습니다. 수업은 전담 코치와 함께 운영하며, 학생이 설계 의도를 설명하고 실험 결과에 따라 다음 시도를 스스로 정하도록 지도합니다.
           </p>
         </div>
       </div>
@@ -50,7 +50,7 @@ export default function AboutPage() {
         <div className="space-y-4">
           {[
             "지도팀 4년 연속 국가대표 선발",
-            '2023 - 2025 VEX Robotics World Championship (Dallas, Texas) 출전 및 지도',
+            '2023–2025 VEX Robotics World Championship (Dallas, Texas) 출전 및 지도',
             '2026 VEX Robotics World Championship (St. Louis, Missouri) 출전 및 지도',
             'VEX Robotics 한국 국가대표 선발전 다수 입상팀 배출',
           ].map((item, i) => (

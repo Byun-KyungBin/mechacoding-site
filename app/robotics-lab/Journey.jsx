@@ -86,7 +86,7 @@ export default function Journey(){
  function save(n){const next={...scores,[id]:Math.max(n,scores[id]||0)};update(next);try{localStorage.setItem('mc-lab-1',JSON.stringify(next))}catch{offline(false)}}
  return <><nav className="jswitch"><a href={'#age-'+age} className={!eng?'sel':''}>연령별 미션</a><a href="#stop" className={eng?'sel':''}>공학 실험실</a></nav>
  {eng?<Lab/>:<section className="journey">{id>=0?<Play key={id} id={id} save={save} done={scores[id]||0}/>:<>
- <div className="hero"><div><small>ROBOTICS LAB　 /　 LEARNING JOURNEY</small><h1>학년별 로보틱스 탐구</h1><p>학년을 선택하면 과목별로 원리 탐구, 적용, 도전의 세 단계를 체험할 수 있습니다.</p></div><svg viewBox="0 0 240 130" width="230" aria-hidden="true"><path d="M5 99H100V35H206" fill="none" stroke="#79f4cd" strokeDasharray="6 6" strokeWidth="3"/><Robot x={58} y={99}/><text x="182" y="49" fontSize="40" fill="#ffbf46">★</text></svg></div>
+ <div className="hero"><div><small>ROBOTICS LAB　 /　 LEARNING JOURNEY</small><h1>학년별 로보틱스 탐구</h1><p>학년을 고르면 과목별로 원리, 적용, 도전의 세 단계를 차례로 경험합니다.</p></div><svg viewBox="0 0 240 130" width="230" aria-hidden="true"><path d="M5 99H100V35H206" fill="none" stroke="#79f4cd" strokeDasharray="6 6" strokeWidth="3"/><Robot x={58} y={99}/><text x="182" y="49" fontSize="40" fill="#ffbf46">★</text></svg></div>
  <nav className="ages">{ages.map((a,i)=><a key={a} className={age===i?'active':''} href={'#age-'+i}>{a}<span style={{display:"block",fontSize:12,fontWeight:500,marginTop:3}}>{grades[i]}</span></a>)}</nav>
  <div className="jrow"><h2>{ages[age]} 학습 목표</h2><small>{[0,1,2,3].reduce((sum,i)=>sum+(scores[age*4+i]||0),0)} / 12 완료</small></div>
  <p>{goals[age]}</p>

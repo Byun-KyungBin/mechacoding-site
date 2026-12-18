@@ -2,8 +2,8 @@
 import {useRef,useState,useEffect} from 'react'
 
 const campuses=[
- {ko:'광교',en:'Gwanggyo',phone:'031-895-5774',talk:'WDB4QP1',address:'수원시 영통구 에듀타운로 84',building:'세븐스퀘어 3층',english:'3F, Seven Square, 84 Edutown-ro, Yeongtong-gu, Suwon'},
- {ko:'호매실',en:'Homaesil',phone:'031-292-2697',talk:'W4AS88',address:'수원시 권선구 금곡로196번길 61',building:'에스지프라자 3층',english:'3F, SG Plaza, 61 Geumgok-ro 196beon-gil, Gwonseon-gu, Suwon'}
+ {ko:'광교',en:'Gwanggyo',phone:'031-895-5774',talk:'WDB4QP1',address:'수원시 영통구 에듀타운로 84',building:'세븐스퀘어 3층 304호',english:'Suite 304, 3F, Seven Square, 84 Edutown-ro, Yeongtong-gu, Suwon'},
+ {ko:'호매실',en:'Homaesil',phone:'031-292-2697',talk:'W4AS88',address:'수원시 권선구 금곡로196번길 61',building:'에스지프라자 3층 304호',english:'Suite 304, 3F, SG Plaza, 61 Geumgok-ro 196beon-gil, Gwonseon-gu, Suwon'}
 ]
 export default function CampusBar({en}:{en:boolean}){
  const sheet=useRef<HTMLDialogElement>(null)
