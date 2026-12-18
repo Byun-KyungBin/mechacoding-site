@@ -1,4 +1,4 @@
-import {brakeTravel,flight} from './projectMotion'
+import {brakeTravel,flight,mobileAngle} from './projectMotion'
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
@@ -159,10 +159,25 @@ function relay(root){
    b.rotation.z=-(128+x)/20;roller.rotation.z=p*15
  }
 }
-function spin(root,fan){
- const rotor=group(root,0,fan?57:36,0)
- let lift,button,paddle,previous=0,press=0,rate=0
- if(fan){
+function mobile(root){
+ base(root,68,75)
+ for(const z of [-24,24])rail(root,0,36,z,64,dark,true)
+ box(root,0,64,-33,22,23,18,steel)
+ drum(root,0,64,0,2,68,black,'z')
+ const arms=[red,0x15984c,white,yellow,blue].map((color,i)=>{
+  const pivot=group(root,0,64,(i-2)*8)
+  rail(pivot,0,-24,0,56,color,true)
+  drum(pivot,0,0,0,4,7,color,'z')
+  return pivot
+ })
+ return ({p,step})=>{
+  arms.forEach((arm,i)=>{arm.rotation.z=-mobileAngle(i,step,p)*pi/180})
+  return false
+ }
+}
+function spin(root){
+ const rotor=group(root,0,57,0)
+ let button,previous=0,press=0,rate=0
   base(root,80,49)
   for(const s of sides)rail(root,s*10,30,-12,54,dark,true)
   box(root,0,57,-10,27,24,29,steel)
@@ -177,35 +192,11 @@ function spin(root,fan){
   }
   drum(rotor,0,0,0,7,9,dark,'z')
   button=group(root,25,8,10);drum(button,0,0,0,6,6,blue)
- }else{
-  drum(root,0,3,0,96,5,0xe4dfd3,'y',64)
-  for(let i=0;i<4;i++){
-   const station=group(root)
-   station.rotation.y=i*pi/2
-   rail(station,42,11,0,78,dark)
-   box(station,75,14,0,20,7,34,dark)
-   const lever=group(station,81,19,0)
-   if(!i)paddle=lever
-   box(lever,-10,0,0,22,4,23,[blue,red,yellow,0x783fa1][i])
-   box(station,88,25,0,5,19,30,steel)
-   for(let j=0;j<3;j++)drum(station,85,20,j*11-11,4,6,blue)
-  }
-  box(root,0,21,0,24,30,23,dark)
-  lift=group(rotor)
-  rail(lift,23,0,0,90,blue)
-  drum(lift,-19,0,0,8,16,black,'z')
-  box(lift,67,1,0,11,10,30,blue)
-  box(lift,67,3,0,32,3,10,steel)
-  box(lift,67,8,-12,3,10,6,blue)
-  drum(lift,67,1,16,4,4,black,'z')
- }
  return ({step,run},dt,reduced)=>{
   if(!run){rotor.rotation.set(0,0,0);previous=0;rate=press=0
-   if(fan)button.position.y=8
-   else lift.rotation.z=paddle.rotation.z=0
+   button.position.y=8
    return false
   }
-  if(fan){
    if(run!==previous){previous=run;press=.24}
    press=reduced?0:Math.max(0,press-dt)
    button.position.y=8-3*Math.sin(pi*press/.24)
@@ -213,15 +204,6 @@ function spin(root,fan){
    if(!reduced)rotor.rotation.z-=rate*dt*2*pi
    return !reduced&&(rate>.002||press>0)
   }
-  if(reduced)return false
-  rotor.rotation.y-=dt*2*pi/[4,2,1][step]
-  const phase=(-rotor.rotation.y)%(2*pi)
-  // A single paddle lifts the arm once per revolution.
-  const u=Math.min(1,phase/1.26)
-  lift.rotation.z=.49*4*u*(1-u)
-  paddle.rotation.z=-.95*Math.sin(pi*Math.min(1,phase/.39))
-  return true
- }
 }
 function shot(root){
  const stand=group(root,-90.4,0,0)
@@ -257,13 +239,13 @@ function shot(root){
 }
 const settings={
  binary:[216,40,.16,.22],edge:[370,23,-.24,.31],relay:[318,32,-.67,.71],
- game:[240,19,.5,.62],fan:[192,49,.36,.21],shot:[390,62,-.19,.23]
+ mobile:[248,58,-.85,.21],fan:[192,49,.36,.21],shot:[390,62,-.19,.23]
 }
 export function makeModel(kind){
  const scene=new T.Scene(),root=group(scene)
  const [width,y,angle,pitch]=kind==='lab'?[320,12,0,.88]:settings[kind]
  const camera=new T.OrthographicCamera(-width/2,width/2,width*.29,-width*.29,.1,1200)
- const update=kind==='lab'?labRig(root):kind==='binary'?binary(root):kind==='edge'?edge(root):kind==='relay'?relay(root):kind==='shot'?shot(root):spin(root,kind==='fan')
+ const update=kind==='lab'?labRig(root):kind==='binary'?binary(root):kind==='edge'?edge(root):kind==='relay'?relay(root):kind==='shot'?shot(root):kind==='mobile'?mobile(root):spin(root)
  bake(root)
  scene.add(new T.HemisphereLight(0xfffdfa,0xb9c1ce,1.8))
  const sun=new T.DirectionalLight(0xfffaf0,2.25);sun.position.set(4,8,5);scene.add(sun)
@@ -276,8 +258,8 @@ export function makeModel(kind){
  return {scene,camera,update,view(dx,dy){
   const a=kind==="binary"?Math.max(-1.18,Math.min(1.18,angle+dx)):angle+dx,b=Math.max(.07,Math.min(1.4,pitch+dy))
   camera.position.set(500*Math.sin(a)*Math.cos(b),y+500*Math.sin(b),500*Math.cos(a)*Math.cos(b))
-  const [span,depth,height]=({binary:[89,34,42],shot:[180,26,68],fan:[48,28,55],edge:[160,45,50],relay:[150,52,47]})[kind]||[96,96,55]
-  const reach=kind==='game'?96:span*Math.abs(Math.sin(a))+depth*Math.abs(Math.cos(a))
+  const [span,depth,height]=({mobile:[58,42,60],binary:[89,34,42],shot:[180,26,68],fan:[48,28,55],edge:[160,45,50],relay:[150,52,47]})[kind]||[96,96,55]
+  const reach=span*Math.abs(Math.sin(a))+depth*Math.abs(Math.cos(a))
   camera.zoom=Math.min(1,width*.28/(reach*Math.sin(b)+height*Math.cos(b)))
   if(kind==='lab')camera.zoom=Math.min(1,94/(Math.sin(b)*(100*Math.abs(Math.cos(a))+138*Math.abs(Math.sin(a)))+22*Math.cos(b)))
   camera.lookAt(0,y,0);camera.updateProjectionMatrix()

@@ -1,3 +1,8 @@
+// Each bar needs three seconds per turn. Stop the demonstration at t=3.
+export function mobileAngle(index,step,p){
+ return Math.max(0,3*p-index*Math.max(0,step)*.25)*120
+}
+
 // Scene coordinates. The axle starts 167 units from the edge, 10 units per cm.
 export function brakeTravel(offset,p){
  const before=167-offset

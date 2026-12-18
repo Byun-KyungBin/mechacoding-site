@@ -1,5 +1,5 @@
 'use client'
-import {brakeTravel,flight} from './projectMotion'
+import {brakeTravel,flight,mobileAngle} from './projectMotion'
 import Viewer from './Viewer'
 import {useState,useEffect,useId} from 'react'
 
@@ -14,11 +14,11 @@ export default function Experiment({kind,en}:{kind:string,en:boolean}){
  const [run,replay]=useState(0)
  const [p,progress]=useState(0)
  useEffect(()=>{
-   if(!run||fan||kind==='game')return
+   if(!run||fan)return
    if(matchMedia('(prefers-reduced-motion: reduce)').matches){progress(1);return}
    let id=0,start=performance.now()
    function tick(now:number){
-     const f=Math.min(1,Math.max(0,(now-start)/1450))
+     const f=Math.min(1,Math.max(0,(now-start)/(kind==='mobile'?3000:1450)))
      progress(f)
      if(f<1)id=requestAnimationFrame(tick)
    }
@@ -53,13 +53,11 @@ export default function Experiment({kind,en}:{kind:string,en:boolean}){
    scene=<><rect x="237" y="16" width="48" height="98" rx="8" fill={metal}/>
    {[-1,1].map(s=><g key={s}><rect x="150" y={65+s*(half+6)-6} width="110" height="12" rx="3" fill={green}/><circle cx="205" cy={65+s*46} r="9" fill={ink}/></g>)}
    <path d="M40 65H225" stroke="#9baea8" strokeDasharray="4 4"/><g transform={`translate(${cx} 65) rotate(${(cx-40)*2.86})`}><circle r="20" fill={ball}/><path d="M-19 0H19M0 -19Q18 0 0 19" stroke="#753318" fill="none"/></g></>
- }else if(kind==='game'){
-   question=t('파란 받침이 한 바퀴마다 비행기를 튕겨요. 몇 초마다 돌아올까요?','The blue paddle lifts the plane once per lap. How long between lifts?')
-   options=['15 rpm','30 rpm','60 rpm']
-   const seconds=[4,2,1][n]
-   result=t('1분에 ','')+[15,30,60][n]+t('바퀴. 한 바퀴에 ',' turns per minute. One lap takes ')+seconds+t('초가 걸려요.',seconds===1?' second.':' seconds.')
-   scene=<><circle cx="160" cy="65" r="51" stroke="#99afa7" fill="none" strokeDasharray="4 4"/>
-   <g className={run?'mcRotor':''} style={{animationDuration:seconds+'s'}}><path d="M160 65h51" stroke={ink} strokeWidth="5"/><path transform="translate(211 65)" d="M0 17L-4 5L-17 -3V-7L-4 -4L-2 -14H2L4 -4L17 -7V-3L4 5Z" fill={orange}/></g><circle cx="160" cy="65" r="9" fill={green}/></>
+ }else if(kind==='mobile'){
+   question=t('한 바퀴에 3초씩 걸려요. 다음 막대는 얼마나 늦게 출발할까요?','Each bar takes 3 seconds per turn. How long should the next bar wait?')
+   options=en?['Together','0.25 s','0.5 s']:['동시에','0.25초 뒤','0.5초 뒤']
+   result=n===0?t('동시에 출발해 다섯 막대가 나란히 돌아요.','All five bars stay parallel.'):t('이웃한 막대 사이가 ','Adjacent bars stay ')+(n*30)+t('°씩 벌어져요. 속도는 같아도 먼저 출발한 만큼 앞서 있어요.','° apart. The earlier bar keeps its head start.')
+   scene=<>{['#d34131','#209459','#fff','#e7bb19','#2669bc'].map((c,i)=><g key={c} transform={'translate('+(112+24*i)+' 65) rotate(' + mobileAngle(i,n,p)+')'}><rect x="-4" y="-4" width="8" height="61" rx="4" fill={c} stroke={ink}/><circle r="3" fill={ink}/></g>)}</>
  }else if(fan){
    question=t('버튼을 네 번 눌러 1단부터 정지까지 확인해 보세요.','Press four times to cycle through low, medium, high and off.')
    const labels=en?['Off','Low','Medium','High']:['정지','1단','2단','3단']
@@ -79,7 +77,7 @@ export default function Experiment({kind,en}:{kind:string,en:boolean}){
    <path d={'M50 98q'+x/2+' '+(-.7*x)+' '+x+' '+(37-y)} fill="none" stroke={orange} strokeDasharray="4 3"/>
    <circle cx={50+x} cy={135-y} r="9" fill={ball}/></>
  }
- const moving=run>0&&!fan&&kind!=='game'&&p<1
+ const moving=run>0&&!fan&&p<1
  return <div className="mcTry">
  <strong>{question}</strong>
  <Viewer kind={kind} en={en} step={step} run={run} speed={speed} p={p}><svg viewBox={kind==="shot"?"0 0 340 140":"0 0 320 130"} aria-hidden="true">

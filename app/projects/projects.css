@@ -108,8 +108,8 @@
 .studentProjects .workPhoto .clipSwitch{position:absolute;right:10px;bottom:10px;border:0;border-radius:50%;background:#101b24db;color:white;width:44px;height:44px;font-size:16px;font-weight:700;cursor:pointer}
 .studentProjects .workPhoto .fullDemo span{font-size:12px;left:10px;bottom:12px;padding:10px 12px}
 .studentProjects .fullDemo:focus-visible{outline:3px solid #2694ff;outline-offset:-4px}
-.planeClip{position:absolute;right:12px;top:12px;width:44%;background:#f5f5f0ee;border-radius:12px;text-align:center;color:#142835;padding-bottom:5px;font-size:13px}
-.planeClip canvas{display:block;width:100%;height:auto}
+.studentProjects #mobile .workPhoto{background:#1d2528}
+.studentProjects #mobile .workPhoto video,.studentProjects #mobile .workPhoto img{object-fit:contain}
 @media(min-width:851px){.studentProjects .workLead .workPhoto video{object-fit:contain;background:#f5f4f0}}
 dialog.projectFilm{margin:auto;width:min(398px,96vw);max-width:96vw;max-height:96dvh;border:0;border-radius:16px;padding:0;background:white;color:#132b36}
 .projectFilm::backdrop{background:rgb(9 20 29/.76)}
