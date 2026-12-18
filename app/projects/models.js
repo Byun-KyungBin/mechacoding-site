@@ -1,3 +1,4 @@
+import {brakeTravel,flight} from './projectMotion'
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
@@ -71,19 +72,20 @@ function ball(g,r,c){
 function binary(root){
  base(root,174,42)
  for(const s of sides)rail(root,s*73,35,0,66,steel,true)
- drum(root,0,62,0,2.6,159,black,'x')
- box(root,81,62,0,14,24,23,dark)
+ drum(root,0,46,0,2.6,159,black,'x')
+ box(root,81,46,0,14,24,23,dark)
  const digits=[-48,-16,16,48].map(x=>{
-  const d=group(root,x,62,0)
-  box(d,0,0,0,26,36,22,steel)
+  const d=group(root,x,46,0)
+  box(d,0,0,0,26,64,17,steel)
   for(const s of sides){
-   box(d,0,0,s*11.3,23,32,1,white)
-   if(s===1)part(d,new T.TorusGeometry(6,1.1,6,24),0,0,12,dark).scale.y=1.74
-   else box(d,0,0,-12,2,22,1,dark)
+   box(d,0,14,s*9,23,30,1,white)
+   if(s===1)part(d,new T.TorusGeometry(6,1.1,6,24),0,14,10,dark).scale.y=1.74
+   else box(d,0,14,-10,2,22,1,dark)
+   for(const dx of [-7,7])for(const y of [-9,-22]){
+    drum(d,dx,y,s*9,5,2,dark,'z')
+    drum(d,dx,y,s*10,2,2,dx<0?black:blue,'z')
+   }
   }
-  box(root,x,31,0,25,23,19,dark)
-  drum(root,x,31,10,9,3,steel,'z');drum(root,x,31,12,4,3,black,'z')
-  for(const s of sides)drum(root,x+s*10,23,10,1.6,2,blue,'z')
   return d
  })
  return ({value},dt,reduced)=>{
@@ -109,17 +111,19 @@ function edge(root){
  }
  for(const s of sides){box(car,-30,34,s*13,36,2,3,dark);drum(car,-12,34,s*9,2,2,red)}
  const arm=group(car)
- rail(arm,-23,19,0,53)
+ rail(arm,-23,19,0,53);box(arm,0,22,0,10,4,12,yellow)
  box(arm,0,13,0,10,10,13,dark)
  drum(arm,0,7,0,4,3,orange)
  for(const z of [-3,3])drum(arm,0,8,z,2,4,black)
+ const warning=group(car,-32,36,0);drum(warning,0,0,0,5,3,red)
  const beam=group(arm,0,6,0)
  drum(beam,0,-.5,0,.85,1,red)
  return ({step,p})=>{
   arm.position.x=step<0?30:10+20*step
-  car.position.x=-72+(197-arm.position.x)*p*(1.14-.14*p)
+  car.position.x=-72+brakeTravel(arm.position.x,p)
+  warning.visible=car.position.x+arm.position.x>=95
   for(const w of wheels)w.rotation.z=-(car.position.x+72)/13
-  beam.scale.y=car.position.x+arm.position.x>=95?32:6
+  beam.scale.y=warning.visible?32:6
  }
 }
 function relay(root){
@@ -136,10 +140,13 @@ function relay(root){
  const guides=sides.map(s=>{
   const g=group(bot)
   rail(g,-68,14,0,82,blue)
-  box(g,-106,14,0,9,6,6,red)
+  box(g,-106,21,0,6,42,6,blue);wheel(g,-106,0,5).scale.setScalar(.55)
   return g
  })
  const b=ball(root,20,0xe0ea28)
+ const intake=group(bot,-85,42,0)
+ drum(intake,0,0,0,2,77,steel,'z')
+ for(const z of [-11,11]){drum(intake,0,0,z,6,4,yellow,'z');box(intake,0,0,z,3,13,5,blue)}
  const roller=group(bot,-23,61,0)
  drum(roller,0,0,0,6,70,steel,'z')
  for(const z of [-23,0,23])box(roller,0,0,z,13,14,11,dark)
@@ -147,12 +154,14 @@ function relay(root){
    const half=step<0?24:16+step*8
    guides.forEach((g,i)=>g.position.z=sides[i]*(half+3))
    const x=step===0?-128+53*Math.min(1,p*2)-Math.max(0,p-.5)*42:-128+154*p
-   b.position.set(x,20+Math.max(0,Math.min(1,(x-2)/14))*15,0)
+   b.position.set(x,20+Math.max(0,Math.min(1,(x+8)/24))*15,0)
+   intake.rotation.z=p*16
    b.rotation.z=-(128+x)/20;roller.rotation.z=p*15
  }
 }
 function spin(root,fan){
  const rotor=group(root,0,fan?57:36,0)
+ let lift,button,paddle,previous=0,press=0,rate=0
  if(fan){
   base(root,80,49)
   for(const s of sides)rail(root,s*10,30,-12,54,dark,true)
@@ -164,10 +173,10 @@ function spin(root,fan){
    const blade=group(rotor)
    blade.rotation.z=i*pi/2
    rail(blade,0,23,0,40,dark,true)
-   box(blade,0,29,0,12,27,2,steel).rotation.y=.38
+   rail(blade,0,25,4,40,steel,true)
   }
   drum(rotor,0,0,0,7,9,dark,'z')
-  drum(root,25,6,10,6,4,blue)
+  button=group(root,25,8,10);drum(button,0,0,0,6,6,blue)
  }else{
   drum(root,0,3,0,96,5,0xe4dfd3,'y',64)
   for(let i=0;i<4;i++){
@@ -175,58 +184,80 @@ function spin(root,fan){
    station.rotation.y=i*pi/2
    rail(station,42,11,0,78,dark)
    box(station,75,14,0,20,7,34,dark)
-   box(station,71,19,0,16,4,23,[blue,red,yellow,0x783fa1][i]).rotation.z=.18
+   const lever=group(station,81,19,0)
+   if(!i)paddle=lever
+   box(lever,-10,0,0,22,4,23,[blue,red,yellow,0x783fa1][i])
+   box(station,88,25,0,5,19,30,steel)
    for(let j=0;j<3;j++)drum(station,85,20,j*11-11,4,6,blue)
   }
   box(root,0,21,0,24,30,23,dark)
-  rail(rotor,23,0,0,90,steel)
-  box(rotor,-20,0,0,12,10,14,black)
-  box(rotor,67,1,0,11,10,30,red)
-  box(rotor,67,3,0,32,3,10,red)
-  box(rotor,67,8,-12,3,10,6,red)
-  drum(rotor,67,1,16,4,4,black,'z')
+  lift=group(rotor)
+  rail(lift,23,0,0,90,blue)
+  drum(lift,-19,0,0,8,16,black,'z')
+  box(lift,67,1,0,11,10,30,blue)
+  box(lift,67,3,0,32,3,10,steel)
+  box(lift,67,8,-12,3,10,6,blue)
+  drum(lift,67,1,16,4,4,black,'z')
  }
  return ({step,run},dt,reduced)=>{
-  const live=run&&(!fan||step>0)
-  if(!live)rotor.rotation.set(0,0,0)
-  else if(!reduced)rotor.rotation[fan?'z':'y']-=dt*2*pi/(fan?[0,2,1,.5][step]:[4,2,1][step])
-  return live&&!reduced
+  if(!run){rotor.rotation.set(0,0,0);previous=0;rate=press=0
+   if(fan)button.position.y=8
+   else lift.rotation.z=paddle.rotation.z=0
+   return false
+  }
+  if(fan){
+   if(run!==previous){previous=run;press=.24}
+   press=reduced?0:Math.max(0,press-dt)
+   button.position.y=8-3*Math.sin(pi*press/.24)
+   rate+=([0,.5,1,2][step]-rate)*(1-Math.exp(-dt*12))
+   if(!reduced)rotor.rotation.z-=rate*dt*2*pi
+   return !reduced&&(rate>.002||press>0)
+  }
+  if(reduced)return false
+  rotor.rotation.y-=dt*2*pi/[4,2,1][step]
+  const phase=(-rotor.rotation.y)%(2*pi)
+  // A single paddle lifts the arm once per revolution.
+  const u=Math.min(1,phase/1.26)
+  lift.rotation.z=.49*4*u*(1-u)
+  paddle.rotation.z=-.95*Math.sin(pi*Math.min(1,phase/.39))
+  return true
  }
 }
 function shot(root){
- const stand=group(root,-128,0,0)
- base(stand,58,49)
- for(const s of sides)rail(stand,0,17,s*14,28,blue,true)
- drum(stand,0,23,0,4,38,dark,'z')
- box(stand,-12,12,0,22,15,18,steel);drum(stand,0,23,17,7,4,blue,"z")
+ const stand=group(root,-90.4,0,0)
+ base(stand,74,52)
+ for(const s of sides){
+  rail(stand,0,19,s*15,34,blue,true)
+  drum(stand,0,23,s*19,10,5,blue,'z')
+ }
+ drum(stand,0,23,0,3,44,dark,'z')
+ box(stand,19,13,0,19,14,18,steel)
  const arm=group(stand,0,23,0)
- rail(arm,9,0,0,39,steel)
- box(arm,18,3,0,17,4,19,blue)
- const b=ball(root,9,orange)
+ rail(arm,-6,0,0,29,dark)
+ box(arm,-19.6,3,0,18,4,20,dark)
+ const b=ball(root,9,0xf3df30)
  const trail=group(root);for(let i=1;i<20;i++){const f=i/20;part(trail,new T.SphereGeometry(1.2,7,5),f*200,280*f*(1-f),0,0xd78544)}
  trail.position.set(-110,37,0)
  drum(root,78,2,0,25,4,black)
- drum(root,99,29,0,2.5,55,steel)
+ drum(root,78,20,0,3,34,steel)
  for(const y of [37,58])part(root,new T.TorusGeometry(y===37?15:22,1.7,7,36),78,y,0,red).rotation.x=pi/2
  for(let i=0;i<12;i++){
   const post=group(root,78,47,0);post.rotation.y=i*pi/6
   box(post,18.5,0,0,1.8,22,1.8,red).rotation.z=-.31
  }
  return ({p,speed})=>{
-  const u=Math.min(1,Math.max(0,(p-.14)/.76)),a=-.8*(1-Math.min(1,p/.14))+.52*Math.min(1,u*8)
+  const {angle:a,x,y,range}=flight(speed,p)
   arm.rotation.z=a
-  const distance=200*(speed/50)**2
-  if(!u)b.position.set(-128+18*Math.cos(a)-14*Math.sin(a),23+18*Math.sin(a)+14*Math.cos(a),0)
-  else b.position.set(-110+distance*u,37+distance*1.4*u*(1-u),0)
-  trail.scale.set(distance/200,distance/200,1)
-  const geo=trail.children[0].geometry;geo.setDrawRange(0,Math.min(19,Math.floor(u*20))*geo.attributes.position.count/19)
-  if(p>.9){const fall=(p-.9)*10;const inside=speed===50||speed===51; b.position.y-=fall*fall*(inside?10:28);if(inside)b.position.x+=(78-b.position.x)*fall}
-  b.rotation.z=-u*9
+  if(p<.18)b.position.set(-90.4-19.6*Math.cos(a)-14*Math.sin(a),23-19.6*Math.sin(a)+14*Math.cos(a),0)
+  else b.position.set(-110+x,y,0)
+  trail.scale.set(range/200,range/200,1)
+  const geo=trail.children[0].geometry
+  geo.setDrawRange(0,Math.min(19,Math.floor(x*20/range))*(geo.attributes.position.count/19))
  }
 }
 const settings={
  binary:[216,40,.16,.22],edge:[370,23,-.24,.31],relay:[318,32,-.67,.71],
- game:[240,19,.5,.62],fan:[192,49,.36,.21],shot:[370,60,-.19,.23]
+ game:[240,19,.5,.62],fan:[192,49,.36,.21],shot:[390,62,-.19,.23]
 }
 export function makeModel(kind){
  const scene=new T.Scene(),root=group(scene)
@@ -243,9 +274,11 @@ export function makeModel(kind){
  const floor=new T.Mesh(new T.PlaneGeometry(width,width*.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(shadow),transparent:true,depthWrite:false}))
  floor.visible=kind!=='lab';floor.rotation.x=-pi/2;floor.position.y=kind==='edge'?-10:-.5;scene.add(floor)
  return {scene,camera,update,view(dx,dy){
-  const a=angle+dx,b=Math.max(.07,Math.min(1.4,pitch+dy))
+  const a=kind==="binary"?Math.max(-1.18,Math.min(1.18,angle+dx)):angle+dx,b=Math.max(.07,Math.min(1.4,pitch+dy))
   camera.position.set(500*Math.sin(a)*Math.cos(b),y+500*Math.sin(b),500*Math.cos(a)*Math.cos(b))
-  camera.zoom=1/Math.max(1,Math.sin(b)*(kind==="game"?1.55:kind==="edge"?1.42:kind==="shot"?1.39:1.23))
+  const [span,depth,height]=({binary:[89,34,42],shot:[180,26,68],fan:[48,28,55],edge:[160,45,50],relay:[150,52,47]})[kind]||[96,96,55]
+  const reach=kind==='game'?96:span*Math.abs(Math.sin(a))+depth*Math.abs(Math.cos(a))
+  camera.zoom=Math.min(1,width*.28/(reach*Math.sin(b)+height*Math.cos(b)))
   if(kind==='lab')camera.zoom=Math.min(1,94/(Math.sin(b)*(100*Math.abs(Math.cos(a))+138*Math.abs(Math.sin(a)))+22*Math.cos(b)))
   camera.lookAt(0,y,0);camera.updateProjectionMatrix()
  },dispose(){root.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.dispose()}})

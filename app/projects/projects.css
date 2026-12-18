@@ -81,6 +81,8 @@
 .mcRotor{transform-origin:160px 65px;animation:mcSpin linear infinite}
 @keyframes mcSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.mcRotor{animation:none}}
+.studentProjects .mcModelNote{grid-column:1/-1;color:#47596b;line-height:1.7;font-size:15px;margin:0 0 -12px;word-break:keep-all;overflow-wrap:anywhere}
+.studentProjects .bitNote button,.studentProjects .mcView button,.studentProjects .mcTry aside button{min-height:44px;min-width:44px}
 .mcPower{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:8px}
 .mcPower input{min-width:0;flex:1;height:44px;accent-color:#165744;touch-action:pan-y}
 .mcPower b{white-space:nowrap}
