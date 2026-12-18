@@ -334,7 +334,7 @@ function labBuild(g,d,prev){
    const f=reduce?1:1-Math.exp(-20*dt),dx=X(s.x)-prev.x,dz=Z(s.y)-prev.z
    const delta=-s.a*pi/2-prev.a,da=Math.atan2(Math.sin(delta),Math.cos(delta))
    prev.x+=dx*f;prev.z+=dz*f;prev.a+=da*f
-   car.position.set(prev.x,2,prev.z);car.rotation.y=prev.a;car.roll(prev.x+prev.z)
+   car.position.set(prev.x,2,prev.z);car.rotation.y=prev.a;prev.travel=(prev.travel||0)+Math.hypot(dx,dz)*f;car.roll(prev.travel)
    return !reduce&&Math.abs(dx)+Math.abs(dz)+Math.abs(da)>.01
   }
  }
@@ -343,8 +343,8 @@ function labBuild(g,d,prev){
   for(const z of [-45,45])for(const x of [-65,0,65])drum(g,x,1,z,17,2,steel)
   line(-65,45,-65,-45,white);line(-65,-45,65,-45,white);line(-65,45,65,45,white)
   box(g,56,14,-45,46,28,39,ice)
-  drum(g,56,35,-45,30,42,jade,'z',3)
-  box(g,56,10,-25,14,20,2,dark)
+  drum(g,56,35,-45,30,42,jade,'z',3).rotation.y=pi
+  box(g,32,10,-45,2,20,14,dark)
   for(let i=-2;i<=2;i++)box(g,96,12,45+i*10,8,24,10,i%2?white:orange)
   const car=labCar(g,.86)
   return play(1.65,t=>{
@@ -397,9 +397,11 @@ function labBuild(g,d,prev){
   pad(264,172)
   for(let i=0;i<3;i++){
    const x=(i-1)*85,stop=i<=c
-   const car=labCar(g,.92);car.rotation.y=pi/2;car.position.set(x,0,52)
+   const car=labCar(g,.92);car.rotation.y=pi/2;const gap=7*(9+i),front=gap-54.5
+   car.position.set(x,0,front+28*.92)
    box(g,x,9,-59,68,18,9,steel)
-   box(g,x,1,-14,4,2,69,stop?red:jade)
+   box(g,x,1,front-gap/2,4,2,gap,stop?red:jade)
+   for(let j=0;j<9+i;j++)box(g,x+8,1,-51+j*7,5,2,1,white)
    drum(g,x,21,-59,10,8,stop?red:jade)
   }
   return
@@ -408,12 +410,16 @@ function labBuild(g,d,prev){
   pad(170,124);drum(g,0,6,0,55,11,steel);drum(g,0,14,0,51,6,white)
   for(const s of sides)part(g,new T.SphereGeometry(24,24,18),s*9,39,0,red)
   box(g,0,64,0,4,17,4,dark);box(g,10,68,0,19,3,10,jade).rotation.z=.3
-  box(g,0,4,54,58,4,10,c?jade:orange);return
+  const indicator=group(g,-54,4,57)
+  box(g,0,1,57,108,3,8,dark);box(indicator,.5,1,0,1,3,8,c?jade:orange)
+  const target=c?60:108,start=prev.reading??0
+  return play(.46,t=>{prev.reading=indicator.scale.x=start+(target-start)*(1-(1-t)**3)})
  }
  if(num===7){
-  pad(270,138);box(g,0,1,0,[10,5,1][c]*24,2,126,jade)
+  pad(270,138);const zone=group(g);box(zone,0,1,0,24,2,126,jade)
   ;[[-1,0,1],[-6,2,4]].forEach((xs,i)=>xs.forEach(x=>drum(g,12*x,7,i*54-27,5,10,Math.abs(x)<=[10,5,1][c]?white:orange)))
-  return
+  const start=prev.tol??10
+  return play(.36,t=>{zone.scale.x=prev.tol=start+([10,5,1][c]-start)*t})
  }
 
  if(d.items){
@@ -438,13 +444,18 @@ function labBuild(g,d,prev){
   return play(.28,t=>{shape.position.x=-70*(1-t)**3})
  }
  if(id===6){
-  pad(270,95)
-  const tire=wheel(g,0,0,18),r=a*4.5/(2*pi)
+  box(g,0,-4,40,270,8,65,dark)
+  const tire=wheel(g,0,40,18),r=a*4.5/(2*pi)
   tire.scale.setScalar(r/18);tire.position.y=r;
-  const zoom=wheel(g,0,-55,18);zoom.scale.setScalar(a/6);zoom.position.y=3*a
+  const detail=group(g,0,24,-32)
+  detail.rotation.x=-.68
+  const zoom=wheel(detail,0,0,18)
+  zoom.position.y=0;zoom.scale.setScalar(1.4+a*.08)
+  box(zoom,0,9,6.8,2,15,1,yellow)
+  box(g,0,-4,-34,112,8,32,dark)
   const target=-112+4.5*[6,16,35][k]
-  line(target,-42,target,42,yellow)
-  const path=group(g,-112,0,0)
+  line(target,10,target,70,yellow)
+  const path=group(g,-112,0,40)
   box(path,.5,1,0,1,1,5,yellow)
   return play(1.45,t=>{const dist=4.5*a*b*t;tire.position.x=dist-112;zoom.rotation.z=tire.rotation.z=-2*pi*b*t;path.scale.x=dist})
  }
@@ -465,7 +476,7 @@ function labBuild(g,d,prev){
   })
  }
  if(id===12||id===21){
-  const [x,y,u,v]=p,arm=id===21,r=arm?6:20,X=n=>r*n-(arm?66:100),Z=n=>80-r*n
+  const [x,y,u,v]=p,arm=id===21,r=arm?5:20,X=n=>r*n-(arm?52:100),Z=n=>(arm?38:80)-r*n
   pad(250,195)
   if(!arm){
    for(let i=0;i<=10;i++)line(X(i),80,X(i),-80,steel,1,.8)
@@ -478,11 +489,11 @@ function labBuild(g,d,prev){
    return rod
   }
   const first=arm&&link(90,13,blue),second=arm&&link(60,22,orange),head=group(g)
-  if(arm)drum(g,X(0),6,Z(0),15,12,dark)
+  if(arm){drum(g,X(0),6,Z(0),15,12,dark);line(X(0),Z(0),X(25),Z(0),steel);line(X(0),Z(0),X(0),Z(25),steel)}
   else{rail(head,0,23,0,220,blue);for(const s of sides)box(g,110*s,10,0,7,20,175,steel)}
   const tip=group(g)
   drum(tip,0,17,0,4,26,jade);drum(tip,0,31,0,7,6,yellow)
-  const start=prev.joint||[0,0]
+  const start=prev.joint||[a,b]
   return play(.32,t=>{
    const [m,n]=prev.joint=[a,b].map((end,i)=>end+(start[i]-end)*(1-t)**3)
    if(!arm){head.position.z=Z(n);tip.position.set(X(m),0,Z(n));return}
@@ -507,11 +518,12 @@ function labBuild(g,d,prev){
  if(id===17){
   pad(264,190)
   const z=n=>76-n*90
-  box(g,0,.4,z(1),240,.6,9,jade)
+  const limit=[3,2,1.3][k]*40
+  box(g,limit/2,.4,z(1),240-limit,.6,9,jade);line(limit-120,80,limit-120,-86,steel,1,1.5)
   for(let i=-120;i<120;i+=12)line(i,z(1),i+7,z(1),yellow)
   for(let i=1;i<p.length;i++)line(i*4-124,z(p[i-1]),i*4-120,z(p[i]),0x4be6cd,2)
   const motor=group(g);drum(motor,0,7,0,8,10,blue);drum(motor,0,14,0,4,6,white)
-  return play(3,t=>{const i=Math.min(59,Math.floor(t*60));motor.position.set(240*t-120,0,z(p[i]+(p[i+1]-p[i])*(t*60-i)))})
+  return play(6,t=>{const i=Math.min(59,Math.floor(t*60));motor.position.set(240*t-120,0,z(p[i]+(p[i+1]-p[i])*(t*60-i)))})
  }
  if(id===18){
   const torque=[6,20,42][k]

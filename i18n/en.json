@@ -902,7 +902,7 @@
   "힘": "Torque",
   "바퀴를 키우거나 더 많이 돌려 노란 막대 끝을 세로선에 맞추세요.": "Change wheel size or turns until the gold bar reaches the line.",
   "리프트가 무거운 짐을 들어야 합니다. 출력 기어가 커지면 힘은 늘지만 속도는 줄어듭니다.": "Lift a load. A larger output gear delivers more torque but turns more slowly.",
-  "흰 원은 출발점, 노란 점은 끝점입니다. 두 점이 만나는지 확인하세요.": "The white ring is the start. Bring the gold endpoint back to it.",
+  "한 변을 그릴 때마다 같은 각도로 돌아요. 마지막에 흰 출발점으로 돌아오는지 확인하세요.": "Turn by the same angle after each side. Check that you return to the white starting point.",
   "노란 집게를 초록 원에 넣으세요. X는 가로, Y는 높이입니다.": "Line up the gold gripper with the green ring. X moves across, Y moves up.",
   "별을 하나 더 얻을 때마다 점수가 늘어납니다. 보너스는 마지막에 한 번만 더합니다.": "Every star adds points. The finish bonus is added just once.",
   "센서가 실제보다 크게 읽으면 빼고, 작게 읽으면 더합니다.": "Subtract if the sensor reads high. Add if it reads low.",

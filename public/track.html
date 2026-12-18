@@ -81,6 +81,7 @@ message((d===0?'차단기에 닿았어요':d+' cm에 멈췄어요')+' · '+tries
 }render()
 }
 function run(){
+parent.postMessage({trackStart:true},location.origin)
 if(phase==='win'){level=(level+1)%3;if(!level)tries=medals=0;ready(true);return}
 ready(false);tries++;phase='drive';for(let e of [v,s,op,go])e.disabled=true
 go.textContent='센서 확인 중…';let last=performance.now(),elapsed=0

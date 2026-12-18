@@ -35,7 +35,7 @@ export function model(id,k,a,b){
  task='집게를 ('+round(u)+', '+round(v)+')에 맞추세요.'+(arm?' 팔 길이는 15와 10, 허용 오차는 0.5입니다.':' 왼쪽 아래가 (0, 0)입니다.')
  payload=[x,y,u,v];let err=Math.hypot(x-u,y-v)
  ok=err<=.5;read='('+round(x)+', '+round(y)+') · 오차 '+round(err);hint=arm?'어깨는 두 팔을 함께 돌리고 팔꿈치는 끝부분을 아래로 굽혀요.':'오른쪽은 X 증가, 위쪽은 Y 증가예요.'
- art=<>{!arm&&Array.from({length:99},(_,i)=><circle key={i} cx={X(i%11)} cy={Y(Math.floor(i/11))} r="2" fill="#78909c"/>)}<path d={arm?"M135 5V167H430":"M135 5V215H430"} fill="none" stroke="#82949d"/><circle cx={X(u)} cy={Y(v)} r="14" fill="none" stroke={mint} strokeWidth="4"/><polyline points={[[135,Y(0)],arm?[X(15*Math.cos(a*Math.PI/180)),Y(15*Math.sin(a*Math.PI/180))]:[X(x),215],[X(x),Y(y)]].join(' ')} stroke="white" strokeWidth="7" fill="none"/><circle cx={X(x)} cy={Y(y)} r="9" fill={gold}/></>
+ art=<>{!arm&&Array.from({length:99},(_,i)=><circle key={i} cx={X(i%11)} cy={Y(Math.floor(i/11))} r="2" fill="#78909c"/>)}<path d={arm?"M135 5V215H430":"M135 5V215H430"} fill="none" stroke="#82949d"/><circle cx={X(u)} cy={Y(v)} r="14" fill="none" stroke={mint} strokeWidth="4"/><polyline points={[[135,Y(0)],arm?[X(15*Math.cos(a*Math.PI/180)),Y(15*Math.sin(a*Math.PI/180))]:[X(x),215],[X(x),Y(y)]].join(' ')} stroke="white" strokeWidth="7" fill="none"/><circle cx={X(x)} cy={Y(y)} r="9" fill={gold}/></>
  }else if(id===13){
  pair(['별 한 개 점수',1,8],['완주 보너스',0,4])
  let stars=k+3,t=pick(10,23,37),n=a*stars+b
@@ -87,7 +87,7 @@ export function model(id,k,a,b){
 const briefing={
  6:'바퀴를 키우거나 더 많이 돌려 노란 막대 끝을 세로선에 맞추세요.',
  9:'리프트가 무거운 짐을 들어야 합니다. 출력 기어가 커지면 힘은 늘지만 속도는 줄어듭니다.',
- 10:'흰 원은 출발점, 노란 점은 끝점입니다. 두 점이 만나는지 확인하세요.',
+ 10:'한 변을 그릴 때마다 같은 각도로 돌아요. 마지막에 흰 출발점으로 돌아오는지 확인하세요.',
  12:'왼쪽 아래에서 오른쪽으로 X칸, 위로 Y칸 이동합니다. 노란 점을 초록 원에 맞추세요.',
  13:'별을 하나 더 얻을 때마다 점수가 늘어납니다. 보너스는 마지막에 한 번만 더합니다.',
  15:'센서가 실제보다 크게 읽으면 빼고, 작게 읽으면 더합니다.',
@@ -132,6 +132,7 @@ export function Bench({id,k,win}){
  <div><button disabled={vals[i]<=min} aria-label={name+' −'+step} onClick={()=>adjust(i,vals[i]-step)}>−</button>
  <input type="range" aria-label={name} min={min} max={max} step={step} value={vals[i]} onChange={e=>adjust(i,+e.target.value)}/>
  <button disabled={vals[i]>=max} aria-label={name+' +'+step} onClick={()=>adjust(i,vals[i]+step)}>+</button></div></div>)}
+ <output className="dialResult">{read}</output>
  <div className="labActions">
  <button onClick={()=>store({vals,read})}>{last?'기준 갱신':'비교값 저장'}</button>
  {last&&<button onClick={()=>set(last.vals)}>복원</button>}

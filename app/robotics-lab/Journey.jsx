@@ -92,11 +92,12 @@ function Drive({save}){
   mount(host)
  }
  effect(()=>{function on(e){if(e.source!==frame.current?.contentWindow||e.origin!==location.origin)return
+ if(e.data?.trackStart&&innerWidth<851)frame.current.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  if(Number.isFinite(e.data?.distance))travel(e.data.distance)
  if(e.data?.height)frame.current.style.height=Math.min(2000,e.data.height+4)+'px'
  if([1,2,3].includes(e.data?.done))save(e.data.done)}
  window.addEventListener('message',on);return()=>window.removeEventListener('message',on)},[save])
- return <>{slot&&createPortal(<LabView data={{id:8,distance}} en={false}/>,slot)}<iframe onLoad={loaded} title="자동차 주행 실험" ref={frame} src="/track.html" style={{width:'100%',height:900,border:0}}/></>
+ return <>{slot&&createPortal(<LabView data={{id:8,distance}} en={false}/>,slot)}<iframe onLoad={loaded} title="자동차 주행 실험" ref={frame} src="/track.html" style={{width:'100%',height:900,border:0,scrollMarginTop:75}}/></>
 }
 function Play({id,save,done}){
  const [session,restart]=state(0),[k,step]=state(Math.min(2,done)),[success,finish]=state(false)
@@ -119,7 +120,13 @@ export default function Journey(){
  window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync)},[])
  const eng=['stop','line','gears','arm','pid','vision'].includes(hash),id=/^course-([0-9]|1[0-9]|2[0-3])$/.test(hash)?+hash.slice(7):-1
  const age=id>=0?Math.floor(id/4):/^age-[0-5]$/.test(hash)?+hash.slice(4):2
- function save(n){const next={...scores,[id]:Math.max(n,scores[id]||0)};update(next);try{localStorage.setItem('mc-lab-1',JSON.stringify(next))}catch{offline(false)}}
+ function save(n){
+  let next={...scores}
+  try{Object.assign(next,JSON.parse(localStorage.getItem('mc-lab-1'))||{})}catch{offline(false)}
+  next[id]=Math.max(n,next[id]||0)
+  update(next)
+  try{localStorage.setItem('mc-lab-1',JSON.stringify(next))}catch{offline(false)}
+ }
  return <><nav className="jswitch"><a href={'#age-'+age} className={!eng?'sel':''}>연령별 미션</a><a href="#stop" className={eng?'sel':''}>공학 실험실</a></nav>
  {eng?<Lab/>:<section className="journey">{id>=0?<Play key={id} id={id} save={save} done={scores[id]||0}/>:<>
  <div className="hero"><div><small>ROBOTICS LAB　 /　 LEARNING JOURNEY</small><h1>학년별 로보틱스 탐구</h1><p>학년을 선택하고 첫 설계를 시험하세요. 결과를 보고 조건을 바꾸면 다음 단계가 열립니다.</p></div><svg viewBox="0 0 240 130" width="230" aria-hidden="true"><path d="M5 99H100V35H206" fill="none" stroke="#79f4cd" strokeDasharray="6 6" strokeWidth="3"/><Robot x={58} y={99}/><text x="182" y="49" fontSize="40" fill="#ffbf46">★</text></svg></div>

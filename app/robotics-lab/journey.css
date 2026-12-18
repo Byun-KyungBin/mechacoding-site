@@ -49,3 +49,19 @@
 .journey .won .labActions button{color:#102027;background:white}
 @media(max-width:850px){.journey .stage svg{max-height:195px}.journey .stage{padding:10px}.journey .tools{gap:8px;padding:14px}.journey .tools b{font-size:15px}.journey .tools .keys{gap:5px}.journey .keys button{font-size:16px}.journey .stage p{font-size:14px}.journey .labExplain{font-size:13px}.journey .won{padding-top:32px}.journey .game{scroll-margin-top:72px}}
 @media(prefers-reduced-motion:reduce){.journey *{transition:none!important;animation:none!important}}
+@media(max-width:850px){
+ .journey .stage .labScene{margin:4px auto}
+ .journey .stage .labScene>button{min-height:44px}
+ .journey .progress button,.journey .tools select,.journey .tools button{min-height:44px}
+ .journey .tools .keys,.journey .tools .blocks{flex-wrap:wrap}
+ .journey .labDial input{touch-action:pan-y}
+ .journey .game .won{z-index:3}
+ .journey .tools .go,.journey .tools input,.journey .tools button{scroll-margin-block:85px}
+}
+@media(max-width:850px) and (min-height:720px){
+ .journey .game{overflow:clip}
+ .journey .game .stage{align-self:start}
+ .journey .stage .labScene{max-width:min(100%,36svh)}
+ .journey .tools :is(input,select,button){scroll-margin-top:82px}
+}
+.journey .dialResult{display:none}@media(max-width:850px){.journey .dialResult{display:block;border-left:3px solid #08745f;padding:7px 10px;background:#edf6f2;color:#104337;font-size:14px;font-weight:650}}
