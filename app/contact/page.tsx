@@ -24,16 +24,15 @@ const campuses = [
 ];
 
 const beforeVisit = [
-  { num: '01', title: '호수까지 확인해 주세요', desc: '광교는 세븐스퀘어 3층 304호, 호매실은 에스지프라자 3층 304호입니다.' },
-  { num: '02', title: '1시간 레벨 진단', desc: '처음 오시면 1시간 레벨 진단과 체험 수업으로 시작합니다.' },
-  { num: '03', title: '만든 작품이 있다면', desc: '직접 만든 작품이나 작성한 코드를 가져오시면 과정을 정하는 데 도움이 됩니다.' },
+  { num: '01', title: '상담 예약', desc: '원하는 캠퍼스로 전화하거나 네이버 톡톡으로 방문 일정을 잡아 주세요.' },
+  { num: '02', title: '1시간 레벨 진단', desc: '학생이 직접 과제를 해결합니다. 막힌 지점에서 무엇을 관찰하고 어떻게 다시 시도하는지 살펴봅니다.' },
+  { num: '03', title: '과정 제안', desc: '학생이 스스로 해결한 부분을 함께 돌아보고, 다음에 도전할 프로젝트와 수업 과정을 제안합니다.' },
 ];
 
 const guide = [
-  { term: '처음 시작하는 학생', desc: '관심 분야를 알려 주세요. 블록 명령의 순서부터 관찰하는 입문 과정에서 시작합니다.' },
+  { term: '처음 시작하는 학생', desc: '아이가 움직여 보고 싶은 로봇에 대해 들려주세요. 그 움직임을 작은 동작으로 나누는 것부터 시작합니다.' },
   { term: '경험이 있는 학생', desc: '직접 만든 작품이나 작성한 코드를 소개해 주세요. 그 경험에 맞는 첫 프로젝트를 안내합니다.' },
-  { term: '대회를 준비한다면', desc: '학년과 경기 경험을 함께 알려 주시면 VEX IQ 팀 구성과 시즌 일정을 확인해 드립니다.' },
-  { term: '상담 방식', desc: '전화 또는 네이버 톡톡으로 문의하실 수 있습니다. 방문 상담은 캠퍼스에서 예약 후 진행합니다.' },
+  { term: '대회를 준비한다면', desc: '관심 있는 대회와 참가 경험을 알려 주세요. 참가 조건과 팀 구성, 준비 일정을 함께 검토합니다.' },
 ];
 
 export default function ContactPage() {
@@ -105,15 +104,15 @@ export default function ContactPage() {
       {/* Before you visit */}
       <section className="mt-20 border-t border-black/10 pt-14 lg:mt-28">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2 className="text-[20px] font-semibold tracking-[-0.01em] break-keep">방문 전 확인</h2>
-          <p className="text-[11px] uppercase tracking-[0.32em] text-black/25">캠퍼스 공통</p>
+          <h2 className="text-[20px] font-semibold tracking-[-0.01em] break-keep">첫 상담부터 수업 설계까지</h2>
+          <p className="text-[11px] uppercase tracking-[0.32em] text-black/25">FIRST VISIT</p>
         </div>
         <div className="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-3">
           {beforeVisit.map(item => (
             <div key={item.num} className="border-t border-black/10 pt-5">
               <span className="text-[11px] tracking-[0.24em] text-black/25">{item.num}</span>
               <p className="mt-2 text-[15px] font-medium tracking-tight text-black break-keep">{item.title}</p>
-              <p className="mt-2 text-[13px] leading-[1.8] text-black/45 break-keep [text-wrap:pretty]">{item.desc}</p>
+              <p className="mt-2 text-[14px] leading-[1.8] text-black/65 break-keep [text-wrap:pretty]">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -128,7 +127,7 @@ export default function ContactPage() {
               5세부터 고등학생까지,<br className="hidden sm:block" /> 경험에 맞춘 첫 상담
             </h2>
             <p className="mt-5 max-w-[24em] text-[14px] leading-[1.85] text-black/50 break-keep">
-              상담은 캠퍼스에서 직접 진행합니다. 아래 내용을 미리 알려 주시면 상담이 짧아집니다.
+              같은 학년이라도 직접 설계하고 코드를 작성해 본 경험에 따라 시작점은 달라집니다.
             </p>
           </div>
           <dl className="divide-y divide-black/10 border-t border-black/10">

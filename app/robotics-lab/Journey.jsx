@@ -8,13 +8,13 @@ function Robot({x,y,a=0}){return <g className="rover" style={{transform:`transla
 function Board({id,k,win}){
  const direct=id===7,loop=id===5,bug=id===11,turn=id===1,cost=id===20
  const route=loop?['RU','RU','RRU'][k].repeat([2,3,2][k]):cost?['RRRR','RRRRR','RRRRR'][k]:({4:['RRRU','RRUURR','RRRRUUR'],7:['UUR','RURRU','UUURRRR'],16:['URR','RRRUU','URRRRUU']}[id]||['RRU','RUURU','RRURRU'])[k]
- const [code,set]=state(bug?[...route.replace('U','D')]:[]),[n,count]=state(1),[pos,move]=state([0,4,0,0]),[msg,say]=state(''),[busy,setBusy]=state(false),[cursor,at]=state(-1)
+ const [code,set]=state(bug?[...route.slice(0,[2,1,4][k])+'D'+route.slice([3,2,5][k])]:[]),[n,count]=state(1),[pos,move]=state([0,4,0,0]),[msg,say]=state(''),[busy,setBusy]=state(false),[cursor,at]=state(-1)
  const timer=ref(),arrival=ref()
  effect(()=>()=>{clearInterval(timer.current);clearTimeout(arrival.current)},[])
  const [x,y,a,used]=pos,end=[route.split('R').length-1,4-(route.split('U').length-1)]
- const rocks=cost?[[],[19],[20,21]][k]:loop?[]:({4:[[19,20],[19,21,27],[18,20,21,29]],7:[[25,19],[18,26,14],[25,19,13,14,15]],16:[[25,13],[19,20,26+2],[25,13,15,23]]}[id]||[[19,15],[20,9,18],[19,14,17,23]])[k]
+ const rocks=cost?[[],[23],[20,21]][k]:loop?[]:({4:[[19,20],[19,21,27],[18,20,21,29]],7:[[25,19],[18,26,14],[25,19,13,14,15]],16:[[25,13],[19,20,26+2],[25,13,15,23]]}[id]||[[19,15],[20,9,18],[19,14,17,23]])[k]
  const mud=[[25,26],[26,27],[25,26,27]][k]
- const budget=cost?[6,9,9][k]:direct?route.length+2:loop?[2,2,3][k]:turn?route.length+4:id===4||id===16?route.length-1:route.length
+ const budget=cost?[6,7,9][k]:direct?route.length+2:loop?[2,2,3][k]:turn?route.length+[1,3,3][k]:id===4||id===16?route.length-1:route.length
  const labels=turn?{F:'전진',A:'↶ 왼쪽',B:'↷ 오른쪽'}:id===16?{R:'right(1)',U:'up(1)',RR:'right(2)',D:'down(1)'}:{R:'→',U:'↑',L:'←',D:'↓',...(id===4?{RR:'→×2'}:{})}
  const [history,record]=state([]),[last,log]=state(null)
  function trace(list){
@@ -48,7 +48,7 @@ function Board({id,k,win}){
    if(!blocked&&i<seq.length)return
    clearInterval(timer.current)
    const ok=!blocked&&c<= (cost||direct?budget:Infinity)&&u===end[0]&&v===end[1]
-   const note=blocked?(direct?'앞이 막혔습니다. 다른 방향을 선택하세요.':('막힌 명령'+' #'+(j+1))):ok?'목표 도착':cost&&c>budget?'비용 초과'+' +'+(c-budget):direct&&c>=budget?'이동 한도 도달 · 한 칸 되돌리세요.':('남은 거리'+' · '+(Math.abs(end[0]-u)+Math.abs(end[1]-v)))
+   const note=blocked?(direct?'앞이 막혔습니다. 다른 방향을 선택하세요.':('막힌 명령'+' #'+(j+1))):ok?'목표 도착':cost&&c>budget?'비용 초과'+' +'+(c-budget):direct&&c>=budget?'이동 한도 도달 · 한 칸 되돌리세요.':('목표까지 최소 칸 수'+' · '+(Math.abs(end[0]-u)+Math.abs(end[1]-v)))
    say(note);setBusy(ok)
    if(!direct)log({list:[...list],n,note})
    if(ok)arrival.current=setTimeout(()=>{setBusy(false);win()},620)
@@ -57,24 +57,24 @@ function Board({id,k,win}){
  }
  return <><div className="stage"><svg viewBox="0 0 480 340">{Array.from({length:30},(_,j)=>{
  let cx=75+j%6*66,cy=38+Math.floor(j/6)*66
- return <g key={j}><rect x={cx-30} y={cy-30} rx="10" width="60" height="60" fill={rocks.includes(j)?'#63727a':cost&&mud.includes(j)?'#82532c':'#21343d'}/><text x={cx} y={cy+9} textAnchor="middle" fontSize="29" fill={j===end[1]*6+end[0]?gold:mint}>{rocks.includes(j)?'×':j===end[1]*6+end[0]?'◎':cost&&mud.includes(j)?'5':''}</text></g>})}<polyline points={[[75,302],...path.map(([u,v])=>[75+66*u,38+66*v])].join(" ")} fill="none" stroke={cost&&load>budget?"#ffa77a":mint} strokeWidth="4" strokeLinecap="round" strokeDasharray="6 8"/>{path.map(([u,v],i)=><circle key={i} cx={75+66*u} cy={38+66*v} r="5" fill={mint}/>)}<Robot x={75+x*66} y={38+y*66} a={a*90}/></svg><p role="status">{msg||(direct?'방향을 누르면 즉시 이동합니다.':bug?'아래 명령을 눌러 방향을 바꾸세요.':'점선은 예상 경로입니다.')}</p></div>
+ return <g key={j}><rect x={cx-30} y={cy-30} rx="10" width="60" height="60" fill={rocks.includes(j)?'#63727a':cost&&mud.includes(j)?'#82532c':'#21343d'}/><text x={cx} y={cy+9} textAnchor="middle" fontSize="29" fill={j===end[1]*6+end[0]?gold:mint}>{rocks.includes(j)?'×':j===end[1]*6+end[0]?'◎':cost&&mud.includes(j)?'5':''}</text></g>})}<polyline points={[[75,302],...path.map(([u,v])=>[75+66*u,38+66*v])].join(" ")} fill="none" stroke={cost&&load>budget?"#ffa77a":mint} strokeWidth="4" strokeLinecap="round" strokeDasharray="6 8"/>{path.map(([u,v],i)=><circle key={i} cx={75+66*u} cy={38+66*v} r="5" fill={mint}/>)}<Robot x={75+x*66} y={38+y*66} a={a*90}/></svg><p role="status">{msg||(direct?'방향을 누르면 즉시 이동합니다.':bug?'화살표를 누를 때마다 오른쪽으로 90°씩 돌아갑니다.':'점선은 예상 경로입니다.')}</p></div>
 <div className="tools"><div className="labMetric"><span>{cost?'경로 비용':direct?'이동 횟수':'명령 수'}</span><strong>{load} / {budget}</strong></div>
-<b>{cost?'◎까지 비용을 줄이세요. 갈색 칸은 5, 나머지는 1입니다.':bug?'◎로 가는 경로에서 잘못된 명령 하나를 고치세요.':turn?'흰 화살표가 앞입니다. 제자리에서 돌고 전진해 ◎로 가세요.':loop?'반복할 구간만 입력하고 횟수를 바꿔 ◎에 맞추세요.':direct?'회색 벽을 피해 ◎로 이동하세요.':id===16?'◎까지 이동하세요. right(2)는 오른쪽 두 칸입니다.':id===4?'→×2는 한 번에 두 칸. 명령 수를 줄여 ◎에 도착하세요.':'화살표로 ◎까지 길을 만들고 실행하세요. ×는 벽입니다.'}</b>
+<b>{cost?'예산 안에서 ◎까지 가세요. 갈색 칸은 비용 5, 나머지는 1입니다.':bug?'◎로 가는 경로에서 잘못된 명령 하나를 고치세요.':turn?'흰 화살표가 앞입니다. 회전하면 방향만 바뀝니다. ◎까지 전진하세요.':loop?'반복할 구간만 입력하고 횟수를 바꿔 ◎에 맞추세요.':direct?'회색 벽을 피해 ◎로 이동하세요.':id===16?'◎까지 이동하세요. right(2)는 오른쪽 두 칸입니다.':id===4?'→×2는 한 번에 두 칸. 명령 수를 줄여 ◎에 도착하세요.':'화살표로 ◎까지 길을 만들고 실행하세요. ×는 벽입니다.'}</b>
 {!direct&&<div className="blocks">{code.map((m,j)=><button disabled={busy} key={j} className={cursor===j?'hot':plan.find(s=>s.blocked)?.j===j?'blocked':''} onClick={()=>{reset();set(bug?code.map((z,h)=>h===j?'RDLU'[('RDLU'.indexOf(z)+1)%4]:z):code.filter((_,h)=>h!==j))}}>{labels[m]}</button>)}{!code.length&&'아래 버튼으로 명령 추가'} </div>}
 {!bug&&<div className="keys">{Object.entries(labels).map(([m,label])=><button disabled={busy||(!direct&&code.length>=budget)||(direct&&used>=budget)} key={m} onClick={()=>{if(direct)return run([m]);reset();set([...code,m])}}>{label}</button>)}</div>}
 {loop&&<label>반복 횟수　<select value={n} disabled={busy} onChange={e=>{reset();count(+e.target.value)}}>{[1,2,3,4].map(x=><option key={x}>{x}</option>)}</select></label>}
 {!direct&&<button className="go" disabled={busy||!code.length} onClick={()=>run(code)}>▶　실행</button>}<div className="labActions">
 {!bug&&<button disabled={busy||!(direct?history.length:code.length)} onClick={()=>{if(direct){const prev=history.slice(0,-1);record(prev);move(prev.at(-1)||[0,4,0,0]);say('')}else{reset();set(code.slice(0,-1))}}}>↶ 한 단계 취소</button>}
-<button onClick={()=>{reset();count(1);set(bug?[...route.replace('U','D')]:[])}}>처음부터</button></div>
+<button onClick={()=>{reset();count(1);set(bug?[...route.slice(0,[2,1,4][k])+'D'+route.slice([3,2,5][k])]:[])}}>처음부터</button></div>
 {last&&!busy&&<button className="labLast" onClick={()=>{reset();count(last.n);set(last.list)}}>직전 경로 복원 · {last.note}</button>}</div></>
 }
 function Sort({id,k,win}){
  const assembly=id===3,filter=id===14
- const colors=['#ef7759','#69e6ba','#ffcf62'],names=['빨강 ●','초록 ▲','노랑 ■'],items=[[0,1,0,2],[1,2,0,2,1],[2,0,1,2,1,0]][k]
+ const colors=['#ef7759','#69e6ba','#ffcf62'],names=['빨강 ●','초록 ▲','노랑 ■'],items=[[0,1,0,2],[1,1,0,2,1],[2,0,1,2,1,0]][k]
  const [i,set]=state(0),[msg,say]=state('')
  const j=items[Math.min(i,items.length-1)],big=i%2===0,answer=filter?Number([j===0,j===1&&big,j===2||big][k]):j
- return <><div className="stage"><div className="labBatch">{items.map((v,h)=><i className={h<i?"past":h===i?"now":""} key={h}/>)}</div><svg viewBox="0 0 480 320">{assembly?items.map((m,h)=><g key={h}>{[130,350].map((x,r)=><rect className={r&&h<i?'placed':''} key={x} x={x-70} y={254-h*39} width="140" height="35" rx="7" stroke={h===i&&assembly?'#fff':'none'} strokeWidth={3} fill={!r||h<i?colors[m]:'#30414b'}/>)}</g>):<text key={i} className="incoming" x="240" y="195" textAnchor="middle" fill={colors[j]} fontSize={big||!filter?125:62}>{['●','▲','■'][j]}</text>}</svg><p>{assembly?'왼쪽 견본　 /　오른쪽 내 조립대':filter?(big?'큰 ':'작은 ')+names[j]:names[j]}　·　{i}/{items.length}</p></div>
- <div className="tools">{i===items.length?<button onClick={()=>{set(0);say('')}}>한 번 더 실행</button>:<><b>{assembly?'왼쪽과 똑같이 아래부터 쌓아 보세요.':filter?['빨강만 통과','초록이면서 큰 것만 통과','노랑이거나 크면 통과'][k]:'같은 색과 모양의 상자를 눌러요.'}</b>{(filter?['제외','통과']:names).map((m,h)=><button key={m} onClick={()=>{if(h!==answer)return say(assembly?'아래에서 '+(i+1)+'번째 색을 확인해요.':filter?'크기와 색 조건을 다시 비교해 보세요.':'같은 모양을 찾아요.');say('처리 완료'+' · '+(i+1)+' / '+items.length);if(i+1===items.length){set(i+1);win()}else set(i+1)}}>{m}</button>)}<p aria-live="polite">{msg}</p></>}</div></>
+ return <><div className="stage"><div className="labBatch">{items.map((v,h)=><i className={h<i?"past":h===i?"now":""} key={h}/>)}</div><svg viewBox="0 0 480 320">{assembly?items.map((m,h)=><g key={h}>{[130,350].map((x,r)=><rect className={r&&h<i?'placed':''} key={x} x={x-70} y={254-h*39} width="140" height="35" rx="7" stroke={h===i&&assembly?'#fff':'none'} strokeWidth={3} fill={!r||h<i?colors[m]:'#30414b'}/>)}</g>):<text key={i} className="incoming" x="240" y="195" textAnchor="middle" fill={colors[j]} fontSize={big||!filter?125:62}>{['●','▲','■'][j]}</text>}</svg><p>{assembly?'왼쪽은 견본입니다. 오른쪽 흰 테두리를 채우세요.':filter?(big?'큰 ':'작은 ')+names[j]:names[j]}　·　{i}/{items.length}</p></div>
+ <div className="tools">{i===items.length?<button onClick={()=>{set(0);say('')}}>한 번 더 실행</button>:<><b>{assembly?'왼쪽과 똑같이 아래부터 쌓아 보세요.':filter?['빨강만 통과','초록이면서 큰 것만 통과','노랑이거나 크면 통과'][k]:'화면의 색과 모양이 같은 버튼을 누르세요.'}</b>{(filter?['제외','통과']:names).map((m,h)=><button key={m} onClick={()=>{if(h!==answer)return say(assembly?'아래에서 '+(i+1)+'번째 색을 확인해요.':filter?'크기와 색 조건을 다시 비교해 보세요.':'같은 모양을 찾아요.');say('처리 완료'+' · '+(i+1)+' / '+items.length);if(i+1===items.length){set(i+1);win()}else set(i+1)}}>{m}</button>)}<p aria-live="polite">{msg}</p></>}</div></>
 }
 
 function Drive({save}){

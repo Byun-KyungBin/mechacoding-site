@@ -29,12 +29,12 @@ export function model(id,k,a,b){
  }else if(id===12||id===21){
  let arm=id===21
  if(arm)pair(['어깨 각도',0,90,5],['팔꿈치 굽힘',0,120,5]);else pair(['X',0,10],['Y',0,8])
- let [x,y]=arm?tip(a,b):[a,b],[u,v]=arm?tip(pick(30,55,70),pick(30,60,95)):[[4,3],[8,6],[3,7]][k],r=arm?6:26,X=n=>135+n*r,Y=n=>215-n*r
+ let [x,y]=arm?tip(a,b):[a,b],[u,v]=arm?tip(pick(30,55,70),pick(30,60,95)):[[4,3],[8,6],[3,7]][k],r=arm?6:24,X=n=>135+n*r,Y=n=>215-n*r
  if(arm)Y=n=>167-n*6
  task='집게를 ('+round(u)+', '+round(v)+')에 맞추세요.'+(arm?' 팔 길이는 15와 10, 허용 오차는 0.5입니다.':' 왼쪽 아래가 (0, 0)입니다.')
  let err=Math.hypot(x-u,y-v)
- ok=err<.501;read='('+round(x)+', '+round(y)+') · 오차 '+round(err);hint=arm?'어깨는 두 팔을 함께 돌리고 팔꿈치는 끝부분을 아래로 굽혀요.':'오른쪽은 X 증가, 위쪽은 Y 증가예요.'
- art=<>{!arm&&Array.from({length:99},(_,i)=><circle key={i} cx={X(i%11)} cy={Y(Math.floor(i/11))} r="2" fill="#78909c"/>)}<path d="M135 5V215H430" fill="none" stroke="#82949d"/><circle cx={X(u)} cy={Y(v)} r="14" fill="none" stroke={mint} strokeWidth="4"/><polyline points={[[135,Y(0)],arm?[X(15*Math.cos(a*Math.PI/180)),Y(15*Math.sin(a*Math.PI/180))]:[X(x),215],[X(x),Y(y)]].join(' ')} stroke="white" strokeWidth="7" fill="none"/><circle cx={X(x)} cy={Y(y)} r="9" fill={gold}/></>
+ ok=err<=.5;read='('+round(x)+', '+round(y)+') · 오차 '+round(err);hint=arm?'어깨는 두 팔을 함께 돌리고 팔꿈치는 끝부분을 아래로 굽혀요.':'오른쪽은 X 증가, 위쪽은 Y 증가예요.'
+ art=<>{!arm&&Array.from({length:99},(_,i)=><circle key={i} cx={X(i%11)} cy={Y(Math.floor(i/11))} r="2" fill="#78909c"/>)}<path d={arm?"M135 5V167H430":"M135 5V215H430"} fill="none" stroke="#82949d"/><circle cx={X(u)} cy={Y(v)} r="14" fill="none" stroke={mint} strokeWidth="4"/><polyline points={[[135,Y(0)],arm?[X(15*Math.cos(a*Math.PI/180)),Y(15*Math.sin(a*Math.PI/180))]:[X(x),215],[X(x),Y(y)]].join(' ')} stroke="white" strokeWidth="7" fill="none"/><circle cx={X(x)} cy={Y(y)} r="9" fill={gold}/></>
  }else if(id===13){
  pair(['별 한 개 점수',1,8],['완주 보너스',0,4])
  let stars=k+3,t=pick(10,23,37),n=a*stars+b
@@ -58,7 +58,7 @@ export function model(id,k,a,b){
  let t=pick(6,20,42),n=a*b
  task='왼쪽 '+t/2+' N × 2 m와 균형을 맞추세요.'
  read=t+' N·m  /  '+n+' N·m';ok=t===n;hint='오른쪽 힘과 거리의 곱을 왼쪽과 같게 만들어요.'
- art=<><path d="M240 146l-30 65h60Z" fill="white"/><g transform={'rotate('+Math.tanh((n-t)/3)*13+' 240 146)'}><path d="M45 146H435" stroke="white" strokeWidth="8"/><circle cx="196" cy="118" r="22" fill={mint}/><circle cx={240+22*b} cy={140-3*a} r={3*a} fill={gold}/></g></>
+ art=<><path d="M240 146l-30 65h60Z" fill="white"/><g transform={'rotate('+Math.tanh((n-t)/3)*13+' 240 146)'}><path d="M45 146H435" stroke="white" strokeWidth="8"/><circle cx="196" cy={140-4*Math.sqrt(t/2)} r={4*Math.sqrt(t/2)} fill={mint}/><circle cx={240+22*b} cy={140-4*Math.sqrt(a)} r={4*Math.sqrt(a)} fill={gold}/></g></>
  }else if(id===19){
  pair(['밝기 기준',0,255,5])
  let low=pick(30,90,150),hi=pick(200,155,175)
@@ -87,14 +87,14 @@ const briefing={
  6:'바퀴를 키우거나 더 많이 돌려 노란 막대 끝을 세로선에 맞추세요.',
  9:'리프트가 무거운 짐을 들어야 합니다. 출력 기어가 커지면 힘은 늘지만 속도는 줄어듭니다.',
  10:'흰 원은 출발점, 노란 점은 끝점입니다. 두 점이 만나는지 확인하세요.',
- 12:'노란 집게를 초록 원에 넣으세요. X는 가로, Y는 높이입니다.',
+ 12:'왼쪽 아래에서 오른쪽으로 X칸, 위로 Y칸 이동합니다. 노란 점을 초록 원에 맞추세요.',
  13:'별을 하나 더 얻을 때마다 점수가 늘어납니다. 보너스는 마지막에 한 번만 더합니다.',
  15:'센서가 실제보다 크게 읽으면 빼고, 작게 읽으면 더합니다.',
- 17:'정지선을 지나치지 않게 조절합니다. P는 목표로 끌어당기는 힘, D는 움직임을 늦추는 제동 역할입니다.',
- 18:'긴 손잡이로 문을 열면 힘이 덜 듭니다. 오른쪽 추의 힘과 위치를 바꿔 수평을 맞추세요.',
+ 17:'목표를 조금 지나쳐도 괜찮습니다. P로 접근 속도를 높이고 D로 흔들림을 줄여 초록 띠 안에 머물게 하세요.',
+ 18:'받침점에서 멀수록 같은 힘으로도 더 크게 돌릴 수 있습니다. 양쪽의 힘 × 거리를 같게 맞추세요.',
  19:'왼쪽은 원본, 오른쪽은 카메라가 남긴 부분입니다. 밝기 기준을 바꿔 배경을 지워 보세요.',
- 21:'어깨로 방향을 잡고 팔꿈치로 거리를 조절하세요. 노란 점과 초록 원의 간격이 오차입니다.',
- 22:'같은 거리를 잰 두 센서의 값이 다릅니다. 분산이 작을수록 덜 흔들리니 그쪽에 더 큰 비중을 주세요.',
+ 21:'팔꿈치를 굽혀 팔이 뻗는 거리를 맞춘 뒤 어깨를 돌려 노란 점을 초록 원의 중심에 맞추세요.',
+ 22:'분산은 측정값이 흩어진 정도입니다. 덜 흔들리는 센서에 더 큰 비중을 주고, 두 센서의 분산이 같으면 절반씩 섞으세요.',
  23:'공장 검사에서 ×는 잘못 판정한 제품입니다. 불량을 놓치는 비용과 정상 제품을 버리는 비용을 비교하세요.'
 }
 export function Bench({id,k,win}){
@@ -102,7 +102,7 @@ export function Bench({id,k,win}){
  const [vals,set]=useState(init),[last,store]=useState(null),[help,toggle]=useState(false)
  const {controls,art:raw,ok,read,task,hint}=model(id,k,...vals)
  const [a,b]=useMotion(vals[0],vals[1])
- const art=[9,19,23].includes(id)?raw:model(id,k,id===10?vals[0]:a,b).art
+ const art=[9,19,23].includes(id)?raw:model(id,k,[10,13].includes(id)?vals[0]:a,b).art
  const [x,y]=vals
  const delta=(d)=>d>0?'+'+round(d):String(round(d))
  let metric=''
