@@ -36,3 +36,10 @@
 
 .mission{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #0002;margin-top:12px;padding-top:12px;min-height:44px;font-size:14px;font-weight:650;color:#191919;word-break:keep-all}
 .mission:hover,.mission:focus-visible{text-decoration:underline;text-underline-offset:4px}
+
+.sample .feedback{margin:12px 0 0;min-height:4.95em;padding:10px 12px;border-radius:9px;background:#f4f6f8;line-height:1.6}
+.feedback strong{display:block;font-weight:750}
+.sample .feedback[data-answer=yes]{background:#e8f6ef;color:#075941}
+.sample .feedback[data-answer=no]{background:#fff5e7;color:#834308}
+.sample:has(.feedback[data-answer=yes]) button[aria-pressed=true]{background:#08644d}
+.sample:has(.feedback[data-answer=no]) button[aria-pressed=true]{background:#924810}
