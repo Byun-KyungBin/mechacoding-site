@@ -32,10 +32,10 @@ const works = [
 export default function Showcase({en,children}:{en:boolean,children:React.ReactNode}){
   const i=en?1:0
   return <section className="robotArchive" aria-label={en?'Student builds':'학생 작품'}>
-    <p className="mcModelNote">{en?"Tap a photo to see the original build in action. Distances and speeds in the simulations are illustrative.":"사진을 누르면 학생이 만든 작품의 시연 영상을 볼 수 있어요. 체험에 나오는 거리와 속도는 원리를 설명하기 위한 예시입니다."}</p>
+    <p className="mcModelNote">{en?"Preview each motion on a loop. Tap a project for the full demonstration. Distances and speeds in the simulations are illustrative.":"핵심 동작을 짧게 반복해 보여드립니다. 전체 시연은 작품을 눌러 보세요. 체험에 나오는 거리와 속도는 원리를 설명하기 위한 예시입니다."}</p>
     {works.map(({title,photo,reel,area,y,what,how},index)=>
       <article id={photo} key={photo} className={index?'workItem':'workLead'}>
-        <Demo en={en} title={title[i]} reel={reel}>
+        <Demo photo={photo} en={en} title={title[i]} reel={reel}>
           <img src={'/images/projects/'+photo+'.jpg'} alt={title[i]} style={{objectPosition:'center '+y+'%'}}/>
         </Demo>
         <div className="workText">

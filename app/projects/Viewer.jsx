@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 
-export default function Viewer({kind,en,children=null,...state}){
+export default function Viewer({kind,en,preview=false,children=null,...state}){
  const canvas=useRef(null),api=useRef(null),params=useRef(state)
  const [ready,show]=useState(false),[failed,fail]=useState(false)
  useEffect(()=>{params.current=state;api.current?.draw()})
@@ -18,7 +18,7 @@ export default function Viewer({kind,en,children=null,...state}){
    try{
     if(!model)model=lib.makeModel(kind)
     model.view(dx,dy)
-    const moving=model.update(params.current,last?Math.min(.1,(now-last)/1000):1/60,reduced.matches)
+    const moving=model.update(params.current,last?Math.min(.1,(now-last)/1000):1/60,preview?!!params.current.paused:reduced.matches)
     last=now
     lib.renderModel(model,el);show(true)
     if(moving)draw()
@@ -40,6 +40,7 @@ export default function Viewer({kind,en,children=null,...state}){
   return ()=>{closed=true;cancelAnimationFrame(frame);model?.dispose();observe.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',draw)}
  },[kind])
  if(failed)return children
+ if(preview)return <canvas aria-hidden="true" ref={canvas} width="500" height="290"/>
  return <section className={'mcView'+(ready?' rendered':'')}>
  <canvas ref={canvas} width="500" height="290" tabIndex={ready?0:-1}
  aria-label={en?'3D model. Use left and right arrow keys to rotate.':'3D 모형. 좌우 화살표 키로 회전합니다.'}
