@@ -1,4 +1,5 @@
 'use client'
+import Viewer from './Viewer'
 import {useState,useEffect,useId} from 'react'
 
 export default function Experiment({kind,en}:{kind:string,en:boolean}){
@@ -81,11 +82,11 @@ export default function Experiment({kind,en}:{kind:string,en:boolean}){
  const moving=run>0&&!fan&&kind!=='game'&&p<1
  return <div className="mcTry">
  <strong>{question}</strong>
- <svg viewBox="0 0 320 130" aria-hidden="true">
+ <Viewer kind={kind} en={en} step={step} run={run} speed={speed} p={p}><svg viewBox="0 0 320 130" aria-hidden="true">
  <defs>
  <linearGradient id={id+'m'} x2="0" y2="1"><stop stopColor="#85969c"/><stop offset=".35" stopColor="#405563"/><stop offset="1" stopColor="#162933"/></linearGradient>
  <radialGradient id={id+'b'} cx=".32" cy=".27" r=".76"><stop stopColor="#ffcd80"/><stop offset=".58" stopColor="#ed8036"/><stop offset="1" stopColor="#ae4216"/></radialGradient>
- </defs>{scene}</svg>
+ </defs>{scene}</svg></Viewer>
  {kind==='shot'&&<label className="mcPower">{t('발사 속도','Speed')} <input type="range" min="35" max="57" value={power} onChange={e=>change(+e.target.value)}/><b>{(power/10).toFixed(1)} m/s</b></label>}
  <div>{options.map((label,i)=><button key={label} type="button" aria-pressed={fan||kind==='shot'?undefined:step===i} onClick={()=>{if(run&&!moving)remember((fan?'':kind==='shot'?(speed/10).toFixed(1)+' m/s · ':options[n]+' · ')+result)
  launch(power);setStep(fan?(n+1)%4:i);progress(0);replay(v=>v+1)}}>{label}</button>)}</div>

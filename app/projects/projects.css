@@ -85,3 +85,18 @@
 .mcPower input{min-width:0;flex:1;height:44px;accent-color:#165744;touch-action:pan-y}
 .mcPower b{white-space:nowrap}
 .mcLast{padding:12px 0;border-top:1px solid #d6ddd8;font-size:13px;color:#4e5754;line-height:1.6}
+.studentProjects .mcView{position:relative;margin:12px 0;border-radius:12px;background:linear-gradient(155deg,#fff,#e1e7e9);overflow:hidden}
+.mcView canvas{display:block;width:100%;height:auto;aspect-ratio:50/29;cursor:grab;touch-action:pan-y pinch-zoom}
+.mcView canvas:active{cursor:grabbing}
+.mcView>div{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 12px;color:#435763;font-size:12px}
+.studentProjects .mcView button{font-weight:650;color:#153e34;min-height:44px;cursor:pointer}
+.studentProjects .workLead{grid-template-columns:49% 51%}
+.studentProjects .workLead .workText{padding:clamp(22px,3vw,40px)}
+.studentProjects .workLead .workPhoto img{object-fit:cover}
+@media(max-width:850px){.studentProjects .workLead .workText{padding:20px 5% 12px}}
+.mcView:not(.rendered){padding-bottom:44px}
+.mcView small{position:absolute;inset:45% 0 auto;text-align:center}
+.mcView canvas:focus-visible{outline:2px solid #227665;outline-offset:-3px}
+.studentProjects .mcView{scroll-margin-top:100px}
+.studentProjects .mcTry button{scroll-margin-block:96px}
+@media(min-width:851px){.studentProjects .workLead .workPhoto img{object-position:50% 54%!important}}

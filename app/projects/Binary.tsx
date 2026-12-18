@@ -1,11 +1,12 @@
 'use client'
+import Viewer from './Viewer'
 import {useState} from 'react'
 
 export default function Binary({en}:{en:boolean}) {
   const [value,set]=useState(0)
   return <div className="bitDemo">
     <p>{en?'Tap a digit to flip it. Can you make 5?':'숫자판을 눌러 5를 만들어 보세요.'}</p>
-    <div className="bitRow">
+    <Viewer kind="binary" en={en} value={value}/><div className="bitRow">
       {[8,4,2,1].map(weight=><button key={weight} type="button" aria-pressed={!!(value&weight)}
         aria-label={en?'Toggle weight '+weight:weight+'의 자리 바꾸기'} onClick={()=>set(v=>v^weight)}>
         <span>{value&weight?1:0}</span>{weight}
