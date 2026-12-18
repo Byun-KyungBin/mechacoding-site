@@ -39,3 +39,32 @@
  .studentProjects .grid img{aspect-ratio:1.18}
  .studentProjects footer{padding-bottom:38px}
 }
+.studentProjects .robotArchive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 28px}
+.studentProjects .workLead{grid-column:1/-1;display:grid;grid-template-columns:46% 54%;background:#f5f4f0;border-radius:18px;overflow:hidden}
+.studentProjects .workLead .workText{padding:clamp(24px,4vw,54px);align-self:center}
+.studentProjects .workPhoto{display:block;position:relative;overflow:hidden}
+.studentProjects .workPhoto img{position:absolute;inset:0;height:100%}
+.studentProjects .workPhoto span{position:absolute;bottom:16px;left:16px;color:white;background:#111d;padding:10px 15px;font-size:13px;border-radius:30px}
+.studentProjects .workPhoto:hover span{background:#893329}
+.studentProjects .workLead .workPhoto{min-height:500px}
+.studentProjects .robotArchive figure{display:block;background:transparent;border-radius:0}
+.studentProjects .robotArchive figure div,.studentProjects .workItem .workPhoto{min-height:0;aspect-ratio:1.2;border-radius:14px;overflow:hidden;margin-bottom:18px}
+.studentProjects .robotArchive figcaption{padding:0}
+.studentProjects .robotArchive figure h2,.studentProjects .workItem h2{font-size:clamp(21px,2.4vw,28px);margin:12px 0 8px}
+.studentProjects .bitDemo{margin-top:24px}
+.studentProjects .bitDemo p{font-weight:700;color:#171c1a}
+.studentProjects .bitRow,.studentProjects .bitNote{display:flex;align-items:center;gap:8px;margin-top:12px}
+.studentProjects .bitRow button{flex:1;max-width:64px;font:600 13px Arial;color:#555}
+.studentProjects .bitDemo button{cursor:pointer}
+.studentProjects .bitRow span{display:block;border-radius:8px;background:white;border:1px solid #d5d5d2;color:#252e30;font:600 25px/48px Arial;margin-bottom:5px}
+.studentProjects .bitRow [aria-pressed=true] span{background:#143d33;color:white}
+.studentProjects .bitRow output{font:bold 24px Arial;min-width:54px;white-space:nowrap;margin-bottom:20px}
+.studentProjects .bitNote{justify-content:space-between;font-size:13px;color:#185749}
+.studentProjects .bitNote button{text-decoration:underline;white-space:nowrap;padding:6px 0}
+@media(max-width:850px){
+.studentProjects .robotArchive{grid-template-columns:1fr;gap:30px}
+.studentProjects .workLead{display:block}
+.studentProjects .workLead .workPhoto{aspect-ratio:1.12;min-height:0}
+.studentProjects .workLead .workText{padding:22px 5% 12px}
+.studentProjects .bitRow{gap:5px}
+}
