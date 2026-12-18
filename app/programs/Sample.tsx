@@ -5,6 +5,15 @@ import {useState} from 'react'
 import styles from './Sample.module.css'
 
 export default function Sample({num,en}:{num:number,en:boolean}) {
+  const [open,show]=useState(false)
+  return <div className={styles.preview}>
+    <button type="button" className={styles.launch} aria-expanded={open} aria-controls={'lesson-'+num} onClick={()=>show(!open)}>
+      {open?(en?'Close lesson':'수업 체험 닫기'):(en?'Start interactive lesson':'수업 예시 실행')} <span aria-hidden="true">{open?'−':'▶'}</span>
+    </button>
+    <div id={'lesson-'+num}>{open&&<Lesson num={num} en={en}/>}</div>
+  </div>
+}
+function Lesson({num,en}:{num:number,en:boolean}){
   const [choice,set] = useState(num===1?-1:0)
   const [run,repeat] = useState(0)
   const t = (k:string,e:string)=>en?e:k

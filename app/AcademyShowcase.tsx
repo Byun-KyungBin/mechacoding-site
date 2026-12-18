@@ -13,54 +13,6 @@ const courses=[
 ['Software & AI','Grades 5–12','/images/studio/binary.jpg',50,'AI가 제안한 코드를 실행하기 전, 입력에 따른 결과를 먼저 예상합니다.','Predict the result before running code suggested by AI.'],
 ['Maker & Innovation','Grades 5–12','/images/studio/mobile.jpg',36,'막대가 서로 다른 시점에 움직이도록 회전 구조를 설계합니다.','Design a mechanism that moves each arm at a different time.'],
 ['Future Ready','Grades 7–12','/images/studio/present.jpg',48,'설계와 실험 기록을 정리하고 선택의 근거를 발표합니다.','Present a design decision using evidence from your tests.']] as const
-function Player({en}:Props){
-  const ref=useRef<HTMLVideoElement>(null)
-  const [chapter,setChapter]=useState(0)
-  const starts=[0,3.4,6.7,9.7]
-  const labels=en?['Robot lift','Edge detection','Kinetic sculpture','Ball transfer']:['로봇 리프트','책상 끝 감지 자동차','브릭 모빌','공 이송 로봇']
-  const wanted=useRef(true)
-  const [paused,setPaused]=useState(true)
-  useEffect(()=>{
-    const v=ref.current!
-    wanted.current=!matchMedia('(prefers-reduced-motion: reduce)').matches
-    let visible=false
-    const sync=()=>{
-      if(visible && wanted.current && !document.hidden) v.play().catch(()=>setPaused(v.paused))
-      else v.pause()
-    }
-    const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()})
-    observer.observe(v)
-    document.addEventListener('visibilitychange',sync)
-    return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);v.pause()}
-  },[])
-  return <>
-    <video ref={ref} muted loop playsInline poster="/images/studio/poster.jpg" preload="none"
-      aria-label={en?'Student robots in action':'학생 작품 작동 영상'}
-      onPlay={()=>setPaused(false)} onPause={()=>setPaused(true)}
-      onTimeUpdate={({currentTarget:v})=>setChapter(starts.filter(t=>t<=v.currentTime).length-1)}>
-      <source media="(max-width: 760px)" src="/images/studio/640.mp4" type="video/mp4"/>
-      <source src="/images/studio/840.mp4" type="video/mp4"/>
-    </video>
-    <div className="filmNotes">
-      <span key={chapter}><b>0{chapter+1}</b>　{labels[chapter]}</span>
-      <div className="filmChapters">{labels.map((label,j)=>
-        <button key={label} aria-pressed={j===chapter} aria-label={label} onClick={()=>{
-          const video=ref.current!
-          video.currentTime=starts[j]+.32
-          setChapter(j)
-        }}/>)}</div>
-    </div>
-    <div className="play">
-      <button aria-label={paused?(en?'Play':'재생'):(en?'Pause':'일시 정지')} onClick={()=>{
-        const v=ref.current!
-        wanted.current=v.paused
-        if(v.paused)v.play().catch(()=>setPaused(true))
-        else v.pause()
-      }}>{paused?'▶':'Ⅱ'}</button>
-    </div>
-  </>
-}
-
 function Highlight({photo,clip,alt,en,position,story=false}:{photo:string,clip:string,alt:string,en:boolean,position:number,story?:boolean}){
   const ref=useRef<HTMLVideoElement>(null)
   const [paused,setPaused]=useState(true)
@@ -94,33 +46,15 @@ function Highlight({photo,clip,alt,en,position,story=false}:{photo:string,clip:s
 function note(i:number,en:boolean){
   return i===3?(en?'Competition archive':'대회 자료 사진'):i===4?(en?'Binary display project':'이진수 회전판 작품'):''
 }
-export function CourseImage({num,en}:Props & {num:number}){
+export function CourseImage({num,en,manual=false}:Props & {num:number,manual?:boolean}){
   const c=courses[num-1]
   const clip=['','edge','relay','','binary','mobile','present'][num-1]
+  if(clip && manual)return <ExampleFilm clip={'/images/'+(clip==='present'?'studio':'projects')+'/'+clip+'.mp4'} photo={c[2]} alt={c[0]} en={en}/>
   if(clip)return <Highlight key={clip} photo={c[2]} clip={'/images/'+(clip==='present'?'studio':'projects')+'/'+clip+'.mp4'} alt={note(num-1,en)||c[0]} en={en} position={c[3]}/>
   return <img src={c[2]} loading="lazy" decoding="async" className="w-full h-full object-cover lg:absolute lg:inset-0" style={{objectPosition:'50% '+c[3]+'%'}} alt={note(num-1,en)||c[0]}/>
 }
 export function PhotoNote({en}:Props){
   return <>{en?'Photos from our academy illustrate the programs. V5 shows a competition scene and Software & AI features a student’s binary display.':'메카코딩 수업과 작품, 대회에서 촬영한 사진입니다. V5는 대회 현장, 소프트웨어·AI는 학생이 만든 이진수 회전판으로 소개합니다.'}</>
-}
-
-export default function AcademyShowcase({en}:Props){
-  const url=en?'/en/contact':'/contact'
-  return <div className="mcStudio">
-    <section className="hero edition" id="home">
-      <div className="words">
-        <div className="eyebrow">Robotics &amp; Coding Academy</div>
-        <h1>{en?<>Built by students.<br/><em>In their own code.</em></>:<>직접 설계한 로봇을<br/><em>내 코드로 움직입니다.</em></>}</h1>
-        <p>{en?<>Our director and coaches guide students from their first build to competition robotics.</>:<>첫 조립부터 대회 로봇의 설계와 제어까지,<br/>원장과 전담 코치가 함께 지도합니다.</>}</p>
-        <div className="editionMeta">{en?'Pre-K – Grade 12':'5세 – 고등학생'}<i/>{en?'Gwanggyo · Homaesil':'수원 광교 · 호매실'}</div>
-        <div className="actions">
-          <a className="cta" href="#programs">{en?'Find a program':'학년별 과정 찾기'} <span>↓</span></a>
-          <a href={url}>{en?'Contact us':'상담 문의'} <span>↗</span></a>
-        </div>
-      </div>
-      <div className="film"><div className="filmTag">Student work</div><Player en={en}/></div>
-    </section>
-  </div>
 }
 
 export function CourseBrowser({en}:Props){
@@ -160,5 +94,34 @@ export function ClassStory({en}:Props){
 </div></section>
 
 
+  </div>
+}
+
+function ExampleFilm({clip,photo,alt,en}:Props & {clip:string,photo:string,alt:string}){
+  const ref=useRef<HTMLVideoElement>(null)
+  const [playing,setPlaying]=useState(false)
+  const [failed,setFailed]=useState(false)
+  useEffect(()=>{
+    const v=ref.current!
+    const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)v.pause()})
+    observer.observe(v)
+    const hide=()=>{if(document.hidden)v.pause()}
+    document.addEventListener('visibilitychange',hide)
+    return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',hide)}
+  },[])
+  const label=playing?(en?'Pause':'일시 정지'):(en?'Play video':'예시 영상 재생')
+  return <div className="mcHighlight exampleFilm">
+    <img src={photo} loading="lazy" alt=""/>
+    <video ref={ref} muted playsInline preload="none" poster={photo} aria-label={alt}
+      onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)}
+      onError={()=>setFailed(true)}/>
+    <button type="button" aria-label={label+' · '+alt} data-playing={playing} onClick={()=>{
+      const v=ref.current!
+      if(!v.paused){v.pause();return}
+      document.querySelectorAll<HTMLVideoElement>('.exampleFilm video').forEach(other=>{if(other!==v)other.pause()})
+      if(!v.src||failed)v.src=clip
+      setFailed(false)
+      v.play().catch(err=>{if(err.name!=='AbortError')setFailed(true)})
+    }}><span>{playing?'Ⅱ':'▶'}　{failed?(en?'Retry':'다시 시도'):label}</span></button>
   </div>
 }

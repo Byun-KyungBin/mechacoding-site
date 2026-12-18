@@ -1,19 +1,121 @@
 'use client'
 import SelectionMark from '../app/SelectionMark';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {VisitSteps,parentQuestions} from '../app/ParentGuide'
 import ProgramFinder from '../app/ProgramFinder'
 import HomeSections from '../app/HomeSections'
 import Link from 'next/link';
 
-import AcademyShowcase,{CourseBrowser,GuideTitle,ClassStory} from '../app/AcademyShowcase'
+import {CourseBrowser,GuideTitle,ClassStory} from '../app/AcademyShowcase'
 
-export default function HomePage(){
-  const [grade,setGrade]=useState(0)
+const slides = [
+  {
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-robotics-lab.webp')",
+    label: 'Robotics · Software · AI',
+    title: '생각을 현실로 만드는 힘',
+    desc: '학생이 직접 만들고, 실험하고, 문제를 해결하며 성장하는 프로젝트 기반 교육',
+    sub: ['5세~고3 맞춤 교육', 'VEX Robotics · Python · Arduino · AI', '체험수업 및 레벨진단 운영'],
+  },
+  {
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-debugging.webp')",
+    label: 'Project Based Learning',
+    title: '설계부터 결과까지',
+    desc: '학생이 문제를 정의하고, 기술로 해결하며, 결과를 설명하는 힘을 기릅니다',
+    sub: [],
+  },
+  {
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-competition.webp')",
+    label: 'VEX Robotics Competition',
+    title: '세계로 뻗어나가는\n로봇 경쟁력',
+    desc: 'VEX World Championship 진출을 향한 체계적인 트레이닝',
+    sub: [],
+  },
+  {
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-desk.webp')",
+    label: 'Software & AI',
+    title: '코드로 만드는\n미래 기술',
+    desc: 'Python, C++부터 AI 융합까지 실전 중심 소프트웨어 교육',
+    sub: [],
+  },
+  {
+    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-explaining.webp')",
+    label: 'Portfolio & Admissions',
+    title: '결과로 증명하는\n포트폴리오',
+    desc: '국제학교·해외대학 진학을 위한 차별화된 프로젝트 경험',
+    sub: [],
+  },
+];
+
+export default function HomePage() {
+  const [paused,pause]=useState(false); const [grade,setGrade] = useState(0);
+  const [current, setCurrent] = useState(0);
+  const [ready, setReady] = useState<number[]>([0]);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(slides.map((_, i) => i)), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if(paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const timer = setInterval(() => {
+      if(!document.activeElement?.closest(".slide"))setCurrent(prev => (prev + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [paused]);
+
   return (
     <>
-      <AcademyShowcase en={false}/>
+      {/* Hero Slider */}
+      <div className="relative overflow-hidden bg-black" style={{ height: 'calc(100svh - var(--site-header))', minHeight: 570 }}>
+        {slides.map((slide, i) => (
+          <div
+            aria-hidden={i!==current} key={i}
+            className={`slide ${i === current ? 'active' : ''}`}
+            style={{ backgroundImage: ready.includes(i) ? slide.bg : 'linear-gradient(180deg, #0b1116 0%, #16202a 100%)' }}
+          >
+            <div className="slide-inner">
+              <div className="slide-content slide-text-content w-full">
+                <p className="text-white/75 text-xs sm:text-sm uppercase tracking-[0.3em] mb-4 [text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">{slide.label}</p>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-5 sm:mb-6 leading-tight whitespace-pre-line break-keep [text-shadow:0_3px_30px_rgba(0,0,0,0.5)]">
+                  {slide.title}
+                </h1>
+                <p className="text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mx-auto font-light leading-relaxed px-4 break-keep [text-wrap:balance] [text-shadow:0_2px_20px_rgba(0,0,0,0.85)]">
+                  {slide.desc}
+                </p>
+                {slide.sub.length > 0 && (
+                  <div className="mt-6 sm:mt-7 flex flex-wrap justify-center gap-2 sm:gap-2.5 text-[12px] sm:text-[13px] font-medium text-white/85">
+                    {slide.sub.map((s, j) => (
+                      <span key={j} className="rounded-full border border-white/25 bg-white/10 px-3 sm:px-3.5 py-1.5 leading-none backdrop-blur-[2px] [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="slide-buttons">
+              <Link href="/contact" tabIndex={current===i?0:-1} className="hero-cta-btn hero-cta-btn--white">
+                교육 상담 및 레벨 진단
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </Link>
+            </div>
+          </div>
+        ))}
+        {/* Dots */}
+        <div className="absolute bottom-20 lg:bottom-8 z-30 left-1/2 transform -translate-x-1/2 flex items-center gap-1">
+          <button type="button" className="mcPause" aria-label={paused?"슬라이드 재생":"슬라이드 멈춤"} onClick={()=>pause(!paused)}>{paused?"▶":"Ⅱ"}</button>{slides.map((_, i) => (
+            <button
+              key={i}
+              aria-label={"Slide "+(i+1)} aria-pressed={i===current} onClick={() => {setReady(slides.map((_,k)=>k));setCurrent(i);pause(true)}}
+              className="p-2"
+            >
+              <span className={`block h-1 w-8 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/35'}`} />
+            </button>
+          ))}
+        </div>
+      </div>
 
       {/* Recommended Path */}
       <section className="gradeHub" id="programs">

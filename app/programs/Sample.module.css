@@ -43,3 +43,9 @@
 .sample .feedback[data-answer=no]{background:#fff5e7;color:#834308}
 .sample:has(.feedback[data-answer=yes]) button[aria-pressed=true]{background:#08644d}
 .sample:has(.feedback[data-answer=no]) button[aria-pressed=true]{background:#924810}
+
+.preview{margin-top:20px}
+.launch{display:flex;width:100%;border-radius:10px;padding:14px 18px;background:#172736;color:white;justify-content:space-between;align-items:center;min-height:48px;font-weight:600;cursor:pointer}
+.launch[aria-expanded=true]{background:#eef3f4;color:#172736}
+.launch span{font-size:14px}
+.launch:hover{background:#235449;color:white}

@@ -48,13 +48,13 @@ export default function ProgramsPage() {
                   <Sample num={s.num} en={false} />
                 </div>
                 <div className="h-56 sm:h-64 lg:h-auto lg:relative order-1 lg:order-2">
-                  <CourseImage num={s.num} en={false}/>
+                  <CourseImage manual num={s.num} en={false}/>
                 </div>
               </>
             ) : (
               <>
                 <div className="h-56 sm:h-64 lg:h-auto lg:relative">
-                  <CourseImage num={s.num} en={false}/>
+                  <CourseImage manual num={s.num} en={false}/>
                 </div>
                 <div className="p-6 sm:p-8 lg:p-12 flex flex-col justify-center">
                   <div className="flex items-center gap-3 mb-4">

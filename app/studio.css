@@ -165,3 +165,9 @@
  .mcStudio .hero .words{padding-bottom:22px}
  .mcStudio .hero h1{margin:10px 0}
 }
+
+.mcHighlight.exampleFilm>button{position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:0;background:linear-gradient(transparent 50%,#090f1759);display:grid;place-items:center;cursor:pointer;backdrop-filter:none}
+.mcHighlight.exampleFilm>button span{display:inline-flex;align-items:center;padding:12px 20px;min-height:46px;border-radius:30px;color:white;background:#101923dd;border:1px solid #ffffff95;font-size:14px;font-weight:600}
+.mcHighlight.exampleFilm>button[data-playing=true]{background:transparent;place-items:start end;padding:12px}
+.mcHighlight.exampleFilm>button[data-playing=true] span{font-size:12px;padding:8px 14px;min-height:38px}
+.mcHighlight.exampleFilm>button:focus-visible{outline:3px solid white;outline-offset:-4px}
