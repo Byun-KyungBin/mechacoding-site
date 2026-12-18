@@ -1,3 +1,4 @@
+import Experiment from './Experiment'
 import Binary from './Binary'
 
 const works = [
@@ -39,10 +40,11 @@ export default function Showcase({en,children}:{en:boolean,children:React.ReactN
         <div className="workText">
           <span className="tag">0{index+1}　 /　 {area}</span>
           <h2>{title[i]}</h2><p>{what[i]}</p>
-          {!index&&<Binary en={en}/>}
+          {!index?<Binary en={en}/>:<Experiment kind={photo} en={en}/>}
           <details><summary>{en?'How it could work':'구현 방법 예시'}</summary><p>{how[i]}</p></details>
         </div>
       </article>)}
   {children}</section>
 }
+
 

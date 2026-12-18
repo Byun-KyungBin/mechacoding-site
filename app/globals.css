@@ -86,3 +86,12 @@ html { scroll-behavior: smooth; }
 
 :root { --site-header: 80px; }
 @media (max-width: 767px) { :root { --site-header: 64px; } }
+.course-list .course-card{isolation:isolate;min-width:0}
+.course-list .course-overlay{background:linear-gradient(0deg,#081411ed,rgba(8,20,17,.68) 19%,transparent 54%)}
+.course-list .age-badge,.course-list .level-badge{z-index:1}
+.course-list .age-badge{background:#10201edb;right:10px;top:12px;padding-inline:8px}
+.course-list .level-badge{left:10px;top:12px}
+.course-list .course-info>p{color:#ffffffdf;letter-spacing:.045em}
+.course-list .course-card:hover .course-overlay{background:linear-gradient(0deg,#081411fa,#081411ba 43%,transparent 85%)}
+@media(hover:none){.course-list .course-overlay{background:linear-gradient(0deg,#081411fa,#081411ba 43%,transparent 81%)}}
+@media(max-width:360px){.course-list .age-badge{font-size:10px}.course-list .course-info{padding:14px}}

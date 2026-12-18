@@ -1,0 +1,85 @@
+'use client'
+import {useState,useEffect} from 'react'
+
+export default function Experiment({kind,en}:{kind:string,en:boolean}){
+ const t=(k:string,e:string)=>en?e:k
+ const fan=kind==='fan'
+ const [step,setStep]=useState(-1)
+ const [run,replay]=useState(0)
+ const [p,progress]=useState(0)
+ useEffect(()=>{
+   if(!run||fan)return
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches){progress(1);return}
+   let id=0,start=performance.now()
+   function tick(now:number){
+     const f=Math.min(1,Math.max(0,(now-start)/1450))
+     progress(f)
+     if(f<1)id=requestAnimationFrame(tick)
+   }
+   id=requestAnimationFrame(tick)
+   return ()=>cancelAnimationFrame(id)
+ },[run,fan])
+ const n=Math.max(0,step)
+
+ const orange='#d66625',green='#147665',ink='#203546'
+ let scene,question,options:string[]=[],result
+ if(kind==='edge'){
+   question=t('센서를 앞바퀴보다 얼마나 앞에 달까요?','How far ahead of the front wheel?')
+   options=['1 cm','3 cm','5 cm']
+   const offset=step<0?30:10+20*n
+   const car=88+(197-offset)*p
+   const end=n===0?t('바퀴가 끝을 넘었어요.','The wheel passed the edge.'):n===1?t('끝에 딱 걸렸어요.','Stopped right at the edge.'):t('성공! 2cm 여유가 있어요.','Success! 2 cm to spare.')
+   result=end+t(' 감지 후에도 3cm 더 굴러가요.',' The car rolls 3 cm after detection.')
+   scene=<><path d="M0 95H255V129" fill="none" stroke={ink} strokeWidth="5"/>
+   <g transform={'translate('+car+' 80)'}>
+   <rect x="-78" y="-29" width="86" height="29" rx="6" fill={ink}/>
+   <path d={'M0 -18H'+offset} stroke={ink} strokeWidth="6"/>
+   {[-60,0].map(i=><circle key={i} cx={i} r="14" fill={ink} stroke="white" strokeWidth="2"/>)}
+   <rect x={offset-6} y="-26" width="12" height="17" rx="3" fill={orange}/>
+   <path d={'M'+offset+' -7v'+(car+offset>=255?57:22)} stroke={orange} strokeWidth="3" strokeDasharray="4 3"/></g></>
+ }else if(kind==='relay'){
+   question=t('지름 10cm 공을 받으려면 입구 폭은?','Choose an opening for a 10 cm ball.')
+   options=['8 cm','12 cm','16 cm']
+   const half=step<0?24:16+n*8
+   const cx=step<0?40:n===0?40+96*Math.min(1,p*2):40+185*p
+   result=n===0?t('공이 걸렸어요. 입구가 공보다 좁아요.','Blocked. The ball is wider than the opening.'):t('수집 성공! 양쪽에 각각 ','Collected! Clearance per side is ')+(n===1?1:3)+t('cm가 남아요.',' cm.')
+   scene=<><rect x="237" y="16" width="48" height="98" rx="8" fill={ink}/>
+   {[-1,1].map(s=><g key={s}><rect x="150" y={65+s*(half+6)-6} width="110" height="12" rx="3" fill={green}/><circle cx="205" cy={65+s*46} r="9" fill={ink}/></g>)}
+   <path d="M40 65H225" stroke="#9baea8" strokeDasharray="4 4"/><circle cx={cx} cy="65" r="20" fill={orange}/></>
+ }else if(kind==='game'){
+   question=t('회전 속도를 바꿔 보세요. 한 바퀴에 몇 초가 걸릴까요?','Change the speed. How long does one lap take?')
+   options=['15 rpm','30 rpm','60 rpm']
+   const seconds=[4,2,1][n]
+   result=t('1분에 ','')+[15,30,60][n]+t('바퀴. 한 바퀴에 ',' turns per minute. One lap takes ')+seconds+t('초가 걸려요.',seconds===1?' second.':' seconds.')
+   scene=<><circle cx="160" cy="65" r="51" stroke="#99afa7" fill="none" strokeDasharray="4 4"/>
+   <g className={run?'mcRotor':''} style={{animationDuration:seconds+'s'}}><path d="M160 65h51" stroke={ink} strokeWidth="5"/><path transform="translate(211 65)" d="M0 17L-4 5L-17 -3V-7L-4 -4L-2 -14H2L4 -4L17 -7V-3L4 5Z" fill={orange}/></g><circle cx="160" cy="65" r="9" fill={green}/></>
+ }else if(fan){
+   question=t('한 번씩 눌러 바람 세기를 바꿔 보세요.','Press once to change the fan speed.')
+   const labels=en?['Off','Low','Medium','High']:['정지','1단','2단','3단']
+   options=[t('버튼 누르기','Press button')]
+   result=labels[n]+t(' · 다음에 누르면 ',' · Next press → ')+labels[(n+1)%4]
+   scene=<><circle cx="160" cy="65" r="57" stroke={ink} strokeWidth="3" fill="white"/>
+   <g className={n?'mcRotor':''} style={{animationDuration:[0,2,1,.5][n]+'s'}}>{[0,120,240].map(a=><path key={a} transform={'rotate('+a+' 160 65)'} d="M160 65Q120 19 160 15Q194 16 160 65" fill={green}/>)}</g><circle cx="160" cy="65" r="10" fill={orange}/><text x="241" y="71" fill={ink} fontSize="16">{labels[n]}</text></>
+ }else{
+   question=t('같은 각도에서 발사 속도를 골라 보세요.','Choose a launch speed at a fixed angle.')
+   options=en?['Low','Medium','High']:['느리게','중간','빠르게']
+   const distance=[138,200,254][n]
+   const height=distance*.35
+   result=[t('짧아요. 속도를 높여 보세요.','Too short. Try more speed.'),t('골인! 공이 내려오면서 링을 통과했어요.','Scored! The ball drops through the hoop.'),t('골대를 넘었어요. 속도를 줄여 보세요.','Too far. Try less speed.')][n]
+   scene=<><path d="M12 121H308M21 119L50 98" stroke={ink} strokeWidth="7"/>
+   <path d="M218 77L226 103H250L258 77Z" fill="none" stroke="#94a49f" strokeWidth="2"/>
+   <path d="M216 77H260" stroke={green} strokeWidth="5"/>
+   <path d={'M50 98q'+distance*p/2+' '+(-2*height*p)+' '+distance*p+' '+(-4*height*p*(1-p))} fill="none" stroke={orange} strokeDasharray="4 3"/>
+   <circle cx={50+distance*p} cy={98-4*height*p*(1-p)} r="9" fill={orange}/></>
+ }
+ const moving=run>0&&!fan&&kind!=='game'&&p<1
+ return <div className="mcTry">
+ <strong>{question}</strong>
+ <svg viewBox="0 0 320 130" aria-hidden="true">{scene}</svg>
+ <div>{options.map((label,i)=><button key={label} type="button" aria-pressed={fan?undefined:step===i} onClick={()=>{setStep(fan?(n+1)%4:i);progress(0);replay(v=>v+1)}}>{label}</button>)}</div>
+ <aside><span role="status">{moving?t('실험 중…','Testing…'):run?result:t('원리 체험 · 버튼을 눌러 보세요.','Simulation · Try a setting.')}</span>
+ <button type="button" onClick={()=>{setStep(-1);replay(0);progress(0)}}>{t('초기화','Reset')}</button></aside>
+ </div>
+}
+
+

@@ -178,12 +178,12 @@ export default function HomePage() {
             로봇 설계의 기초부터 대회 전략, 인공지능 프로젝트까지. 대표 과정 네 가지를 소개합니다.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 course-list">
           {[
-            { img: '/images/course-discovery.webp', badge: 'bg-green-500', badgeText: '입문', age: '5~7세 · Pre-K–K', label: 'DISCOVERY', title: '로보틱스 · 코딩 입문', desc: "블록 명령의 순서를 바꾸면 로봇의 움직임이 어떻게 달라지는지 관찰합니다.", color: 'text-green-400' },
-            { img: '/images/course-foundation.webp', badge: 'bg-blue-600', badgeText: '기초', age: '초1~3 · 초4 입문 | Grades 1–4', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: "센서가 읽은 거리에 따라 로봇의 속도와 방향을 조절합니다.", color: 'text-blue-400' },
-            { img: '/images/course-vex-iq.webp', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3 · Grades 1–9', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: "역할을 나누고, 경기 전략에 맞춰 로봇의 구조와 코드를 조정합니다.", color: 'text-red-400' },
-            { img: '/images/course-software-ai.webp', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: "로봇의 동작을 논리로 설계하고, AI가 쓴 코드를 직접 확인합니다.", color: 'text-purple-400' },
+            { img: '/images/projects/build.jpg', badge: 'bg-green-500', badgeText: '입문', age: '5~7세 · Pre-K–K', label: 'DISCOVERY', title: '로보틱스 · 코딩 입문', desc: "블록 명령의 순서를 바꾸면 로봇의 움직임이 어떻게 달라지는지 관찰합니다.", color: 'text-green-400' },
+            { img: '/images/projects/edge.jpg', badge: 'bg-blue-600', badgeText: '기초', age: '초1~3 · 초4 입문 | Grades 1–4', label: 'FOUNDATION', title: '로보틱스 · 코딩 기초', desc: "센서가 읽은 거리에 따라 로봇의 속도와 방향을 조절합니다.", color: 'text-blue-400' },
+            { img: '/images/projects/relay.jpg', badge: 'bg-red-600', badgeText: '대회', age: '초1~중3 · Grades 1–9', label: 'VEX IQ COMPETITION', title: 'VEX IQ 대회반', desc: "역할을 나누고, 경기 전략에 맞춰 로봇의 구조와 코드를 조정합니다.", color: 'text-red-400' },
+            { img: '/images/hero-debugging.webp', badge: 'bg-purple-600', badgeText: '고급', age: '초5~고3 · Grades 5–12', label: 'SOFTWARE & AI', title: '소프트웨어 · AI', desc: "로봇의 동작을 논리로 설계하고, AI가 쓴 코드를 직접 확인합니다.", color: 'text-purple-400' },
           ].map((card, i) => (
             <Link key={i} href="/programs" className="course-card aspect-[3/4] block">
               <img src={card.img} loading="lazy" decoding="async" className="w-full h-full object-cover" alt={card.title} />
@@ -354,3 +354,4 @@ function FaqSection() {
     </div>
   );
 }
+

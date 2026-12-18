@@ -68,3 +68,16 @@
 .studentProjects .workLead .workText{padding:22px 5% 12px}
 .studentProjects .bitRow{gap:5px}
 }
+.studentProjects .mcTry{margin-top:20px;background:#f4f5f2;border-radius:14px;padding:18px 16px 6px;font-size:14px}
+.mcTry strong{display:block;line-height:1.55}
+.mcTry svg{width:100%;max-width:380px;margin:8px auto;display:block}
+.mcTry>div,.mcTry aside{display:flex;align-items:center;gap:6px}
+.mcTry button{min-height:46px;cursor:pointer;touch-action:manipulation}
+.mcTry>div button{flex:1;font-weight:650;background:white;border-radius:9px;border:1px solid #d2dad6;transition:background .16s,color .16s}
+.mcTry button[aria-pressed=true],.mcTry>div button:only-child{background:#143d33;color:white}
+.mcTry button:active{transform:scale(.97)}
+.mcTry aside{justify-content:space-between;min-height:60px;font-size:13px;color:#195746;line-height:1.55}
+.mcTry aside button{min-width:48px;text-decoration:underline}
+.mcRotor{transform-origin:160px 65px;animation:mcSpin linear infinite}
+@keyframes mcSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.mcRotor{animation:none}}
