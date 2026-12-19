@@ -7,7 +7,7 @@ type Props={en:boolean}
 const courses=[
 ['Discovery','5~7세','/images/studio/build.jpg',54,'조립한 로봇에 명령을 하나씩 더하며 움직임의 순서를 배웁니다.','Build a robot and test one command at a time.'],
 ['Foundation','Grades 1–4','/images/studio/car.jpg',42,'거리 센서가 읽은 값에 따라 로봇을 멈추는 조건을 정합니다.','Decide when a robot should stop using distance readings.'],
-['VEX IQ Competition','Grades 1–9','/images/studio/relay.jpg',40,'공을 안정적으로 받아낼 수 있도록 입구의 너비와 각도를 조정합니다.','Adjust the intake to collect a ball consistently.'],
+['VEX IQ Competition','Grades 1–9','/images/studio/mix-match.jpg',40,'믹스앤매치에서 핀을 쌓을 때 로봇이 멈출 위치와 팔을 올릴 높이를 조정합니다.','Tune where the robot stops and how high it lifts its arm to stack pins in Mix & Match.'],
 ['VEX V5 Competition','Grades 7–12','/images/studio/championship.jpg',50,'기어비에 따라 달라지는 속도와 힘을 비교해 경기 전략을 세웁니다.','Compare torque and speed when choosing a gear ratio for competition.'],
 ['Software & AI','Grades 5–12','/images/studio/binary.jpg',50,'AI가 제안한 코드를 실행하기 전, 입력에 따른 결과를 먼저 예상합니다.','Predict the result before running code suggested by AI.'],
 ['Maker & Innovation','Grades 5–12','/images/studio/mobile.jpg',36,'막대가 서로 다른 시점에 움직이도록 회전 구조를 설계합니다.','Design a mechanism that moves each arm at a different time.'],
@@ -50,11 +50,12 @@ function Highlight({photo,clip,alt,en,position,story=false}:{photo:string,clip:s
   </div>
 }
 function note(i:number,en:boolean){
+  if(i===2)return en?'VEX IQ Mix & Match · Robot stacking pins':'VEX IQ 믹스앤매치 · 로봇이 핀을 쌓는 모습'
   return i===3?(en?'Competition archive':'대회 자료 사진'):i===4?(en?'Binary display project':'이진수 회전판 작품'):''
 }
 export function CourseImage({num,en}:Props & {num:number}){
   const c=courses[num-1]
-  const clip=['','edge','relay','','binary','mobile','present'][num-1]
+  const clip=['','edge','mix-match','','binary','mobile','present'][num-1]
   if(clip)return <Highlight key={clip} photo={c[2]} clip={'/images/'+(clip==='present'?'studio':'projects')+'/'+clip+'.mp4'} alt={note(num-1,en)||c[0]} en={en} position={c[3]}/>
   return <img src={c[2]} loading="lazy" decoding="async" className="w-full h-full object-cover lg:absolute lg:inset-0" style={{objectPosition:'50% '+c[3]+'%'}} alt={note(num-1,en)||c[0]}/>
 }
