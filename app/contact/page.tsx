@@ -113,7 +113,7 @@ export default function ContactPage() {
       <section className="mt-20 border-t border-black/10 pt-14 lg:mt-28">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.5fr] lg:gap-20">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.32em] text-black/25">Counseling</p>
+            <p className="text-[11px] uppercase tracking-[0.32em] text-black/25">Consultation</p>
             <h2 className="contact-guide-title mt-4 text-[26px] font-semibold leading-[1.25] tracking-[-0.015em] break-keep sm:text-[30px]">
               5세부터 고등학생까지,<br className="hidden sm:block" /> 경험에 맞춘 첫 상담
             </h2>

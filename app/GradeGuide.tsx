@@ -14,7 +14,7 @@ const filters: Band[] = [
 ]
 const programs: Band[] = [
   early,
-  ['초1~3 · 초4 입문','KR Primary 1–3 + 4 beginners','G1–4','Y2–5'],
+  ['초1~3 · 초4 입문','KR Primary 1–3, plus beginners in Primary 4','G1–4','Y2–5'],
   ['초1~중3','KR Primary 1–Middle 3','G1–9','Y2–10'],
   secondary, senior, senior, secondary
 ]
@@ -39,7 +39,7 @@ export function GradeGuide({en}:{en:boolean}) {
     <span>{en ? 'G · US Grade' : 'G · 미국식 Grade'}</span>
     <span>{en ? 'Y · Year (England)' : 'Y · 영국식 Year'}</span>
     <p>{en
-      ? 'Use your current school grade. These comparisons are approximate. School calendars and entry cutoffs vary by country and school, especially in the early years.'
+      ? 'Use your child’s current grade or year group as a guide. School calendars and entry cutoffs vary, so the ranges may not match exactly, especially in the early years.'
       : '현재 학교의 학년으로 찾아보세요. 학제별 표기는 참고용입니다. 국가와 학교마다 학기 시작일과 입학 기준일이 달라 특히 유아 단계는 차이가 날 수 있습니다.'}</p>
   </aside>
 }

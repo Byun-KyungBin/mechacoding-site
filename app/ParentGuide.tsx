@@ -1,8 +1,8 @@
 export function VisitSteps({en,contact=false}:{en:boolean,contact?:boolean}){
   const steps=en?[
-    ['Book a consultation','Call or message your preferred campus on Naver TalkTalk. Tell us your child’s current grade or year group, interests and previous experience.'],
+    ['Book a consultation','Call your preferred campus or send a message via Naver Talk. Tell us your child’s current grade or year group, interests and previous experience.'],
     ['One-hour assessment','We watch how your child approaches a task, notices an issue and tries a different solution.'],
-    ['Trial class','Your child takes part in one project lesson in a regular classroom setting.'],
+    ['Trial class','Your child joins a regular class for one project-based lesson.'],
     ['Program recommendation','We use observations from both sessions to suggest a starting program, a first project and a schedule.']
   ]:[
     ['상담 예약','원하는 캠퍼스에 전화나 네이버 톡톡으로 학생이 재학 중인 학년(한국 학년, Grade 또는 Year)과 관심 분야, 수업 경험을 알려 주세요.'],
@@ -27,13 +27,13 @@ export function VisitSteps({en,contact=false}:{en:boolean,contact?:boolean}){
 
 export function parentQuestions(en:boolean){
  const rows=en?[
-  ['What is the youngest age you teach?','Children can start at age five. They assemble a robot, put commands in order and watch how the robot responds.'],
+  ['How old does my child need to be to start?','Children can start at age five. They assemble a robot, put commands in order and watch how the robot responds.'],
   ['Can my child start without typing or coding experience?','Yes. Beginners can arrange blocks to move a robot and check what happens. We consider previous experience during the assessment.'],
   ['Is Grade 4 (Year 5) or later too late to start?','No. A Grade 4 beginner can start with Foundation. From Grade 5 (Year 6), a student might explore coding in Software & AI or build a sensor device in Maker & Innovation.'],
   ['What happens when a student gets stuck?','If the robot overshoots a stop, the coach might ask what the sensor read. The student changes one setting, tests again and explains what changed.'],
   ['How can I tell what my child learned?','Ask your child to show what failed, what they changed and how they checked it. During your consultation, ask which project records you can review for that class.'],
   ['Does my child have to compete?','No. Students can focus on projects. For a competition team, we review experience, event eligibility, team availability and practice commitments together.'],
-  ['How should international school families choose a grade?','Use the current Grade or Year at your child’s school. If a new school year is approaching, mention when your child will move up. If your child needs lessons in English, ask the campus to confirm availability for the program and time you want.'],
+  ['Which grade or year group should I select for my child?','Select the grade or year group your child is in now. If they’re about to move up, let us know when. If your child needs instruction in English, ask the campus whether it’s available for your preferred program and time.'],
   ['What is the difference between the assessment and the trial?','The one-hour assessment looks at how your child solves problems. The trial is one project lesson. We use both to discuss a first project and schedule.'],
   ['How often do classes meet and how large are they?','General programs meet once or twice a week. Competition schedules vary by season. Check the class size, lesson length and available times with your preferred campus.'],
   ['What if we need to miss a class?','Contact the campus with the class name and date. Ask about notice requirements and make-up options for that class.'],
