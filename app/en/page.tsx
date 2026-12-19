@@ -1,7 +1,7 @@
 import English from '../../generated-en/page'
 export const metadata = {
   "title": "MechaCoding Academy | Robotics, Coding and AI in Suwon",
-  "description": "Explore project-based robotics, software and AI classes for Pre-K through Grade 12 at our Gwanggyo and Homaesil campuses.",
+  "description": "Explore project-based robotics, software and AI classes for students from age 5 through Grade 12 at our Gwanggyo and Homaesil campuses.",
   "keywords": [
     "MechaCoding",
     "Suwon",
@@ -17,7 +17,7 @@ export const metadata = {
   },
   "openGraph": {
     "title": "MechaCoding Academy | Robotics, Coding and AI in Suwon",
-    "description": "Explore project-based robotics, software and AI classes for Pre-K through Grade 12 at our Gwanggyo and Homaesil campuses.",
+    "description": "Explore project-based robotics, software and AI classes for students from age 5 through Grade 12 at our Gwanggyo and Homaesil campuses.",
     "url": "https://www.mechacoding.kr/en",
     "locale": "en_US",
     "images": [
@@ -27,7 +27,7 @@ export const metadata = {
   "twitter": {
     "card": "summary_large_image",
     "title": "MechaCoding Academy | Robotics, Coding and AI in Suwon",
-    "description": "Explore project-based robotics, software and AI classes for Pre-K through Grade 12 at our Gwanggyo and Homaesil campuses.",
+    "description": "Explore project-based robotics, software and AI classes for students from age 5 through Grade 12 at our Gwanggyo and Homaesil campuses.",
     "images": [
       "https://www.mechacoding.kr/images/og-image.png"
     ]

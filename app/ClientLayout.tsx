@@ -171,7 +171,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             </p>
 
             <p className="text-gray-400 text-sm text-center">
-              {en?"Pre-K–Grade 12 · VEX Robotics, AI and Python projects":"Pre-K–Grade 12 · VEX Robotics · AI · Python 프로젝트 교육"}
+              {en?"Age 5 through Grade 12 · VEX Robotics, AI and Python projects":"5세~고3 · VEX Robotics · AI · Python 프로젝트 교육"}
             </p>
 
           </div>

@@ -5,7 +5,7 @@ import './edition.css'
 
 type Props={en:boolean}
 const courses=[
-['Discovery','Pre-K – K','/images/studio/build.jpg',54,'조립한 로봇에 명령을 하나씩 더하며 움직임의 순서를 배웁니다.','Build a robot and test one command at a time.'],
+['Discovery','5~7세','/images/studio/build.jpg',54,'조립한 로봇에 명령을 하나씩 더하며 움직임의 순서를 배웁니다.','Build a robot and test one command at a time.'],
 ['Foundation','Grades 1–4','/images/studio/car.jpg',42,'거리 센서가 읽은 값에 따라 로봇을 멈추는 조건을 정합니다.','Decide when a robot should stop using distance readings.'],
 ['VEX IQ Competition','Grades 1–9','/images/studio/relay.jpg',40,'공을 안정적으로 받아낼 수 있도록 입구의 너비와 각도를 조정합니다.','Adjust the intake to collect a ball consistently.'],
 ['VEX V5 Competition','Grades 7–12','/images/studio/championship.jpg',50,'기어비에 따라 달라지는 속도와 힘을 비교해 경기 전략을 세웁니다.','Compare torque and speed when choosing a gear ratio for competition.'],

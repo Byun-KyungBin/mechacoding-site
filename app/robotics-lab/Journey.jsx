@@ -103,7 +103,7 @@ function Play({id,save,done}){
  const [session,restart]=state(0),[k,step]=state(Math.min(2,done)),[success,finish]=state(false)
  function win(){finish(true);save(k+1)}
  const Game=[0,1,4,5,7,11,16,20].includes(id)?Board:[2,3,14].includes(id)?Sort:Bench
- return <><div className="jrow"><a href={'#age-'+Math.floor(id/4)}>← 과목 목록</a><small>{ages[Math.floor(id/4)]} · {grades[Math.floor(id/4)]}　 /　{done}단계 완료</small></div>
+ return <><div className="jrow"><a href={'#age-'+Math.floor(id/4)}>← 과목 목록</a><small>{[ages[Math.floor(id/4)], grades[Math.floor(id/4)]].filter(Boolean).join(' · ')}　 /　{done}단계 완료</small></div>
  {id===8?<Drive save={save}/>:<>
  <h1>{courses[id][0]}</h1><p>{courses[id][1]}</p>
  <div className="jrow progress">{['원리 익히기','적용하기','도전하기'].map((n,i)=><button key={i} disabled={i>done} className={k===i?'active':''} onClick={()=>{step(i);finish(false)}}>{i<done?'✓ ':i+1+'. '}{n}</button>)}</div>
@@ -130,7 +130,7 @@ export default function Journey(){
  return <><nav className="jswitch"><a href={'#age-'+age} className={!eng?'sel':''}>연령별 미션</a><a href="#stop" className={eng?'sel':''}>공학 실험실</a></nav>
  {eng?<Lab/>:<section className="journey">{id>=0?<Play key={id} id={id} save={save} done={scores[id]||0}/>:<>
  <div className="hero"><div><small>ROBOTICS LAB　 /　 LEARNING JOURNEY</small><h1>학년별 로보틱스 탐구</h1><p>학년을 선택하고 첫 설계를 시험하세요. 결과를 보고 조건을 바꾸면 다음 단계가 열립니다.</p></div><svg viewBox="0 0 240 130" width="230" aria-hidden="true"><path d="M5 99H100V35H206" fill="none" stroke="#79f4cd" strokeDasharray="6 6" strokeWidth="3"/><Robot x={58} y={99}/><text x="182" y="49" fontSize="40" fill="#ffbf46">★</text></svg></div>
- <nav className="ages">{ages.map((a,i)=><a key={a} aria-current={age===i?'true':undefined} className={age===i?'active':''} href={'#age-'+i}>{a}<span style={{display:"block",fontSize:12,fontWeight:500,marginTop:3}}>{grades[i]}</span></a>)}</nav>
+ <nav className="ages">{ages.map((a,i)=><a key={a} aria-current={age===i?'true':undefined} className={age===i?'active':''} href={'#age-'+i}>{a}{grades[i] && <span style={{display:"block",fontSize:12,fontWeight:500,marginTop:3}}>{grades[i]}</span>}</a>)}</nav>
  <div className="jrow"><h2>{ages[age]} 학습 목표</h2><small>{[0,1,2,3].reduce((sum,i)=>sum+(scores[age*4+i]||0),0)} / 12 완료</small></div>
  <p>{goals[age]}</p>
  <div className="labProgress"><span style={{width:([0,1,2,3].reduce((sum,i)=>sum+(scores[age*4+i]||0),0)/12*100)+"%"}}/></div><div className="cards">{courses.slice(age*4,age*4+4).map(([title,desc],j)=>{

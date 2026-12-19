@@ -1,6 +1,6 @@
 // Comparison bands only. The program filter and recommendation rules remain independent.
 type Band = readonly [string, string, string, string]
-const early: Band = ['5~7세', 'Ages 5–7', 'Pre-K–K', 'Early Years / Y1']
+const early: Band = ['5~7세', 'Ages 5–7', '', '']
 const middle: Band = ['중1~3', 'KR Middle 1–3', 'G7–9', 'Y8–10']
 const upper: Band = ['고1~3', 'KR High 1–3', 'G10–12', 'Y11–13']
 const secondary: Band = ['중1~고3', 'KR Middle 1–High 3', 'G7–12', 'Y8–13']
@@ -39,7 +39,7 @@ export function GradeGuide({en}:{en:boolean}) {
     <span>{en ? 'G · US Grade' : 'G · 미국식 Grade'}</span>
     <span>{en ? 'Y · Year (England)' : 'Y · 영국식 Year'}</span>
     <p>{en
-      ? 'Use your child’s current grade or year group as a guide. School calendars and entry cutoffs vary, so the ranges may not match exactly, especially in the early years.'
-      : '현재 학교의 학년으로 찾아보세요. 학제별 표기는 참고용입니다. 국가와 학교마다 학기 시작일과 입학 기준일이 달라 특히 유아 단계는 차이가 날 수 있습니다.'}</p>
+      ? 'For ages 5–7, choose by age. For older students, use the current grade or year group. The comparisons are approximate because school calendars and entry cutoffs vary.'
+      : '5~7세 그룹은 나이로, 초등 이상은 현재 학년으로 찾아보세요. 국가와 학교에 따라 학기 시작일과 입학 기준이 달라 G·Y 표기는 참고용입니다.'}</p>
   </aside>
 }
