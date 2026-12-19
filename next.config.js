@@ -2,9 +2,20 @@
 const nextConfig = {
   reactStrictMode: true,
   async redirects() {
-    return ['', '/en'].map(prefix => ({
-      source: prefix + '/robotics-lab', destination: prefix + '/programs/lab', permanent: true
-    }))
+    return [
+      {
+        source: '/',
+        missing: [
+          { type: 'query', key: 'lang', value: 'ko' },
+          { type: 'cookie', key: 'mc_lang', value: 'ko' },
+        ],
+        destination: '/en',
+        permanent: false,
+      },
+      ...['', '/en'].map(prefix => ({
+        source: prefix + '/robotics-lab', destination: prefix + '/programs/lab', permanent: true
+      })),
+    ]
   },
   typescript: {
     ignoreBuildErrors: true,

@@ -10,7 +10,7 @@ export default function Projects({en=false}:{en?:boolean}) {
 </div>
 <Showcase en={en}><figure>
 <div>
-<img src="/images/projects/build.jpg" alt={t("작업대에서 부품을 조립하는 학생", "Student assembling a robot at a workbench")} />
+<img loading="lazy" src="/images/projects/build.jpg" alt={t("작업대에서 부품을 조립하는 학생", "Student assembling a robot at a workbench")} />
 </div>
 <figcaption>
 <span className="tag">07　 /　 BUILD</span>
@@ -28,13 +28,13 @@ export default function Projects({en=false}:{en?:boolean}) {
 </div>
 <div className="grid">
 <article>
-<img src="/images/projects/team.jpg" alt={t("로봇과 함께한 학생들", "MechaCoding students around the competition field")} />
+<img loading="lazy" src="/images/projects/team.jpg" alt={t("로봇과 함께한 학생들", "MechaCoding students around the competition field")} />
 <span className="tag">08　 /　 TEAMWORK</span>
 <h2>{t("로봇은 왜 5cm 더 갔을까?", "Why did the robot overshoot by 5 cm?")}</h2>
 <p>{t("바퀴가 미끄러졌을까요? 정지 명령이 늦었을까요? 팀원들이 주행 기록과 코드를 함께 보며 다음 실험을 설계합니다.", "Did the wheels slip, or did the stop command come too late? The team compares the run log with the code to plan the next test.")}</p>
 </article>
 <article>
-<img src="/images/projects/championship.jpg" alt={t("국내 로봇 대회 현장", "Students at the South Korea National Championship")} />
+<img loading="lazy" src="/images/projects/championship.jpg" alt={t("국내 로봇 대회 현장", "Students at the South Korea National Championship")} />
 <span className="tag">09　 /　 COMPETITION</span>
 <h2>{t("2026 VEX IQ 한국 내셔널 챔피언십", "2026 VEX IQ South Korea National Championship")}</h2>
 <p>{t("한 팀의 로봇으로 실력을 겨루는 로봇 스킬과 두 팀이 힘을 합치는 팀워크 경기. 같은 로봇이라도 경기에 따라 전략이 달라집니다.", "In Robot Skills, one team takes the field. In a Teamwork match, two teams score together. The same robot needs a different strategy for each challenge.")}</p>

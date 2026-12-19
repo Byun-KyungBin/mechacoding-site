@@ -27,13 +27,20 @@ function Highlight({photo,clip,alt,en,position,story=false}:{photo:string,clip:s
       }else v.pause()
     }
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting && entry.intersectionRatio>=0.15;sync()},{threshold:[0,.15]})
+    // Warm the poster shortly before the video enters the viewport.
+    const posterObserver=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return
+      v.poster=photo
+      posterObserver.disconnect()
+    },{rootMargin:'800px 0px'})
+    posterObserver.observe(v)
     observer.observe(v)
     document.addEventListener('visibilitychange',sync)
-    return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);v.pause()}
-  },[clip])
+    return ()=>{posterObserver.disconnect();observer.disconnect();document.removeEventListener('visibilitychange',sync);v.pause()}
+  },[clip,photo])
   return <div className={'mcHighlight'+(story?' mcStoryFilm':'')}>
     <img src={photo} alt={alt} loading="lazy" style={{objectPosition:'50% '+position+'%'}}/>
-    <video ref={ref} poster={photo} muted playsInline loop preload="none" aria-label={alt} onPlaying={()=>setPaused(false)} onPause={()=>setPaused(true)}/>
+    <video ref={ref} muted playsInline loop preload="none" aria-label={alt} onPlaying={()=>setPaused(false)} onPause={()=>setPaused(true)}/>
     <button type="button" aria-label={(paused?(en?'Play':'재생'):(en?'Pause':'일시 정지'))+' · '+alt} onClick={()=>{
       const v=ref.current!
       manual.current=!v.paused

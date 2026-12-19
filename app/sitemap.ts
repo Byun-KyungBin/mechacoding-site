@@ -6,13 +6,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return [
     ...pages.map((p, i) => ({
-      url: "https://www.mechacoding.kr" + p,
+      url: "https://www.mechacoding.kr" + (p || "/?lang=ko"),
       lastModified,
       changeFrequency: i === 0 ? ("weekly" as const) : ("monthly" as const),
       priority: i === 0 ? 1 : p === "/programs/lab" ? 0.9 : 0.8,
       alternates: {
         languages: {
-          ko: "https://www.mechacoding.kr" + p,
+          ko: "https://www.mechacoding.kr" + (p || "/?lang=ko"),
           en: "https://www.mechacoding.kr/en" + p,
         },
       },
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       alternates: {
         languages: {
-          ko: "https://www.mechacoding.kr" + p,
+          ko: "https://www.mechacoding.kr" + (p || "/?lang=ko"),
           en: "https://www.mechacoding.kr/en" + p,
         },
       },

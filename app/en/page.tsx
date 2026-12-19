@@ -11,7 +11,7 @@ export const metadata = {
   "alternates": {
     "canonical": "https://www.mechacoding.kr/en",
     "languages": {
-      "ko": "https://www.mechacoding.kr",
+      "ko": "https://www.mechacoding.kr/?lang=ko",
       "en": "https://www.mechacoding.kr/en"
     }
   },

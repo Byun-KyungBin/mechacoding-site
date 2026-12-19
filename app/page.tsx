@@ -53,18 +53,36 @@ export default function HomePage() {
   const [current, setCurrent] = useState(0);
   const [ready, setReady] = useState<number[]>([0]);
 
-  useEffect(() => {
-    const t = window.setTimeout(() => setReady(slides.map((_, i) => i)), 1500);
-    return () => window.clearTimeout(t);
-  }, []);
+  function prepare(index:number) {
+    setReady(prev => prev.includes(index) ? prev : [...prev,index]);
+  }
 
   useEffect(() => {
-    if(paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const timer = setInterval(() => {
-      if(!document.activeElement?.closest(".slide"))setCurrent(prev => (prev + 1) % slides.length);
-    }, 8500);
-    return () => clearInterval(timer);
-  }, [paused]);
+    if(paused) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let preload:number, advance:number;
+    const stop = () => {
+      window.clearTimeout(preload);
+      window.clearInterval(advance);
+    };
+    const sync = () => {
+      stop();
+      if(document.hidden || motion.matches) return;
+      const next = (current + 1) % slides.length;
+      preload = window.setTimeout(() => prepare(next), 1500);
+      advance = window.setInterval(() => {
+        if(!document.activeElement?.closest(".slide")) setCurrent(next);
+      }, 8500);
+    };
+    sync();
+    motion.addEventListener('change',sync);
+    document.addEventListener('visibilitychange',sync);
+    return () => {
+      stop();
+      motion.removeEventListener('change',sync);
+      document.removeEventListener('visibilitychange',sync);
+    };
+  }, [paused,current]);
 
   return (
     <>
@@ -110,7 +128,7 @@ export default function HomePage() {
           <button type="button" className="mcPause" aria-label={paused?"슬라이드 재생":"슬라이드 멈춤"} onClick={()=>pause(!paused)}>{paused?"▶":"Ⅱ"}</button>{slides.map((_, i) => (
             <button
               key={i}
-              aria-label={"슬라이드 "+(i+1)+" · "+slides[i].title} aria-pressed={i===current} onClick={() => {setReady(slides.map((_,k)=>k));setCurrent(i);pause(true)}}
+              aria-label={"슬라이드 "+(i+1)+" · "+slides[i].title} aria-pressed={i===current} onClick={() => {prepare(i);setCurrent(i);pause(true)}}
               className="p-2"
             >
               <span className={`block h-1 w-8 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/35'}`} />

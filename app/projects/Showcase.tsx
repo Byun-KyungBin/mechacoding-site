@@ -36,7 +36,7 @@ export default function Showcase({en,children}:{en:boolean,children:React.ReactN
     {works.map(({title,photo,reel,area,y,what,how},index)=>
       <article id={photo} key={photo} className={index?'workItem':'workLead'}>
         <Demo photo={photo} en={en} title={title[i]} reel={reel}>
-          <img src={'/images/projects/'+photo+'.jpg'} alt={title[i]} style={{objectPosition:'center '+y+'%'}}/>
+          <img loading={index===0?'eager':'lazy'} src={'/images/projects/'+photo+'.jpg'} alt={title[i]} style={{objectPosition:'center '+y+'%'}}/>
         </Demo>
         <div className="workText">
           <span className="tag">0{index+1}　 /　 {area}</span>

@@ -108,7 +108,8 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: siteUrl,
+    canonical: siteUrl + "/?lang=ko",
+    languages: { ko: siteUrl + "/?lang=ko", en: siteUrl + "/en" },
   },
 };
 

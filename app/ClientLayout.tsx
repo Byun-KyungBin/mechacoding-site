@@ -15,7 +15,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   const content=useRef<HTMLElement>(null)
   const en=pathname==='/en'||pathname.startsWith('/en/')
   const base=en?pathname.slice(3)||'/':pathname
-  const local=(href:string)=>en?'/en'+(href==='/'?'':href):href
+  const local=(href:string)=>en?'/en'+(href==='/'?'':href):href==='/'?'/?lang=ko':href
   const menu=useRef<HTMLDivElement>(null)
   const trigger=useRef<HTMLButtonElement>(null)
   useEffect(()=>{
@@ -45,9 +45,19 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       document.removeEventListener('keydown',onKey)
     }
   },[mobileOpen])
-  function switchLanguage(){
-    const url=(en?base:'/en'+(base==='/'?'':base))+location.search+location.hash
-    location.assign(url)
+  function switchLanguage(language:'ko'|'en'){
+    // Persist explicit choices only. A shared link must not reset a preference.
+    try {
+      document.cookie = `mc_lang=${language}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol==='https:'?'; Secure':''}`
+    } catch {}
+    if((language==='en')===en)return
+    const url=new URL(location.href)
+    url.pathname=en?base:'/en'+(base==='/'?'':base)
+    if(base==='/'){
+      if(en)url.searchParams.set('lang','ko')
+      else url.searchParams.delete('lang')
+    }
+    location.assign(url.href)
   }
   const navPage = base === '/programs/lab' ? '/programs' : base
   const navLinks = [
@@ -88,8 +98,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             ))}
           <SelectionMark value={base}/></nav>
           <div className="languageMC" role="group" aria-label={en?'Language':'언어 선택'}>
-            <button aria-label="한국어" aria-pressed={!en} onClick={()=>en&&switchLanguage()}>KR</button><i/>
-            <button aria-label="English" aria-pressed={en} onClick={()=>!en&&switchLanguage()}>EN</button>
+            <button aria-label="한국어" aria-pressed={!en} onClick={()=>switchLanguage('ko')}>KR</button><i/>
+            <button aria-label="English" aria-pressed={en} onClick={()=>switchLanguage('en')}>EN</button>
           </div>
         </div>
       </header>
