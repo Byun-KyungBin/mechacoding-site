@@ -130,12 +130,12 @@ export default function Journey(){
  return <><nav className="jswitch"><a href={'#age-'+age} className={!eng?'sel':''}>연령별 미션</a><a href="#stop" className={eng?'sel':''}>공학 실험실</a></nav>
  {eng?<Lab/>:<section className="journey">{id>=0?<Play key={id} id={id} save={save} done={scores[id]||0}/>:<>
  <div className="hero"><div><small>ROBOTICS LAB　 /　 LEARNING JOURNEY</small><h1>학년별 로보틱스 탐구</h1><p>학년을 선택하고 첫 설계를 시험하세요. 결과를 보고 조건을 바꾸면 다음 단계가 열립니다.</p></div><svg viewBox="0 0 240 130" width="230" aria-hidden="true"><path d="M5 99H100V35H206" fill="none" stroke="#79f4cd" strokeDasharray="6 6" strokeWidth="3"/><Robot x={58} y={99}/><text x="182" y="49" fontSize="40" fill="#ffbf46">★</text></svg></div>
- <nav className="ages">{ages.map((a,i)=><a key={a} className={age===i?'active':''} href={'#age-'+i}>{a}<span style={{display:"block",fontSize:12,fontWeight:500,marginTop:3}}>{grades[i]}</span></a>)}</nav>
+ <nav className="ages">{ages.map((a,i)=><a key={a} aria-current={age===i?'true':undefined} className={age===i?'active':''} href={'#age-'+i}>{a}<span style={{display:"block",fontSize:12,fontWeight:500,marginTop:3}}>{grades[i]}</span></a>)}</nav>
  <div className="jrow"><h2>{ages[age]} 학습 목표</h2><small>{[0,1,2,3].reduce((sum,i)=>sum+(scores[age*4+i]||0),0)} / 12 완료</small></div>
  <p>{goals[age]}</p>
  <div className="labProgress"><span style={{width:([0,1,2,3].reduce((sum,i)=>sum+(scores[age*4+i]||0),0)/12*100)+"%"}}/></div><div className="cards">{courses.slice(age*4,age*4+4).map(([title,desc],j)=>{
  let i=age*4+j
  return <a key={i} href={'#course-'+i}><small>0{j+1}　 /　{scores[i]||0} OF 3</small><h2>{title}</h2><p>{desc}</p><strong>{scores[i]===3?'다시 도전':scores[i]?'이어서 실험':'미션 시작'}　↗</strong></a>})}</div>
- <p>{local?'진행 기록은 이 브라우저에만 저장됩니다.':"현재 브라우저에서는 진행 기록이 저장되지 않을 수 있습니다."} 미국식 학년은 미션 난이도를 선택하기 위한 기준입니다. 실제 수업은 학생의 경험과 이해도를 함께 고려합니다.</p></>}
+ <p>{local?'진행 기록은 이 브라우저에만 저장됩니다.':"현재 브라우저에서는 진행 기록이 저장되지 않을 수 있습니다."} G(Grade)와 Y(Year)는 미션 난이도를 고르기 위한 참고 표기입니다. 학교별 학기와 입학 기준에 따라 차이가 있습니다. 실제 수업은 학생의 경험과 이해도를 함께 고려합니다.</p></>}
  <div className="jrow bottom"><a href={"/programs"+origin}>교육과정 보기　↗</a><a href="/contact">체험수업 상담　↗</a></div></section>}</>
 }

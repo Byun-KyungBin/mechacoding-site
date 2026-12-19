@@ -1,4 +1,5 @@
 'use client'
+import {GradeGuide,GradeLabel} from '../app/GradeGuide'
 import SelectionMark from '../app/SelectionMark';
 
 import { useEffect, useState } from 'react';
@@ -126,24 +127,25 @@ export default function HomePage() {
             <h2 className="text-3xl md:text-4xl font-bold">성장 단계에 맞춘{' '}<br className="md:hidden"/>교육과정</h2>
             <p className="mt-4 text-gray-600">학년을 고르면 과정별 학습 주제와 프로젝트 예시를 나란히 볼 수 있습니다.</p>
           </div>
-          <div className="mcGrades">
+          <GradeGuide en={false}/>
+          <div className="mcGrades schoolGrades" role="group" aria-label="학년 선택">
             {['전체','5~7세','초1~3','초4','초5~6','중1~3','고1~3'].map((g,i)=>
-              <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}>{g}</button>)}<SelectionMark value={grade}/>
+              <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}><GradeLabel index={i} en={false}/></button>)}<SelectionMark value={grade}/>
           </div>
           <ProgramFinder key={grade} grade={grade} en={false}/>
           <div aria-live="polite" className="mcPaths">
             {[
-              { age: '5~7세 · Pre-K–K', title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: "블록 명령의 순서에 따라 달라지는 로봇의 경로를 관찰합니다." },
-              { age: '초1~3 · 초4 입문 | Grades 1–4', title: 'Foundation', desc: '로보틱스 · 코딩 기초', groups: [2,3], example: "거리 센서의 측정값을 기준으로 로봇의 정지 조건을 설계합니다." },
-              { age: '초1~중3 · Grades 1–9', title: 'VEX IQ Competition', desc: "VEX IQ 설계와 경기 전략", groups: [2,3,4,5], example: "경기 경로별 주행 시간과 성공률을 비교해 팀의 전략을 정합니다." },
-              { age: '중1~고3 · Grades 7–12', title: 'VEX V5 Competition', desc: "VEX V5 정밀 설계와 제어", groups: [5,6], example: "기어비에 따른 회전 속도와 인양 능력의 변화를 측정합니다." },
-              { age: '초5~고3 · Grades 5–12', title: 'Software & AI', desc: '코딩 로직 · AI 프롬프트 설계', groups: [4,5,6], example: "센서 값을 바꿔 가며 AI가 만든 코드에서 잘못된 정지 조건을 찾아 고칩니다." },
-              { age: '초5~고3 · Grades 5–12', title: 'Maker & Innovation', desc: "디지털 제작과 시제품 설계", groups: [4,5,6], example: "센서와 3D 프린팅 부품을 결합해 물체를 감지하는 장치를 제작합니다." },
-              { age: '중1~고3 · Grades 7–12', title: 'Future Ready', desc: "연구 프로젝트와 포트폴리오", groups: [5,6], example: "실험 기록과 설계 도면으로 주요 설계 변경의 근거를 설명합니다." },
+              { title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: "블록 명령의 순서에 따라 달라지는 로봇의 경로를 관찰합니다." },
+              { title: 'Foundation', desc: '로보틱스 · 코딩 기초', groups: [2,3], example: "거리 센서의 측정값을 기준으로 로봇의 정지 조건을 설계합니다." },
+              { title: 'VEX IQ Competition', desc: "VEX IQ 설계와 경기 전략", groups: [2,3,4,5], example: "경기 경로별 주행 시간과 성공률을 비교해 팀의 전략을 정합니다." },
+              { title: 'VEX V5 Competition', desc: "VEX V5 정밀 설계와 제어", groups: [5,6], example: "기어비에 따른 회전 속도와 인양 능력의 변화를 측정합니다." },
+              { title: 'Software & AI', desc: '코딩 로직 · AI 프롬프트 설계', groups: [4,5,6], example: "센서 값을 바꿔 가며 AI가 만든 코드에서 잘못된 정지 조건을 찾아 고칩니다." },
+              { title: 'Maker & Innovation', desc: "디지털 제작과 시제품 설계", groups: [4,5,6], example: "센서와 3D 프린팅 부품을 결합해 물체를 감지하는 장치를 제작합니다." },
+              { title: 'Future Ready', desc: "연구 프로젝트와 포트폴리오", groups: [5,6], example: "실험 기록과 설계 도면으로 주요 설계 변경의 근거를 설명합니다." },
             ].map((item,i)=>grade && !item.groups.includes(grade) ? null : (
               <Link key={item.title} href={"/programs#stage-"+(i+1)}>
                 <span className="mcStage">0{i+1}</span>
-                <div><small>{item.age}</small><h3>{item.title}</h3></div>
+                <div><small><GradeLabel index={i} course en={false}/></small><h3>{item.title}</h3></div>
                 <div>
                   {grade===3 && item.title==='Foundation' ? (
                     <><strong>처음이라면 · 로봇 조립과 코딩 기초</strong><p>바퀴를 달아 로봇을 움직이고, 컵 앞에서 멈추도록 센서와 코드를 연결해 봅니다.</p></>

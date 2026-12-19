@@ -1,4 +1,4 @@
-export const grades=['Pre-K–K','Grades 1–2','Grades 3–4','Grades 5–6','Grades 7–9','Grades 10–12']
+export const grades=['Pre-K–K · Early Years / Y1','G1–2 · Y2–3','G3–4 · Y4–5','G5–6 · Y6–7','G7–9 · Y8–10','G10–12 · Y11–13']
 export const ages=['5~7세','초등 1~2학년','초등 3~4학년','초등 5~6학년','중학생','고등학생']
 export const goals=[
 '눈으로 본 순서를 말과 동작으로 옮깁니다. 아이가 다음 움직임을 손으로 먼저 짚어 보게 해 주세요.',

@@ -1,4 +1,5 @@
 'use client'
+import {gradeName as describeGrade} from './GradeGuide'
 import Link from 'next/link'
 import {useRef,useState} from 'react'
 
@@ -32,7 +33,7 @@ export default function ProgramFinder({grade,en}:{grade:number,en:boolean}){
   ['아이가 가장 해 보고 싶어 하는 활동은 무엇인가요?',['자동차 만들기','로봇을 집까지 움직이기','로봇이 간 거리 재기','아직 잘 모르겠어요']]
  const count=grade===1?1:4
  const current=grade===1?2:step
- const gradeName=(en?['','Pre-K–K','Grades 1–3','Grade 4','Grades 5–6','Grades 7–9','Grades 10–12']:['','5~7세','초1~3','초4','초5~6','중1~3','고1~3'])[grade]
+ const gradeName=describeGrade(grade,en)
  function move(next:number){
   go(next)
   requestAnimationFrame(()=>{
