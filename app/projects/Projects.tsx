@@ -4,9 +4,9 @@ import './projects.css'
 export default function Projects({en=false}:{en?:boolean}) {
   const t=(ko:string,eng:string)=>en?eng:ko
   return <div className="studentProjects">
-<div className="intro row">
-<h1>Projects</h1>
-<small>STUDENT WORK　 /　 COMPETITIONS</small>
+<div className="intro academyIntro">
+<p>Projects</p>
+<h1>{t("학생 작품과 로봇 대회","Student projects and competitions")}</h1>
 </div>
 <Showcase en={en}><figure>
 <div>

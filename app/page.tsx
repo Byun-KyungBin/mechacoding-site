@@ -49,7 +49,7 @@ const slides = [
 ];
 
 export default function HomePage() {
-  const [paused,pause]=useState(false); const [grade,setGrade] = useState(0);
+  const [paused,pause]=useState(false); const [grade,setGrade] = useState(-1);
   const [current, setCurrent] = useState(0);
   const [ready, setReady] = useState<number[]>([0]);
 
@@ -138,19 +138,23 @@ export default function HomePage() {
       </div>
 
       {/* Recommended Path */}
-      <div id="programs" className="bg-gray-50">
+      <div id="programs" className="pathway">
         <div className="mcGuide mx-auto px-5 py-16 lg:py-20">
-          <div className="text-center">
-            <p className="text-sm font-medium text-black/50 uppercase tracking-[0.3em] mb-3">Academic Pathways</p>
-            <h2 className="text-3xl md:text-4xl font-bold">성장 단계에 맞춘{' '}<br className="md:hidden"/>교육과정</h2>
-            <p className="mt-4 text-gray-600">학년을 고르면 과정별 학습 주제와 프로젝트 예시를 나란히 볼 수 있습니다.</p>
+          <div className="pathHead">
+            <div>
+              <p className="sectionLabel">Programs</p>
+              <h2>학년별 과정 찾기</h2>
+              <p>나이 또는 학년을 선택해 추천 과정과 프로젝트 예시를 확인하세요.</p>
+            </div>
+            <Link href="/programs">7개 과정 자세히 보기 <span aria-hidden="true">↗</span></Link>
           </div>
-          <GradeGuide en={false}/>
           <div className="mcGrades schoolGrades" role="group" aria-label="학년 선택">
             {['전체','5~7세','초1~3','초4','초5~6','중1~3','고1~3'].map((g,i)=>
-              <button type="button" key={g} aria-pressed={grade===i} onClick={()=>setGrade(i)}><GradeLabel index={i} en={false}/></button>)}<SelectionMark value={grade}/>
+              <button type="button" key={g} aria-pressed={grade===i} aria-controls="pathResults" onClick={()=>setGrade(grade===i?-1:i)}><GradeLabel index={i} en={false}/></button>)}<SelectionMark value={grade}/>
           </div>
-          <ProgramFinder key={grade} grade={grade} en={false}/>
+          <details className="gradeHelp"><summary>한국 학년 · Grade · Year 기준</summary><GradeGuide en={false}/></details>
+          <div id="pathResults" hidden={grade<0}>
+          {grade>0 && <ProgramFinder key={grade} grade={grade} en={false}/>}
           <div aria-live="polite" className="mcPaths">
             {[
               { title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: "블록 명령의 순서에 따라 달라지는 로봇의 경로를 관찰합니다." },
@@ -160,7 +164,7 @@ export default function HomePage() {
               { title: 'Software & AI', desc: '코딩 로직 · AI 프롬프트 설계', groups: [4,5,6], example: "센서 값을 바꿔 가며 AI가 만든 코드에서 잘못된 정지 조건을 찾아 고칩니다." },
               { title: 'Maker & Innovation', desc: "디지털 제작과 시제품 설계", groups: [4,5,6], example: "센서와 3D 프린팅 부품을 결합해 물체를 감지하는 장치를 제작합니다." },
               { title: 'Future Ready', desc: "연구 프로젝트와 포트폴리오", groups: [5,6], example: "실험 기록과 설계 도면으로 주요 설계 변경의 근거를 설명합니다." },
-            ].map((item,i)=>grade && !item.groups.includes(grade) ? null : (
+            ].map((item,i)=>grade>0 && !item.groups.includes(grade) ? null : (
               <Link key={item.title} href={"/programs#stage-"+(i+1)}>
                 <span className="mcStage">0{i+1}</span>
                 <div><small><GradeLabel index={i} course en={false}/></small><h3>{item.title}</h3></div>
@@ -176,6 +180,7 @@ export default function HomePage() {
             ))}
           </div>
           <p className="text-center mt-6 text-sm text-gray-600">학년은 과정을 고르기 위한 기준입니다. 학생의 경험과 목표에 따라 시작 지점은 달라질 수 있습니다.</p>
+          </div>
         </div>
       </div>
 
@@ -184,7 +189,7 @@ export default function HomePage() {
       <ClassStory en={false}/>
 
       {/* Why MechaCoding */}
-      <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
+      <div className="homeBlock homeWhy max-w-7xl mx-auto px-6 py-20 lg:py-28">
         <div className="max-w-3xl mx-auto text-center mb-16 break-keep [text-wrap:balance]">
           <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Why MechaCoding</p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 leading-tight">
@@ -217,7 +222,7 @@ export default function HomePage() {
       </div>
 
       {/* Trial Section */}
-      <div className="max-w-4xl mx-auto px-6 py-20 lg:py-28">
+      <div className="homeBlock max-w-4xl mx-auto px-6 py-20 lg:py-28">
         <div className="text-center mb-16">
           <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Trial Class</p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">체험 수업과 레벨 진단</h2>
@@ -236,7 +241,7 @@ export default function HomePage() {
 
       {/* FAQ */}
       <div className="bg-gray-50">
-        <div className="max-w-3xl mx-auto px-6 py-20 lg:py-28">
+        <div className="homeBlock max-w-3xl mx-auto px-6 py-20 lg:py-28">
           <div className="text-center mb-16">
             <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">FAQ</p>
             <h2 className="text-3xl sm:text-4xl font-bold">자주 묻는 질문</h2>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./interactions.css";
 import "./reading.css";
+import "./flow.css";
 import ClientLayout from "./ClientLayout";
 
 const siteTitle =
