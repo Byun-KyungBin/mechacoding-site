@@ -33,20 +33,20 @@ const guide = [
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 pb-24 pt-20 lg:pb-32 lg:pt-28">
+    <div className="contactPage mx-auto max-w-6xl px-6 pb-24 pt-12 lg:pb-32 lg:pt-20">
       {/* Editorial header */}
-      <header>
+      <header className="academyIntro">
         <p className="text-[11px] font-medium uppercase tracking-[0.42em] text-black/35">Contact</p>
         <h1 className="mt-6 text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] break-keep sm:text-[44px] lg:text-[52px]">
           캠퍼스 방문과 상담
         </h1>
         <p className="mt-7 max-w-[38em] text-[15px] leading-[1.85] text-black/55 break-keep">
-          수원 광교와 호매실, 두 캠퍼스에서 같은 커리큘럼으로 수업합니다. 오시는 길과 상담 방법을 캠퍼스별로 정리했습니다.
+          수원 광교와 호매실 캠퍼스는 같은 교육과정으로 수업합니다. 가까운 캠퍼스에 전화나 네이버 톡톡으로 문의해 주세요.
         </p>
       </header>
 
       {/* Campuses */}
-      <div className="mt-16 grid gap-x-16 gap-y-20 border-t border-black/10 pt-14 lg:mt-20 lg:grid-cols-2 lg:pt-16">
+      <div className="campusList mt-10 grid gap-8 lg:grid-cols-2">
         {campuses.map(campus => (
           <section key={campus.name}>
             <div className="flex items-baseline justify-between gap-4">
@@ -57,7 +57,31 @@ export default function ContactPage() {
               <span className="text-[11px] uppercase tracking-[0.28em] text-black/25">{campus.en}</span>
             </div>
 
-            <div className="mt-6 aspect-[4/3] overflow-hidden border border-black/10 bg-gray-50">
+            <div className="mt-6 space-y-1">
+              <p className="text-[14px] leading-relaxed text-black/75 break-keep">{campus.address}</p>
+              <p className="text-[14px] leading-relaxed text-black/45 break-keep">{campus.detail}</p>
+              <a
+                href={campus.mapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 min-h-11 underline inline-flex items-center gap-1 text-sm tracking-wide text-black/40 underline-offset-4 transition-colors hover:text-black hover:underline"
+              >
+                네이버 지도에서 보기
+                <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M7 17L17 7M17 7h-7m7 0v7"/></svg>
+              </a>
+            </div>
+
+            <div className="mt-3 grid gap-2 sm:grid-cols-2 text-center font-semibold text-sm">
+              <a href={`tel:${campus.phone}`} className="rounded-xl bg-black px-2 py-4 text-white hover:bg-gray-800">
+                {campus.index==='01'?'광교 전화 · 031-895-5774':'호매실 전화 · 031-292-2697'}
+              </a>
+              <a href={campus.talk} target="_blank" rel="noopener noreferrer" className="rounded-xl flex px-2 py-3 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2">
+                <span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>
+                {campus.index==='01'?'광교 네이버 톡톡':'호매실 네이버 톡톡'}
+              </a>
+            </div>
+
+            <div className="mt-6 aspect-[16/10] rounded-xl overflow-hidden border border-black/10 bg-gray-50">
               <iframe
                 src={campus.map}
                 title={campus.name + ' 위치'}
@@ -70,29 +94,6 @@ export default function ContactPage() {
               />
             </div>
 
-            <div className="mt-6 space-y-1">
-              <p className="text-[14px] leading-relaxed text-black/75 break-keep">{campus.address}</p>
-              <p className="text-[14px] leading-relaxed text-black/45 break-keep">{campus.detail}</p>
-              <a
-                href={campus.mapLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-[12px] tracking-wide text-black/40 underline-offset-4 transition-colors hover:text-black hover:underline"
-              >
-                네이버 지도에서 보기
-                <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M7 17L17 7M17 7h-7m7 0v7"/></svg>
-              </a>
-            </div>
-
-            <div className="mt-7 grid gap-2 sm:grid-cols-2 text-center font-semibold text-sm border-t border-black/10 pt-6">
-              <a href={`tel:${campus.phone}`} className="rounded-xl bg-black px-2 py-4 text-white hover:bg-gray-800">
-                {campus.index==='01'?'광교 전화 · 031-895-5774':'호매실 전화 · 031-292-2697'}
-              </a>
-              <a href={campus.talk} target="_blank" rel="noopener noreferrer" className="rounded-xl flex px-2 py-3 items-center justify-center gap-2 bg-[#03C75A] font-bold text-black hover:underline focus-visible:outline-offset-2">
-                <span className="inline-flex rounded-full bg-white p-1"><img src="/images/naver-talk.png" width="20" height="20" alt="" /></span>
-                {campus.index==='01'?'광교 네이버 톡톡':'호매실 네이버 톡톡'}
-              </a>
-            </div>
           </section>
         ))}
       </div>

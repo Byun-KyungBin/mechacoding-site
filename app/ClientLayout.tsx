@@ -36,13 +36,20 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
       }
     }
+    const desktop = matchMedia('(min-width: 1024px)')
+    const closeOnResize = () => { if (desktop.matches) setMobileOpen(false) }
+    desktop.addEventListener('change', closeOnResize)
     document.addEventListener('keydown',onKey)
-    return ()=>document.removeEventListener('keydown',onKey)
+    return ()=>{
+      desktop.removeEventListener('change', closeOnResize)
+      document.removeEventListener('keydown',onKey)
+    }
   },[mobileOpen])
   function switchLanguage(){
     const url=(en?base:'/en'+(base==='/'?'':base))+location.search+location.hash
     location.assign(url)
   }
+  const navPage = base === '/programs/lab' ? '/programs' : base
   const navLinks = [
     { href: '/', label: 'HOME', page: 'main' },
     { href: '/programs', label: 'PROGRAMS', page: 'programs' },
@@ -58,7 +65,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       {/* Fixed Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/5 transition-all" style={{ height: 'var(--site-header)' }}>
         <div className="max-w-7xl mx-auto px-3 md:px-6 h-full flex items-center justify-between">
-          <button ref={trigger} aria-expanded={mobileOpen} aria-label={en?"Open menu":"메뉴 열기"} className="lg:hidden p-2.5 md:p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(true)}>
+          <button ref={trigger} aria-controls="mobile-nav" aria-expanded={mobileOpen} aria-label={en?"Open menu":"메뉴 열기"} className="lg:hidden p-2.5 md:p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(true)}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -73,7 +80,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
               <Link
                 key={link.href}
                 href={local(link.href)}
-                className={`nav-link text-sm font-medium hover:text-black ${(base === '/programs/lab' ? '/programs' : base) === link.href ? 'active text-black' : 'text-black/60'}`}
+                aria-current={navPage === link.href ? "page" : undefined}
+                className={`nav-link text-sm font-medium hover:text-black ${navPage === link.href ? 'active text-black' : 'text-black/60'}`}
               >
                 {link.label}
               </Link>
@@ -87,7 +95,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       </header>
 
       {/* Mobile Menu */}
-      <div ref={menu} aria-hidden={!mobileOpen} className={`mobile-menu overflow-y-auto fixed inset-0 z-50 bg-white lg:hidden ${mobileOpen ? 'open' : ''}`}>
+      <div id="mobile-nav" ref={menu} role="dialog" aria-modal="true" aria-label={en?"Site menu":"전체 메뉴"} aria-hidden={!mobileOpen} className={`mobile-menu overflow-y-auto fixed inset-0 z-50 bg-white lg:hidden ${mobileOpen ? 'open' : ''}`}>
         <div className="p-6">
           <div className="flex justify-between items-center mb-12">
             <img src="/images/MechaCoding-logo-black.png" alt="MechaCoding Academy" width={500} height={158} decoding="async" className="w-[min(47vw,188px)] h-auto md:h-16 md:w-auto" />
@@ -99,7 +107,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
           </div>
           <nav className="flex flex-col space-y-6">
             {navLinks.map(link => (
-              <Link key={link.href} href={local(link.href)} className="text-2xl font-medium text-left" onClick={() => setMobileOpen(false)}>
+              <Link key={link.href} href={local(link.href)} aria-current={navPage === link.href ? "page" : undefined} className="text-2xl font-medium text-left" onClick={() => setMobileOpen(false)}>
                 {link.label}
               </Link>
             ))}
@@ -108,7 +116,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       </div>
 
       {/* Page Content */}
-      <main ref={content} id="main" lang={en?"en":"ko"} style={{paddingTop:'var(--site-header)'}}>{children}</main>
+      <main tabIndex={-1} ref={content} id="main" lang={en?"en":"ko"} style={{paddingTop:'var(--site-header)'}}>{children}</main>
 
       {/* Footer */}
       <footer className="footer-dark mt-auto">

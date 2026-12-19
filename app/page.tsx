@@ -14,35 +14,35 @@ const slides = [
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-robotics-lab.webp')",
     label: 'Robotics · Software · AI',
     title: '생각을 현실로 만드는 힘',
-    desc: '학생이 직접 만들고, 실험하고, 문제를 해결하며 성장하는 프로젝트 기반 교육',
-    sub: ['5세~고3 맞춤 교육', 'VEX Robotics · Python · Arduino · AI', '체험수업 및 레벨진단 운영'],
+    desc: '학생이 직접 설계하고 만듭니다. 실험을 거듭하며 문제를 해결합니다.',
+    sub: ['5세부터 고3까지', 'VEX Robotics · Python · Arduino · AI', '체험 수업 · 레벨 진단'],
   },
   {
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-debugging.webp')",
     label: 'Project Based Learning',
     title: '설계부터 결과까지',
-    desc: '학생이 문제를 정의하고, 기술로 해결하며, 결과를 설명하는 힘을 기릅니다',
+    desc: '문제를 발견하고 해결 방법을 설계합니다. 결과는 자신의 말로 설명합니다.',
     sub: [],
   },
   {
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-competition.webp')",
     label: 'VEX Robotics Competition',
     title: '세계로 뻗어나가는\n로봇 경쟁력',
-    desc: 'VEX World Championship 진출을 향한 체계적인 트레이닝',
+    desc: 'VEX World Championship 진출을 목표로 로봇 설계와 경기 전략을 훈련합니다.',
     sub: [],
   },
   {
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-desk.webp')",
     label: 'Software & AI',
     title: '코드로 만드는\n미래 기술',
-    desc: 'Python, C++부터 AI 융합까지 실전 중심 소프트웨어 교육',
+    desc: 'Python과 C++로 프로그램을 만들고 AI를 프로젝트에 활용합니다.',
     sub: [],
   },
   {
     bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-explaining.webp')",
     label: 'Portfolio & Admissions',
     title: '결과로 증명하는\n포트폴리오',
-    desc: '국제학교·해외대학 진학을 위한 차별화된 프로젝트 경험',
+    desc: '국제학교와 해외 대학 진학을 준비하며 프로젝트 과정과 결과를 포트폴리오에 담습니다.',
     sub: [],
   },
 ];
@@ -61,14 +61,14 @@ export default function HomePage() {
     if(paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const timer = setInterval(() => {
       if(!document.activeElement?.closest(".slide"))setCurrent(prev => (prev + 1) % slides.length);
-    }, 6000);
+    }, 8500);
     return () => clearInterval(timer);
   }, [paused]);
 
   return (
     <>
       {/* Hero Slider */}
-      <div className="relative overflow-hidden bg-black" style={{ height: 'calc(100svh - var(--site-header))', minHeight: 570 }}>
+      <div role="region" aria-label="대표 수업 소개" className="academyHero relative overflow-hidden bg-black">
         {slides.map((slide, i) => (
           <div
             aria-hidden={i!==current} key={i}
@@ -96,6 +96,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="slide-buttons">
+              <Link href="/programs" tabIndex={current===i?0:-1} className="browsePrograms">교육과정 보기</Link>
               <Link href="/contact" tabIndex={current===i?0:-1} className="hero-cta-btn hero-cta-btn--white">
                 교육 상담 및 레벨 진단
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
@@ -108,7 +109,7 @@ export default function HomePage() {
           <button type="button" className="mcPause" aria-label={paused?"슬라이드 재생":"슬라이드 멈춤"} onClick={()=>pause(!paused)}>{paused?"▶":"Ⅱ"}</button>{slides.map((_, i) => (
             <button
               key={i}
-              aria-label={"Slide "+(i+1)} aria-pressed={i===current} onClick={() => {setReady(slides.map((_,k)=>k));setCurrent(i);pause(true)}}
+              aria-label={"슬라이드 "+(i+1)+" · "+slides[i].title} aria-pressed={i===current} onClick={() => {setReady(slides.map((_,k)=>k));setCurrent(i);pause(true)}}
               className="p-2"
             >
               <span className={`block h-1 w-8 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/35'}`} />

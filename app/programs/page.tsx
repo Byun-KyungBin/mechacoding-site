@@ -15,14 +15,18 @@ export default function ProgramsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
-      <div className="mb-12">
+      <div className="academyIntro mb-10">
         <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">Programs</p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">일곱 가지 교육과정</h1>
-        <p className="text-black/50 text-base sm:text-lg">로봇을 처음 조립하는 수업부터 독립적인 연구까지. 과정별 학습 목표와 주요 주제를 정리했습니다.</p><p className="mt-3 text-sm text-gray-500">국제학교 학생은 재학 중인 학년을 기준으로 하되, 수강 과정은 프로젝트 경험과 학습 목표를 함께 살펴 안내합니다.</p>
+        <p className="text-black/50 text-base sm:text-lg">첫 로봇 조립부터 독립적인 연구까지, 과정별로 무엇을 배우고 만드는지 살펴보세요.</p><p className="mt-3 text-sm text-gray-500">국제학교 학생은 현재 학년을 기준으로 프로젝트 경험과 학습 목표를 함께 고려해 과정을 안내합니다.</p>
       </div>
 
+      <nav className="courseIndex" aria-label="교육과정 바로가기">
+        {stages.map(s => <a key={s.num} href={"#stage-"+s.num}><span>0{s.num}</span>{s.title}</a>)}
+      </nav>
+
       {stages.map((s) => (
-        <div id={"stage-"+s.num} style={{scrollMarginTop:96}} key={s.num} className="stage-card bg-white rounded-2xl overflow-hidden mb-8">
+        <div id={"stage-"+s.num} tabIndex={-1} style={{scrollMarginTop:96}} key={s.num} className="stage-card bg-white rounded-2xl overflow-hidden mb-8">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {s.right ? (
               <>
@@ -32,7 +36,7 @@ export default function ProgramsPage() {
                     <span className="text-xs text-gray-400">|</span>
                     <span className="text-xs text-gray-500">{s.age}</span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">{s.title}</h3>
+                  <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">{s.title}</h2>
                   <p className="text-gray-500 mb-6">{s.sub}</p>
                   <ul className="space-y-2 text-sm text-gray-600 mb-6">
                     {s.items.map((item, i) => (
@@ -62,7 +66,7 @@ export default function ProgramsPage() {
                     <span className="text-xs text-gray-400">|</span>
                     <span className="text-xs text-gray-500">{s.age}</span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">{s.title}</h3>
+                  <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">{s.title}</h2>
                   <p className="text-gray-500 mb-6">{s.sub}</p>
                   <ul className="space-y-2 text-sm text-gray-600 mb-6">
                     {s.items.map((item, i) => (

@@ -3,10 +3,10 @@ import Link from 'next/link';
 export default function AboutPage() {
   return (
     <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
-      <div className="mb-12">
+      <div className="academyIntro mb-12">
         <p className="text-sm font-medium text-black/40 uppercase tracking-[0.3em] mb-3">About</p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">메카코딩의 교육 철학</h1>
-        <p className="text-black/50 text-base sm:text-lg">학생이 설계하고, 실험하고, 자신의 선택을 설명하는 수업</p>
+        <p className="text-black/50 text-base sm:text-lg">학생이 직접 설계하고 실험합니다. 왜 그렇게 만들었는지 스스로 설명합니다.</p>
       </div>
 
       {/* Director Section */}
@@ -112,7 +112,7 @@ export default function AboutPage() {
               <p className="border-t border-black/80 pt-6 text-xl sm:text-2xl font-semibold leading-[1.55] [text-wrap:balance]">
                 4주 만에 실력이 늘기를 바라신다면, 저희와는 맞지 않습니다.
               </p>
-              <p className="mt-5 text-[13px] text-gray-400">변경빈 대표원장 · 메카코딩학원</p>
+              <p className="mt-5 text-sm text-gray-600">변경빈 대표원장 · 메카코딩학원</p>
             </div>
             <div className="space-y-5 text-[15px] leading-[1.85] text-gray-600 [text-wrap:pretty]">
               <p>빨리 완성된 로봇을 보고 싶은 조급함이, 아이가 스스로 생각할 시간을 빼앗습니다.</p>
