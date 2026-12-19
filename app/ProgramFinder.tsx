@@ -38,7 +38,7 @@ export default function ProgramFinder({grade,en}:{grade:number,en:boolean}){
   go(next)
   requestAnimationFrame(()=>{
    const el=panel.current
-   if(!el)return
+   if(!el || (document.activeElement!==document.body && !el.contains(document.activeElement)))return
    el.focus({preventScroll:true})
    const rect=el.getBoundingClientRect()
    if(rect.top<85||rect.bottom>window.innerHeight-85)el.scrollIntoView({block:'start'})

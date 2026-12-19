@@ -65,11 +65,54 @@
 #main .journey .ages a { border-radius: 10px; }
 #main .journey .cards a { border-radius: 14px; }
 
-/* Home: use the grade chooser as an index, with details on demand. */
-.pathway { background: #f4f7f5; border-bottom: 1px solid var(--line); scroll-margin-top: var(--site-header); }
-#main .mcGuide { padding-block: clamp(32px,4vw,56px); }
-.pathHead { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
-#main :is(.pathHead, .mcStory, .mcStudio .wrap, .homeBlock) h2 {
+/* Keep the optional finder below student work. */
+.pathway { border-block: 1px solid var(--line); scroll-margin-top: var(--site-header); }
+#main .mcGuide { position: relative; padding-block: 12px; }
+.quickFinder > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: calc(100% - 148px);
+  min-height: 56px;
+  cursor: pointer;
+  font-size: clamp(16px, 1.65vw, 22px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.quickFinder > summary::-webkit-details-marker { display: none; }
+.quickFinder > summary::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: none;
+  margin: 0 4px 4px;
+  border: solid var(--pine);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.quickFinder[open] > summary::before { transform: rotate(225deg); margin-block: 4px 0; }
+.allCourses { position: absolute; top: 18px; right: 0; }
+.courseShortcuts { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: 12px; }
+.courseShortcuts a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 650; color: var(--pine); }
+.courseShortcuts a:hover { text-decoration: underline; }
+#main .quickFinder .schoolGrades { grid-template-columns: repeat(6,minmax(0,1fr)); }
+#main .quickFinder .schoolGrades button:first-child { grid-column: auto; }
+#main .quickFinder button[aria-controls="pathResults"][aria-pressed="true"] {
+  background: #141414;
+  color: #fff;
+}
+#main .quickFinder button[aria-pressed="true"] .gradeBand,
+#main .quickFinder button[aria-pressed="true"] .gradeBand span { color: #fff; }
+@media(max-width:1080px) {
+  #main .quickFinder .schoolGrades { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:640px) {
+  #main .quickFinder .schoolGrades { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .quickFinder > summary { max-width: calc(100% - 117px); gap: 6px; }
+  #main .allCourses { font-size: 13px; gap: 4px; }
+}
+#main :is(.mcStory, .mcStudio .wrap, .homeBlock) h2 {
   font-size: var(--heading);
   line-height: 1.28;
   letter-spacing: -.035em;
@@ -77,9 +120,7 @@
   text-wrap: balance;
   margin: 12px 0 18px;
 }
-#main .pathHead h2 { margin-bottom: 8px; }
-.pathHead p:last-child { font-size: 15px; line-height: 1.65; color: #475a53; }
-.pathHead a, #main .mcNext {
+.allCourses, #main .mcNext {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -89,8 +130,8 @@
   color: var(--pine);
   border-bottom: 1px solid #7a9d8f;
 }
-.pathHead a { flex-shrink: 0; }
-.pathHead a:hover, #main .mcNext:hover { border-color: currentColor; color: #102d23; }
+.allCourses { flex-shrink: 0; }
+.allCourses:hover, #main .mcNext:hover { border-color: currentColor; color: #102d23; }
 #main .schoolGrades { margin: 24px 0 10px; gap: 8px; }
 #main .schoolGrades :is(button,.selectionMark) { border-radius: 10px; }
 #main .schoolGrades button:not([aria-pressed=true]) { border-color: #cedbd5; }
@@ -105,9 +146,8 @@
 }
 #main .gradeHelp .gradeGuide { margin: 0 0 12px; justify-content: flex-start; text-align: left; background: white; }
 #pathResults:not([hidden]) { margin-top: 16px; }
-#main .mcFinder, #main .mcPaths { box-shadow: none; border: 1px solid var(--line); border-radius: 14px; }
+#main .mcFinder { box-shadow: none; border: 1px solid var(--line); border-radius: 14px; }
 #main .mcFinder { margin-bottom: 16px; }
-#main .mcPaths .mcMore { color: var(--pine); }
 #main :is(.mcStory, .mcStudio section.wrap, .homeBlock, .cta-banner) { padding-block: var(--space); }
 #main .mcWorks { text-align: left; }
 #main .mcCases { margin-top: 28px; }
@@ -118,12 +158,8 @@
 #main .homeBlock .text-gray-500 { color: #4a5854; }
 #main .mcStory :is(.mcCoach,.mcRecord) h2 { font-size: clamp(24px,2.4vw,34px); }
 @media(max-width:760px) {
-  .pathHead { align-items: start; flex-direction: column; gap: 6px; }
   #main .schoolGrades { margin-top: 16px; gap: 6px; }
-  #main .mcGuide .pathHead p:last-child { font-size: 15px; }
   #main .mcGuide .gradeHelp summary { font-size: 13px; }
-  #main .mcPaths a { gap: 8px; }
-  #main .mcPaths .mcMore { grid-column: 1/-1; }
   #main .mcStory h2, #main .mcStudio .wrap h2 { text-wrap: pretty; }
   #main .jswitch { gap: 16px; }
   #main .jswitch a { font-size: 14px; }

@@ -1,6 +1,5 @@
 'use client'
 import {GradeGuide,GradeLabel} from '../app/GradeGuide'
-import SelectionMark from '../app/SelectionMark';
 
 import { useEffect, useState } from 'react';
 import {VisitSteps,parentQuestions} from '../app/ParentGuide'
@@ -49,7 +48,7 @@ const slides = [
 ];
 
 export default function HomePage() {
-  const [paused,pause]=useState(false); const [grade,setGrade] = useState(-1);
+  const [paused,pause]=useState(false); const [grade,setGrade] = useState(0);
   const [current, setCurrent] = useState(0);
   const [ready, setReady] = useState<number[]>([0]);
 
@@ -137,54 +136,39 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Recommended Path */}
+      <HomeSections area="work" en={false}/>
+
       <div id="programs" className="pathway">
-        <div className="mcGuide mx-auto px-5 py-16 lg:py-20">
-          <div className="pathHead">
-            <div>
-              <p className="sectionLabel">Programs</p>
-              <h2>학년별 과정 찾기</h2>
-              <p>나이 또는 학년을 선택해 추천 과정과 프로젝트 예시를 확인하세요.</p>
+        <div className="mcGuide mx-auto">
+          <details className="quickFinder">
+            <summary>학년별 맞춤 과정 찾기</summary>
+            <div className="mcGrades schoolGrades" role="group" aria-label="학년 선택">
+              {[1,2,3,4,5,6].map(i=>
+                <button type="button" key={i} aria-pressed={grade===i} aria-controls="pathResults"
+                  onClick={()=>setGrade(grade===i?0:i)}><GradeLabel index={i} en={false}/></button>)}
             </div>
-            <Link href="/programs">7개 과정 자세히 보기 <span aria-hidden="true">↗</span></Link>
-          </div>
-          <div className="mcGrades schoolGrades" role="group" aria-label="학년 선택">
-            {['전체','5~7세','초1~3','초4','초5~6','중1~3','고1~3'].map((g,i)=>
-              <button type="button" key={g} aria-pressed={grade===i} aria-controls="pathResults" onClick={()=>setGrade(grade===i?-1:i)}><GradeLabel index={i} en={false}/></button>)}<SelectionMark value={grade}/>
-          </div>
-          <details className="gradeHelp"><summary>한국 학년 · Grade · Year 기준</summary><GradeGuide en={false}/></details>
-          <div id="pathResults" hidden={grade<0}>
-          {grade>0 && <ProgramFinder key={grade} grade={grade} en={false}/>}
-          <div aria-live="polite" className="mcPaths">
-            {[
-              { title: 'Discovery', desc: '로보틱스 · 코딩 입문', groups: [1], example: "블록 명령의 순서에 따라 달라지는 로봇의 경로를 관찰합니다." },
-              { title: 'Foundation', desc: '로보틱스 · 코딩 기초', groups: [2,3], example: "거리 센서의 측정값을 기준으로 로봇의 정지 조건을 설계합니다." },
-              { title: 'VEX IQ Competition', desc: "VEX IQ 설계와 경기 전략", groups: [2,3,4,5], example: "경기 경로별 주행 시간과 성공률을 비교해 팀의 전략을 정합니다." },
-              { title: 'VEX V5 Competition', desc: "VEX V5 정밀 설계와 제어", groups: [5,6], example: "기어비에 따른 회전 속도와 인양 능력의 변화를 측정합니다." },
-              { title: 'Software & AI', desc: '코딩 로직 · AI 프롬프트 설계', groups: [4,5,6], example: "센서 값을 바꿔 가며 AI가 만든 코드에서 잘못된 정지 조건을 찾아 고칩니다." },
-              { title: 'Maker & Innovation', desc: "디지털 제작과 시제품 설계", groups: [4,5,6], example: "센서와 3D 프린팅 부품을 결합해 물체를 감지하는 장치를 제작합니다." },
-              { title: 'Future Ready', desc: "연구 프로젝트와 포트폴리오", groups: [5,6], example: "실험 기록과 설계 도면으로 주요 설계 변경의 근거를 설명합니다." },
-            ].map((item,i)=>grade>0 && !item.groups.includes(grade) ? null : (
-              <Link key={item.title} href={"/programs#stage-"+(i+1)}>
-                <span className="mcStage">0{i+1}</span>
-                <div><small><GradeLabel index={i} course en={false}/></small><h3>{item.title}</h3></div>
-                <div>
-                  {grade===3 && item.title==='Foundation' ? (
-                    <><strong>처음이라면 · 로봇 조립과 코딩 기초</strong><p>바퀴를 달아 로봇을 움직이고, 컵 앞에서 멈추도록 센서와 코드를 연결해 봅니다.</p></>
-                  ) : grade===3 && item.title==='VEX IQ Competition' ? (
-                    <><strong>팀으로 도전하고 싶다면 · 대회 준비</strong><p>팀원과 주행 경로를 정하고, 여러 번 달려 가장 안정적인 방법을 찾습니다.</p></>
-                  ) : <><strong>{item.desc}</strong><p>{item.example}</p></>}
+            <details className="gradeHelp"><summary>한국 학년 · Grade · Year 기준</summary><GradeGuide en={false}/></details>
+            <div id="pathResults" aria-live="polite">
+              {grade>0 && <>
+                <div className="courseShortcuts">
+                  {[
+                    {title:'Discovery',groups:[1]},
+                    {title:'Foundation',groups:[2,3]},
+                    {title:'VEX IQ Competition',groups:[2,3,4,5]},
+                    {title:'VEX V5 Competition',groups:[5,6]},
+                    {title:'Software & AI',groups:[4,5,6]},
+                    {title:'Maker & Innovation',groups:[4,5,6]},
+                    {title:'Future Ready',groups:[5,6]},
+                  ].map((item,i)=>item.groups.includes(grade) &&
+                    <Link key={item.title} href={"/programs#stage-"+(i+1)}>{item.title} <span aria-hidden="true">↗</span></Link>)}
                 </div>
-                <span className="mcMore">과정 상세 <span aria-hidden="true">↗</span></span>
-              </Link>
-            ))}
-          </div>
-          <p className="text-center mt-6 text-sm text-gray-600">학년은 과정을 고르기 위한 기준입니다. 학생의 경험과 목표에 따라 시작 지점은 달라질 수 있습니다.</p>
-          </div>
+                <ProgramFinder key={grade} grade={grade} en={false}/>
+              </>}
+            </div>
+          </details>
+          <Link className="allCourses" href="/programs">전체 과정 보기 <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
-
-      <HomeSections area="work" en={false}/>
       <HomeSections area="coach" en={false}/>
       <ClassStory en={false}/>
 
