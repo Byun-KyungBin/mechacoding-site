@@ -23,7 +23,10 @@ async function main(){
  const origin='https://www.mechacoding.kr'
  let reads=0
  const breakdown=load('api/academy-report/breakdown',{'../../attribution':load('attribution')})
- const route=load('api/academy-report/route',{'./access':{...a,authorized:req=>a.authorized(req,async()=>publicKey)},'./breakdown':breakdown,'@vercel/blob':{list:async({prefix})=>{
+ const att=load('attribution')
+ const metrics=load('metrics',{'./attribution':att})
+ const dashboard=load('api/academy-report/dashboard',{'../../attribution':att,'../../metrics':metrics,'./breakdown':breakdown})
+ const route=load('api/academy-report/route',{'./access':{...a,authorized:req=>a.authorized(req,async()=>publicKey)},'./dashboard':dashboard,'@vercel/blob':{list:async({prefix})=>{
   reads++
   const day=new Date(Date.now()+32400000).toISOString().slice(0,10)
   return {blobs:('counts/'+day).startsWith(prefix)?[{pathname:'counts/'+day+'/visit.pick1.contact.firstg1/id'}]:[]}

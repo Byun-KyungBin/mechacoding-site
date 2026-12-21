@@ -1,6 +1,6 @@
 // Only these coarse categories can leave the browser. Never forward URLs or query values.
 export const sources = {
-  ig:'인스타그램', fb:'페이스북', blog:'네이버 블로그', place:'네이버 플레이스·지도',
+  kakao:'카카오',yt:'유튜브',threads:'Threads',bing:'빙',ig:'인스타그램', fb:'페이스북', blog:'네이버 블로그', place:'네이버 플레이스·지도',
   search:'네이버 검색', naver:'네이버 기타', google:'구글', carrot:'당근',
   dgg:'당근 광교',dhm:'당근 호매실',ggg:'구글 광교',ghm:'구글 호매실',
   pgg:'플레이스 광교',phm:'플레이스 호매실',qr:'오프라인 QR', other:'기타 외부', unknown:'직접·출처 미상'
@@ -11,7 +11,7 @@ export const short:Record<string,Source> = {
   'daangn-gg':'dgg','daangn-hm':'dhm','google-gg':'ggg','google-hm':'ghm','place-gg':'pgg','place-hm':'phm'
 }
 const aliases:Record<string,Source> = {
-  ...short,instagram:'ig', facebook:'fb', naver_blog:'blog', naver_place:'place',
+  ...short,kakaotalk:'kakao',youtube:'yt',instagram:'ig', facebook:'fb', naver_blog:'blog', naver_place:'place',
   naver_search:'search', daangn:'carrot', karrot:'carrot', google_business:'google'
 }
 export function classify(query:string,ref:string):Source {
@@ -23,6 +23,10 @@ export function classify(query:string,ref:string):Source {
     const host=new URL(ref).hostname.toLowerCase()
     const is=(domain:string)=>host===domain||host.endsWith('.'+domain)
     if(!host||is('mechacoding.kr'))return 'unknown'
+    if(is('kakao.com')||is('kakao.co.kr'))return 'kakao'
+    if(is('youtube.com')||is('youtu.be'))return 'yt'
+    if(is('threads.com')||is('threads.net'))return 'threads'
+    if(is('bing.com'))return 'bing'
     if(is('instagram.com'))return 'ig'
     if(is('facebook.com')||is('fb.com'))return 'fb'
     if(is('blog.naver.com'))return 'blog'
@@ -35,7 +39,7 @@ export function classify(query:string,ref:string):Source {
   }catch{return 'unknown'}
 }
 
-export type Visit={time:number;last:number;seen:string[];source?:Source}
+export type Visit={time:number;last:number;seen:string[];source?:Source;campaign?:string}
 const day=(t:number)=>Math.floor((t+32400000)/86400000)
 export function recordVisit(previous:Visit,time:number,entry:Source,action:string,n=0){
   const fresh=!previous.seen.includes('visit')||time-previous.time>=1800000||day(time)!==day(previous.time)

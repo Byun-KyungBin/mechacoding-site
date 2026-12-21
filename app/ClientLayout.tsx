@@ -1,6 +1,7 @@
 'use client'
 import SelectionMark from '../app/SelectionMark'
 import './motion.css';
+import Privacy from './Privacy'
 import Interest from './Interest'
 
 import CampusBar from './CampusBar';
@@ -184,6 +185,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
               {en?"Age 5 through Grade 12 · VEX Robotics, AI and Python projects":"5세~고3 · VEX Robotics · AI · Python 프로젝트 교육"}
             </p>
 
+            <Privacy en={en}/>
           </div>
         </div>
       </footer>
