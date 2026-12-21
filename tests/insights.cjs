@@ -45,6 +45,10 @@ async function run(){
    if(next.pending.length)measure.send(next.pending.join('.'))
  }
  event('visit')
+ // Both the finder opener and its result link use .finderPrimary.
+ for(const href of [null,'/en/programs#stage-2']){
+   measure.interact({matches:s=>s==='.finderPrimary',closest:()=>null,getAttribute:key=>key==='href'?href:null})
+ }
  clock+=15000;measure.pause();location.pathname='/programs';event('visit')
  event('trial',2);event('gp');event('gt')
  clock+=120000;measure.flush();measure.flush()
@@ -56,6 +60,7 @@ async function run(){
  assert.equal(writes.filter(w=>w.opts.ttlDays===30).length,3)
  assert(writes.every(w=>w.opts.access==='private'))
  const m=aggregate(writes.map(w=>w.name),day,7)
+ assert.equal(m.actr2,1)
  for(const [key,value] of Object.entries({visit:1,contact:1,firstg2:1,channelgp:1,channelgt:1,nall:1,leadadgg1:1,togadgg1:1,samplesall:1,timeall:91,new:1,actt:1,seconds0:15,seconds1:76,last1:1}))assert.equal(m[key],value,key)
  document.cookie='mc_off=1';measure.send('visit');assert.equal(payloads.length,writes.length)
  Date.now=old

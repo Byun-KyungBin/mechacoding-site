@@ -70,7 +70,7 @@ export function interact(item:Element){
    state.grade=item.getAttribute('aria-pressed')==='true'?0:Array.from(document.querySelectorAll('.schoolGrades button')).indexOf(item)+1
    if(state.grade)flag('g'+state.grade+'0')
  }
- if(item.matches('.finderPrimary'))flag('r'+href.slice(-1))
+ if(item.matches('.finderPrimary') && /#stage-[1-7]$/.test(href))flag('r'+href.slice(-1))
  if(item.matches('.stage-card .mcHighlight button')&&/^(Play|재생)/.test(item.getAttribute('aria-label')||''))flag('f'+item.closest('.stage-card')!.id.slice(-1))
  const work=works.indexOf(item.closest('.robotArchive article')?.id||href.split('#')[1])
  if(work>=0){
