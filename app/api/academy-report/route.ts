@@ -15,7 +15,7 @@ function panel(m:Record<string,number>,days:number){
  return `<section id="d${days}"><h2>${days===1?'오늘':'최근 '+days+'일'}</h2><div class="cards"><article><b>전체 방문</b><strong>${n('visit')}회</strong>상담 클릭 ${n('contact')}회<br>클릭 전환율 ${rate(n('contact'),n('visit'))}</article>${campus('g','광교')}${campus('h','호매실')}</div>
  <div class="scroll"><table><thead><tr><th>과정</th><th>선택</th><th>체험</th><th>광교 상담 클릭</th><th>호매실 상담 클릭</th></tr></thead><tbody>${names.map((name,i)=>({name,i,p:n('pick'+i)})).slice(1).sort((a,b)=>b.p-a.p).map(({name,i,p})=>`<tr><td>${name}</td><td>${p}</td><td>${n('trial'+i)}</td>${['g','h'].map(c=>`<td>${n('first'+c+i)} <small>${rate(n('first'+c+i),p)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>${breakdown(m,names)}</section>`
 }
-export function GET(){return login()}
+export function GET(req:Request){return login(req)}
 export async function POST(req:Request){
  if(!await authorized(req)){
    return new Response('<meta charset="utf-8"><p>계정 또는 로그인 시간이 유효하지 않습니다.</p><a href="/admin">다시 로그인</a>',{status:403,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})

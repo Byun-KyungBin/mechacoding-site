@@ -8,11 +8,13 @@ function load(name,mocks={}){
 }
 async function main(){
  const a=load('api/academy-report/access')
+ const req=new Request('https://www.mechacoding.kr/admin',{headers:{host:'www.mechacoding.kr'}})
+ assert.equal(a.login(new Request('https://mechacoding.kr/admin',{headers:{host:'mechacoding.kr'}})).headers.get('location'),req.url)
  delete process.env.REPORT_GOOGLE_CLIENT_ID
- assert.equal(a.login().status,503)
+ assert.equal(a.login(req).status,503)
  const sub=process.env.REPORT_GOOGLE_SUB='123456789012345678901'
  const aud=process.env.REPORT_GOOGLE_CLIENT_ID='123-test.apps.googleusercontent.com'
- const screen=a.login()
+ const screen=a.login(req)
  const cookie=screen.headers.get('set-cookie').split(';')[0]
  const nonce=cookie.split('=')[1]
  assert.ok((await screen.text()).includes('data-nonce="'+nonce+'"'))

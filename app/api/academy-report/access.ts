@@ -12,7 +12,7 @@ const headers={
   'X-Robots-Tag':'noindex',
   'Referrer-Policy':'strict-origin',
   'Cross-Origin-Opener-Policy':'same-origin-allow-popups',
-  'Content-Security-Policy':"default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; script-src https://accounts.google.com/gsi/client; connect-src https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/style"
+  'Content-Security-Policy':"default-src 'none'; img-src data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; script-src https://accounts.google.com/gsi/client; connect-src https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/style"
 }
 
 function config(){
@@ -22,7 +22,9 @@ function config(){
     && owner && /^\d{10,24}$/.test(owner)) return {client,owner}
 }
 
-export function login(){
+export function login(req:Request){
+  if(req.headers.get('host')==='mechacoding.kr')
+    return Response.redirect(origin+'/admin',307)
   const cfg=config()
   if(!cfg) return new Response('통계 로그인이 설정되지 않았습니다.',{status:503,headers})
   const nonce=randomBytes(32).toString('hex')
