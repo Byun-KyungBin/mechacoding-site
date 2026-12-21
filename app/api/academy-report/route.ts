@@ -1,7 +1,7 @@
 import {breakdown} from './breakdown'
-import {list,put,del} from '@vercel/blob'
-import {createHash} from 'node:crypto'
-import {digest} from './access'
+import {list} from '@vercel/blob'
+import {authorized,expire,login} from './access'
+export const dynamic='force-dynamic'
 export const preferredRegion='icn1'
 export const maxDuration=30
 const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"}
@@ -15,14 +15,10 @@ function panel(m:Record<string,number>,days:number){
  return `<section id="d${days}"><h2>${days===1?'오늘':'최근 '+days+'일'}</h2><div class="cards"><article><b>전체 방문</b><strong>${n('visit')}회</strong>상담 클릭 ${n('contact')}회<br>클릭 전환율 ${rate(n('contact'),n('visit'))}</article>${campus('g','광교')}${campus('h','호매실')}</div>
  <div class="scroll"><table><thead><tr><th>과정</th><th>선택</th><th>체험</th><th>광교 상담 클릭</th><th>호매실 상담 클릭</th></tr></thead><tbody>${names.map((name,i)=>({name,i,p:n('pick'+i)})).slice(1).sort((a,b)=>b.p-a.p).map(({name,i,p})=>`<tr><td>${name}</td><td>${p}</td><td>${n('trial'+i)}</td>${['g','h'].map(c=>`<td>${n('first'+c+i)} <small>${rate(n('first'+c+i),p)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>${breakdown(m,names)}</section>`
 }
+export function GET(){return login()}
 export async function POST(req:Request){
- if(Number(req.headers.get('content-length')||999)>200)return new Response(null,{status:403})
- const data=new URLSearchParams(await req.text())
- if(createHash('sha256').update(data.get('key')||'').digest('hex')!==digest)return new Response(null,{status:403,headers})
- if(data.get('check')==='1'){
-   const prefix='test/'+crypto.randomUUID()
-   const b=await put(prefix,'test',{access:'private'})
-   try{return Response.json({ok:(await list({prefix})).blobs.length===1},{headers})}finally{await del(b.url)}
+ if(!await authorized(req)){
+   return new Response('<meta charset="utf-8"><p>계정 또는 로그인 시간이 유효하지 않습니다.</p><a href="/admin">다시 로그인</a>',{status:403,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})
  }
  const now=Date.now()+32400000
  const date=(i:number)=>new Date(now-i*86400000).toISOString().slice(0,10)
@@ -51,5 +47,5 @@ export async function POST(req:Request){
  ${days.map((d,i)=>panel(stats[i],d)).join('')}
  <p>같은 탭에서 30분 동안 활동이 없거나 한국 시간 자정이 지나면 새 방문으로 봅니다. 방문마다 각 과정 선택과 체험은 한 번씩 셉니다. 체험은 수업 예제 조작을 뜻합니다. 선택에는 체험을 포함하며 자동 표시와 단순 스크롤은 제외합니다.</p>
  <p>캠퍼스별 첫 상담 클릭을 직전에 선택한 과정에 연결합니다. 표의 비율은 해당 과정 선택 방문 대비 각 캠퍼스 상담 클릭 비율입니다. 두 곳에 모두 문의하거나 전화와 톡톡을 함께 쓰면 각 항목에 한 번씩 포함돼 합계가 다를 수 있습니다. 기간은 오늘을 포함하며 설치 전 기록은 없습니다.</p></html>`
- return new Response(html,{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})
+ return new Response(html,{headers:{...headers,'Set-Cookie':expire,'Content-Type':'text/html; charset=utf-8'}})
 }

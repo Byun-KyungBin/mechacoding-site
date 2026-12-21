@@ -4,3 +4,5 @@
 /*.tsbuildinfo
 /generated-en/
 /public/track-en.html
+
+.env*
