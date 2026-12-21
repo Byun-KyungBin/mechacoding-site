@@ -11,35 +11,35 @@ import {ClassStory} from '../app/AcademyShowcase'
 
 const slides = [
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-robotics-lab.webp')",
+    bg: "var(--mc-photo-shade), url('/images/hero-robotics-lab.webp')",
     label: 'Robotics · Software · AI',
     title: '생각을 현실로 만드는 힘',
     desc: '학생이 직접 설계하고 만듭니다. 실험을 거듭하며 문제를 해결합니다.',
     sub: ['5세부터 고3까지', 'VEX Robotics · Python · Arduino · AI', '체험 수업 · 레벨 진단'],
   },
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-debugging.webp')",
+    bg: "var(--mc-photo-shade), url('/images/hero-debugging.webp')",
     label: 'Project Based Learning',
     title: '설계부터 결과까지',
     desc: '문제를 발견하고 해결 방법을 설계합니다. 결과는 자신의 말로 설명합니다.',
     sub: [],
   },
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-competition.webp')",
+    bg: "var(--mc-photo-shade), url('/images/hero-competition.webp')",
     label: 'VEX Robotics Competition',
     title: '세계로 뻗어나가는\n로봇 경쟁력',
     desc: 'VEX World Championship 진출을 목표로 로봇 설계와 경기 전략을 훈련합니다.',
     sub: [],
   },
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-desk.webp')",
+    bg: "var(--mc-photo-shade), url('/images/hero-desk.webp')",
     label: 'Software & AI',
     title: '코드로 만드는\n미래 기술',
     desc: 'Python과 C++로 프로그램을 만들고 AI를 프로젝트에 활용합니다.',
     sub: [],
   },
   {
-    bg: "linear-gradient(180deg, rgba(5,9,13,0.66) 0%, rgba(5,9,13,0.46) 40%, rgba(5,9,13,0.84) 100%), url('/images/hero-explaining.webp')",
+    bg: "var(--mc-photo-shade), url('/images/hero-explaining.webp')",
     label: 'Portfolio & Admissions',
     title: '결과로 증명하는\n포트폴리오',
     desc: '국제학교와 해외 대학 진학을 준비하며 프로젝트 과정과 결과를 포트폴리오에 담습니다.',
@@ -263,27 +263,35 @@ export default function HomePage() {
 }
 
 function FaqSection({en}:{en:boolean}) {
-  const [open, setOpen] = useState<number | null>(null);
-  const faqs = parentQuestions(en)
-
+  const topics = parentQuestions(en)
+  const [topic, setTopic] = useState(0)
+  const [open, setOpen] = useState<number | null>(0)
   return (
-    <div>
-      {faqs.map((faq, i) => (
-        <div key={i} className="faq-item">
-          <button
-            aria-controls={"parent-answer-"+i} aria-expanded={open===i} className="faq-question flex items-center justify-between py-5 text-gray-600"
-            onClick={() => setOpen(open === i ? null : i)}
-          >
-            <span className="font-medium pr-4">{faq.q}</span>
-            <svg className={`faq-icon w-5 h-5 flex-shrink-0 ${open === i ? 'open' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
-          <div id={"parent-answer-"+i} aria-hidden={open!==i} className={`faq-answer ${open === i ? 'open' : ''}`}>
-            <p className="text-gray-500 text-sm leading-relaxed">{faq.a}</p>
+    <div className="parentFaq">
+      <div className="faqTopics" role="group" aria-label={en?'Question topics':'FAQ'}>
+        {topics.map(({name},index)=>(
+          <button type="button" key={index} aria-pressed={topic===index}
+            aria-controls="faq-list" onClick={()=>{setTopic(index);setOpen(0)}}>{name}</button>
+        ))}
+      </div>
+      <div id="faq-list">
+        {topics[topic].rows.map(({q,a,href,label},i)=>{
+          const expanded = open===i
+          const id = 'parent-answer-'+i
+          return <div className="faq-item" key={topic+'-'+i}>
+            <h3>
+              <button type="button" className="faq-question" aria-controls={id} aria-expanded={expanded}
+                onClick={()=>setOpen(expanded?null:i)}>
+                <span>{q}</span><span className="faqMark" aria-hidden="true">{expanded?'−':'+'}</span>
+              </button>
+            </h3>
+            <div id={id} hidden={!expanded} className={expanded?'faq-answer open':'faq-answer'}>
+              <p>{a}</p>
+              {expanded && <Link href={href}>{label} <span aria-hidden="true">↗</span></Link>}
+            </div>
           </div>
-        </div>
-      ))}
+        })}
+      </div>
     </div>
-  );
+  )
 }
