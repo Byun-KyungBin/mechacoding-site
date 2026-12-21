@@ -10,6 +10,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
+  const [atTop,setAtTop]=useState(true)
+  useEffect(()=>{
+    const update=()=>setAtTop(window.scrollY<32)
+    update()
+    window.addEventListener("scroll",update,{passive:true})
+    return ()=>window.removeEventListener("scroll",update)
+  },[])
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
@@ -74,7 +81,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <Interest/>
       <a href="#main" className="skip-link">{en?"Skip to content":"본문 바로가기"}</a>
       {/* Fixed Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/5 transition-all" style={{ height: 'var(--site-header)' }}>
+      <header data-cover={base==="/" && atTop} className="siteHead fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/5 transition-all" style={{ height: 'var(--site-header)' }}>
         <div className="max-w-7xl mx-auto px-3 md:px-6 h-full flex items-center justify-between">
           <button ref={trigger} aria-controls="mobile-nav" aria-expanded={mobileOpen} aria-label={en?"Open menu":"메뉴 열기"} className="lg:hidden p-2.5 md:p-2 hover:bg-black/5 rounded-lg" onClick={() => setMobileOpen(true)}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

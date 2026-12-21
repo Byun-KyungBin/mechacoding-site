@@ -4,7 +4,7 @@ import Link from 'next/link'
 export default function HomeSections({area,en}:{area:'work'|'coach',en:boolean}){
  const t=(ko:string,eng:string)=>en?eng:ko
  const prefix=en?'/en':''
- if(area==='work')return <section className="mcStory mcWorks">
+ if(area==='work')return <section id="student-work" className="mcStory mcWorks">
  <small>Student work</small>
  <h2>{t('학생이 만든 로봇을 직접 움직여 보세요.','Explore the robots our students built.')}</h2>
  <WorkLoops en={en}>

@@ -135,6 +135,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
         />
+        <link rel="stylesheet" href="/atelier.css" />
       </head>
 
       <body className="bg-white text-black antialiased">

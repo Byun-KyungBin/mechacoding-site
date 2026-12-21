@@ -47,6 +47,13 @@ const slides = [
   },
 ];
 
+function CoverTitle({title,index}:{title:string,index:number}) {
+  if(index!==0)return <>{title}</>
+  const at=title.indexOf('ideas')
+  const cut=at<0?3:at
+  return <>{title.slice(0,cut).trim()}<br/> <em>{title.slice(cut).trim()}</em></>
+}
+
 export default function HomePage() {
   const [paused,pause]=useState(false); const [grade,setGrade] = useState(0);
   const [current, setCurrent] = useState(0);
@@ -97,22 +104,13 @@ export default function HomePage() {
               <div className="slide-content slide-text-content w-full">
                 <p className="text-white/75 text-xs sm:text-sm uppercase tracking-[0.3em] mb-4 [text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">{slide.label}</p>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-5 sm:mb-6 leading-tight whitespace-pre-line break-keep [text-shadow:0_3px_30px_rgba(0,0,0,0.5)]">
-                  {slide.title}
+                  <CoverTitle title={slide.title} index={i}/>
                 </h1>
                 <p className="text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mx-auto font-light leading-relaxed px-4 break-keep [text-wrap:balance] [text-shadow:0_2px_20px_rgba(0,0,0,0.85)]">
                   {slide.desc}
                 </p>
-                {slide.sub.length > 0 && (
-                  <div className="mt-6 sm:mt-7 flex flex-wrap justify-center gap-2 sm:gap-2.5 text-[12px] sm:text-[13px] font-medium text-white/85">
-                    {slide.sub.map((s, j) => (
-                      <span key={j} className="rounded-full border border-white/25 bg-white/10 px-3 sm:px-3.5 py-1.5 leading-none backdrop-blur-[2px] [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                )}
+
               </div>
-            </div>
             <div className="slide-buttons">
               <Link href="/programs" tabIndex={current===i?0:-1} className="browsePrograms">교육과정 보기</Link>
               <Link href="/contact" tabIndex={current===i?0:-1} className="hero-cta-btn hero-cta-btn--white">
@@ -120,10 +118,12 @@ export default function HomePage() {
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
               </Link>
             </div>
+            </div>
           </div>
         ))}
         {/* Dots */}
-        <div className="absolute bottom-20 lg:bottom-8 z-30 left-1/2 transform -translate-x-1/2 flex items-center gap-1">
+        <div className="coverRail absolute bottom-20 lg:bottom-8 z-30 left-1/2 transform -translate-x-1/2 flex items-center gap-1">
+          <span className="folio" aria-hidden="true">0{current+1}</span>
           <button type="button" className="mcPause" aria-label={paused?"슬라이드 재생":"슬라이드 멈춤"} onClick={()=>pause(!paused)}>{paused?"▶":"Ⅱ"}</button>{slides.map((_, i) => (
             <button
               key={i}
@@ -133,8 +133,11 @@ export default function HomePage() {
               <span className={`block h-1 w-8 rounded-full transition-all ${i === current ? 'bg-white' : 'bg-white/35'}`} />
             </button>
           ))}
+          <span className="folio end" aria-hidden="true">05</span>
         </div>
+        <a className="coverDown" href="#student-work">Student work <svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20" fill="none"><path d="M9 2v15m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.3"/></svg></a>
       </div>
+      <div className="coverNotes">{slides[0].sub.map(s=><span key={s}>{s}</span>)}</div>
 
       <HomeSections area="work" en={false}/>
 
