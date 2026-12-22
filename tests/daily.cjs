@@ -40,6 +40,27 @@ async function run(){
  assert(!report.html.includes('a'.repeat(24)))
  assert(d.digest([],stamp).attention)
  assert(d.digest(rows.concat('counts/2026-12-21/contact/id'),stamp).attention)
+ assert(report.text.includes('상세 기록  전체 2회 중 0회'))
+ const extra=[
+  'visit.src_unknown.start_unknown_none_p_0_k.ctx_ig_g_resume_none_none_u',
+  'visit.src_unknown.start_unknown_none_m_1_e.ctx_ig_g_empty_kakao_meta_u',
+  'visit.src_ig.start_ig_gg1_m_30_e.ctx_ig_g_tag_ig_meta_g',
+  'visit.src_google.start_google_hm1_p_0_k.ctx_google_h_ref_none_google_h',
+  'contact.firstg0.channelgp.via_ig_gp0.lead_ig_gg1.camp_ig_gg1_g.ctx_ig_g_tag_ig_meta_g',
+  'firsth0.channelht.via_ig_ht0.camp_ig_gg1_h.ctx_ig_g_tag_ig_meta_g',
+  'visit.src_unknown'
+ ].map(k=>'counts/2026-12-21/'+k+'/private-id')
+ const rich=d.digest(rows.concat(extra),stamp)
+ assert.equal(rich.attention,false)
+ for(const value of ['전체 7회 중 4회','직접·출처 미상 3회','당일 재방문 1회','판별 불가 1회','기존 탭 재개 1회','외부 출처 없음 1회','인스타그램 3회','카카오톡 1회','메타 링크 2회','구글 광고 표시 1회','광교 상담 경로','호매실 상담 경로','상세 통계 열기']){
+   assert(rich.html.includes(value),value)
+   if(value!=='상세 통계 열기')assert(rich.text.includes(value),value)
+ }
+ assert(rich.text.includes('광교 링크  1회 방문 · 광교 1 / 호매실 1 클릭'))
+ assert(!/ctx_|private-id|undefined|NaN|<script|<img/.test(rich.text+rich.html))
+ assert(!d.digest([],stamp).text.includes('캠퍼스 링크와 상담'))
+ if(process.argv.includes('--sample'))console.log(Buffer.from(rich.html).toString('base64'))
+ console.log('PASS plain text and HTML traffic, attribution coverage, shared links, mixed and missing records, both campuses')
  console.log('PASS owner, rejected claims, pagination, store failure, daily totals, missing records, anomalies')
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

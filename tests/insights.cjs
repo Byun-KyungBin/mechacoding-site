@@ -152,7 +152,13 @@ async function sourcesTest(){
  const old=mixed.map(row=>row.replace(/\.ctx_[a-z_]+/g,''))
  mocks.jose=require('jose')
  const daily=load('app/api/daily-summary/daily')
- assert.deepEqual(daily.digest(mixed,day*86400000),daily.digest(old,day*86400000))
+ const nowReport=daily.digest(mixed,day*86400000),legacy=daily.digest(old,day*86400000)
+ assert.equal(nowReport.attention,legacy.attention)
+ assert.equal(nowReport.text.split('\n\n직접·출처 미상 4회')[0],legacy.text.split('\n\n직접·출처 미상 4회')[0])
+ assert(nowReport.text.includes('상세 기록  전체 6회 중 4회'))
+ assert(legacy.text.includes('상세 기록  전체 6회 중 0회'))
+ assert(nowReport.text.includes('첫 유입 단서  인스타그램 2회'))
+ assert(nowReport.text.includes('광교 상담 경로  인스타그램 1회 · 직접·출처 미상 1회'))
  const b='visit.src_unknown.start_unknown_none_p_1_k.'
  for(const bad of ['ctx_foo_u_resume_none_none_u','ctx_ig_g_empty_none_fbclid_h','ctx_ig_g_tag_none_none_h','ctx_ig_g_empty_none_none_u.ctx_ig_g_empty_none_none_u','ctx_ig_g_resume_none_google_u']){
    assert.equal(await send(b+bad),400)
