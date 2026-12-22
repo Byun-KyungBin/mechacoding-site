@@ -57,7 +57,9 @@ async function run(){
    if(value!=='상세 통계 열기')assert(rich.text.includes(value),value)
  }
  assert(rich.text.includes('광교 링크  1회 방문 · 광교 1 / 호매실 1 클릭'))
- assert(!/ctx_|private-id|undefined|NaN|<script|<img/.test(rich.text+rich.html))
+ assert(!/ctx_|private-id|undefined|NaN|<script/.test(rich.text+rich.html))
+ assert.deepEqual([...rich.html.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(x=>x[1]),['https://www.mechacoding.kr/images/MechaCoding-logo-white.png'])
+ assert(rich.html.includes('alt="메카코딩학원"')&&rich.text.startsWith('메카코딩학원'))
  assert(!d.digest([],stamp).text.includes('캠퍼스 링크와 상담'))
  if(process.argv.includes('--sample'))console.log(Buffer.from(rich.html).toString('base64'))
  console.log('PASS plain text and HTML traffic, attribution coverage, shared links, mixed and missing records, both campuses')

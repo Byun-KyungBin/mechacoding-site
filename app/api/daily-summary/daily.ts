@@ -99,10 +99,12 @@ export function digest(rows:string[],now:number){
  const title=stamp.slice(0,10)+' · 00:00 ~ '+stamp.slice(11,16)+' KST'
  const note='순방문은 브라우저 기준 추정치입니다. 체류는 탭을 떠날 때 받은 표본 기준입니다. 상담은 전화·톡톡 클릭이며 두 캠퍼스에 중복될 수 있습니다. 점검 범위는 조회 성공과 기록의 일관성입니다.'
  const url='https://www.mechacoding.kr/admin'
- const text=[title,status,...groups.map(([name,rows,help])=>[name,...rows.map(r=>r.join('  ')),help].filter(Boolean).join('\n')),note,url].join('\n\n')
+ const text=['메카코딩학원 · 오늘의 방문과 상담',title,status,...groups.map(([name,rows,help])=>[name,...rows.map(r=>r.join('  ')),help].filter(Boolean).join('\n')),note,url].join('\n\n')
  const formatValue=(value:string,stack:boolean)=>value.split(' · ').map(x=>`<span style="display:inline-block">${x}</span>`).join(stack?'<br>':' · ')
  const html=`<div lang="ko" style="background:#f2f5f6;padding:12px;font:15px/1.55 Arial,sans-serif;color:#153343;word-break:keep-all"><div style="max-width:580px;margin:auto">
- <div style="background:#123343;color:white;border-radius:14px;padding:22px"><b style="letter-spacing:2px;color:#98ecd3">MECHA CODING</b><h2 style="margin:10px 0 3px">오늘의 방문과 상담</h2>${title}</div>
+ <div style="background:#123343;color:white;border-radius:14px;padding:18px 22px 22px">
+ <img src="https://www.mechacoding.kr/images/MechaCoding-logo-white.png" width="200" height="63" alt="메카코딩학원" style="display:block;width:200px;max-width:100%;height:auto;margin-left:-11px;color:white;font-size:18px;font-weight:bold;border:0">
+ <h2 style="margin:10px 0 3px;font-size:21px;line-height:1.4">오늘의 방문과 상담</h2><span style="font-size:14px;color:#d6e5ec">${title}</span></div>
  <p style="padding:14px;background:${warnings.length?'#fff1d4':'#def5ec'};border-radius:10px"><b>${warnings.length?'확인 필요':'기록 점검'}</b>　${status}</p>
  ${groups.map(([name,rows,help])=>`<div style="padding:16px;margin-bottom:12px;background:white;border-radius:12px;word-break:keep-all;overflow-wrap:anywhere"><h3 style="margin:0 0 4px;color:#006853;font-size:17px">${name}</h3><table width="100%" style="border-collapse:collapse;font-size:14px;table-layout:fixed">${rows.map(([k,v])=>`<tr><th scope="row" style="text-align:left;vertical-align:top;padding:10px 8px 10px 0;border-bottom:1px solid #e4eceb;width:34%">${k}</th><td style="text-align:right;padding:10px 0;border-bottom:1px solid #e4eceb">${formatValue(v,!!help)}</td></tr>`).join('')}</table>${help?`<p style="color:#455f6b;font-size:13px;margin:10px 0 0">${help}</p>`:''}</div>`).join('')}
  <p style="font-size:13px;color:#465e69">${note}</p><a href="${url}" style="display:block;text-align:center;padding:14px;background:#123343;color:white;border-radius:10px;text-decoration:none">상세 통계 열기</a></div></div>`
