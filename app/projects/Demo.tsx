@@ -11,6 +11,36 @@ export default function Demo({en,title,reel,photo,children}:{photo:string,en:boo
   const [manual,setManual]=useState<boolean|null>(null)
 
   useEffect(()=>{
+    const dialog=modal.current
+    if(!open||!dialog)return
+    // Instagram's cross-origin frame keeps Escape. Return pointer focus to
+    // the dialog, but leave Tab navigation into the player intact.
+    let tabUntil=0
+    let restore:number
+    function onKey(event:KeyboardEvent){
+      // Focus can cross the frame boundary asynchronously, even after keyup.
+      if(event.key==='Tab')tabUntil=performance.now()+300
+    }
+    function onBlur(){
+      if(performance.now()<tabUntil)return
+      window.clearTimeout(restore)
+      restore=window.setTimeout(()=>{
+        const frame=dialog.querySelector('iframe')
+        if(dialog.open&&frame&&document.activeElement===frame&&document.hasFocus()&&!document.fullscreenElement){
+          dialog.focus({preventScroll:true})
+        }
+      },80)
+    }
+    dialog.addEventListener('keydown',onKey)
+    window.addEventListener('blur',onBlur)
+    return ()=>{
+      dialog.removeEventListener('keydown',onKey)
+      window.removeEventListener('blur',onBlur)
+      window.clearTimeout(restore)
+    }
+  },[open])
+
+  useEffect(()=>{
     const media=video.current
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
     let visible=false,active=true
