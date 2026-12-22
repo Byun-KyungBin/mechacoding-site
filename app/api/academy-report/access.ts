@@ -35,6 +35,7 @@ export function login(req:Request){
   <script src="https://accounts.google.com/gsi/client" async defer></script></head>
   <body><main><small>MECHA CODING / PRIVATE</small><h1>캠퍼스 통계</h1>
   <p>등록된 원장님 Google 계정으로 로그인해 주세요. 통계를 다 보신 후에는 탭을 닫아 주세요.</p>
+  <p>${/(?:^|;\s*)mc_off=1(?:;|$)/.test(req.headers.get('cookie')||'')?'이 브라우저는 방문 통계에서 제외 중입니다.':'로그인에 성공하면 이 브라우저의 방문을 통계에서 제외합니다.'}</p>
   <div id="g_id_onload" data-client_id="${cfg.client}" data-login_uri="${origin}/api/academy-report" data-nonce="${nonce}" data-auto_prompt="false" data-ux_mode="popup"></div>
   <div class="g_id_signin" data-size="large"></div>
   <noscript>로그인하려면 JavaScript를 켜 주세요.</noscript></main></body></html>`

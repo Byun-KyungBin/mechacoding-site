@@ -1,4 +1,4 @@
-import {known} from './attribution'
+import {known,readContext} from './attribution'
 export const pages=['/','/programs','/projects','/about','/contact','/programs/lab']
 export const works=['binary','edge','relay','mobile','fan','shot']
 export const campaigns=['gg1','gg2','gg3','hm1','hm2','hm3','all1','all2','all3','paid','none']
@@ -18,6 +18,15 @@ export function elapsed(from:number,to:number,input:number,total:number){
 // Only fixed category codes and bounded totals. There are no free-text fields.
 export function validExtras(x:string[],items:string[]){
  if(x.length===0)return true
+  const ctx=x.filter(k=>k.startsWith('ctx_'))
+  if(ctx.length){
+    const rest=x.filter(k=>!k.startsWith('ctx_'))
+    const data=readContext(ctx[0])
+    if(ctx.length!==1||!data||!rest.some(k=>/^(start|camp)_/.test(k)))return false
+    if(!validExtras(rest,items))return false
+    const src=rest[0].split('_')[1]
+    return (src==='unknown')===['empty','internal','resume'].includes(data.mode)
+  }
  if(x.length>2)return false
  if(x.length===2)return x[0].startsWith('lead_')&&x[1].startsWith('camp_')&&x.every(k=>validExtras([k],items))
  const [type,src,ad,device,days,lang,...tail]=x[0].split('_')

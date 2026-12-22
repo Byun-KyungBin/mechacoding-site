@@ -7,6 +7,7 @@ import {blocked,send,measure,interact,flush,activity,pause} from './measurement'
 const key='mc.session.v1'
 let memory:Visit={time:0,last:0,seen:[]}
 function record(action:string,n=0){
+  if(blocked())return
   let previous=memory
   try{
     const saved=JSON.parse(sessionStorage.getItem(key)||'null')
@@ -15,7 +16,7 @@ function record(action:string,n=0){
   const entry=action==='visit'&&!memory.time?classify(location.search,document.referrer):'unknown'
   const {v,pending}=recordVisit(previous,Date.now(),entry,action,n)
   const batch=pending.slice()
-  try{measure(v,batch,action,n)}catch{batch.splice(pending.length)}
+  try{measure(v,batch,action,n,!!memory.time)}catch{batch.splice(pending.length)}
   memory=v
   try{sessionStorage.setItem(key,JSON.stringify(v))}catch{}
   if(pending.length)send(batch.join('.'))

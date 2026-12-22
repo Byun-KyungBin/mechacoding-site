@@ -27,5 +27,10 @@ export async function POST(req:Request){
   }while(cursor)
  }
  const html=dashboard(rows,now)
- return new Response(html,{headers:{...headers,'Set-Cookie':expire,'Content-Type':'text/html; charset=utf-8'}})
+ const response=new Response(html,{headers:{...headers,'Set-Cookie':expire,'Content-Type':'text/html; charset=utf-8'}})
+ // Reuse the public opt-out flag. It grants no privileges or identity.
+ const scope='; Path=/; Secure; SameSite=Lax; Domain=mechacoding.kr; Max-Age='
+ response.headers.append('Set-Cookie','mc_off=1'+scope+'31536000')
+ for(const key of ['mc_day','mc_first'])response.headers.append('Set-Cookie',key+'='+scope+'0')
+ return response
 }

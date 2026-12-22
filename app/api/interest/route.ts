@@ -18,7 +18,7 @@ export async function POST(req:Request){
    await put('counts/'+date+'/sample/'+code+'.txt','1',{access:'private',ttlDays:30})
  }else{
    const labels=raw.split('.')
-   const extra=labels.filter(i=>/^(start|lead|camp)_/.test(i))
+   const extra=labels.filter(i=>/^(start|lead|camp|ctx)_/.test(i))
    const items=labels.filter(i=>!extra.includes(i))
    if(raw.length>150||!validBatch(items)||!validExtras(extra,items))return new Response(null,{status:400})
    await put('counts/'+new Date(now+32400000).toISOString().slice(0,10)+'/'+raw+'/'+crypto.randomUUID()+'.txt','1',{access:'private'})

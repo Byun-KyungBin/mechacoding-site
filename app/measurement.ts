@@ -1,5 +1,5 @@
 import {campaign,elapsed,gap,kday,pages,works,campaigns} from './metrics'
-import type {Visit} from './attribution'
+import {known,readContext,signals,type Visit} from './attribution'
 export function blocked(){
  try{return navigator.doNotTrack==='1'||(navigator as any).globalPrivacyControl||navigator.webdriver||document.cookie.split('; ').includes('mc_off=1')}catch{return true}
 }
@@ -13,6 +13,22 @@ function previousDay(day:number){
  const m=document.cookie.match(/(?:^|; )mc_day=(\d{5})(?:;|$)/)
  document.cookie='mc_day='+day+'; Path=/; Max-Age=2592000; Secure; SameSite=Lax; Domain=mechacoding.kr'
  return document.cookie.split('; ').includes('mc_day='+day)?gap(Number(m?.[1]),day):31
+}
+function context(v:Visit,ad:string,resume:boolean){
+ const src=v.source||'unknown'
+ const {mode,app,mark,area}=signals(location.search,document.referrer||'',navigator.userAgent||'',resume,src,ad)
+ let first='unknown',initial='u'
+ try{
+   // A fixed 30-day window, shared by www and the apex. Never store a click ID.
+   const saved=document.cookie.match(/(?:^|; )mc_first=([a-z]+)_([ghu])(?:;|$)/)
+   if(saved&&known(saved[1])&&!['unknown','other'].includes(saved[1])){
+     first=saved[1];initial=saved[2]
+   }else if(known(src)&&!['unknown','other'].includes(src)){
+     first=src;initial=area
+     document.cookie='mc_first='+first+'_'+initial+'; Path=/; Max-Age=2592000; Secure; SameSite=Lax; Domain=mechacoding.kr'
+   }
+ }catch{}
+ return ['ctx',first,initial,mode,app,mark,area].join('_')
 }
 function advance(now:number){
  if(!state||current<0||!tick)return
@@ -30,14 +46,16 @@ export function flush(){
  try{sessionStorage.setItem(key,JSON.stringify(s))}catch{}
  send('s.'+code)
 }
-export function measure(v:Visit,pending:string[],action:string,n:number){
+export function measure(v:Visit,pending:string[],action:string,n:number,resume=false){
  const now=v.time,day=kday(now),fresh=pending.includes('visit')
  if(fresh){
    if(state)flush()
-   const ad=v.campaign=state?'none':campaign(location.search)
+   const ad=v.campaign=resume?'none':campaign(location.search)
    const device=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)?'m':'p'
    const lang=/^\/en(?:\/|$)/.test(location.pathname)?'e':'k'
    pending.push(['start',v.source,ad,device,previousDay(day),lang].join('_'))
+   v.context=context(v,ad,resume)
+   pending.push(v.context)
    state={id:Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join(''),day,seq:0,seconds:pages.map(()=>-1),actions:[],src:v.source!,ad,grade:0,last:0}
    dirty=true
  }else if(!state){
@@ -46,6 +64,7 @@ export function measure(v:Visit,pending:string[],action:string,n:number){
  if(!fresh&&v.source&&campaigns.includes(v.campaign!)){
    if(pending.includes('contact'))pending.push('lead_'+v.source+'_'+v.campaign)
    if(pending.some(k=>k.startsWith('first')))pending.push('camp_'+v.source+'_'+v.campaign+'_'+action[0])
+   if(v.context&&readContext(v.context)&&pending.some(k=>k.startsWith('camp_')))pending.push(v.context)
  }
  advance(now)
  current=pages.indexOf(location.pathname.replace(/^\/en(?=\/|$)/,'')||'/')

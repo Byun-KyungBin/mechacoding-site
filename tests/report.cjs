@@ -45,7 +45,12 @@ async function main(){
  const report=await post()
  assert.equal(report.status,200)
  assert.match(report.headers.get('set-cookie'),/Max-Age=0/)
+ const cookies=report.headers.getSetCookie()
+ assert.equal(cookies.length,4)
+ assert(cookies.some(c=>/^mc_off=1; Path=\/; Secure; SameSite=Lax; Domain=mechacoding.kr; Max-Age=31536000$/.test(c)))
+ for(const key of ['mc_day','mc_first'])assert(cookies.some(c=>c.startsWith(key+'=;')&&c.endsWith('Max-Age=0')))
+ assert(!(await post({sub:'other'})).headers.has('set-cookie'))
  assert.equal((await report.text()).match(/전체 방문<\/b><strong>1회/g).length,3)
- console.log('PASS 12 denied before reads, fail closed, owner 1/7/30 day report with mock store')
+ console.log('PASS 12 denied before reads, fail closed, owner-only opt-out on both domains, 1/7/30 day report with mock store')
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

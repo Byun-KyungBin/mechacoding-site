@@ -39,7 +39,39 @@ export function classify(query:string,ref:string):Source {
   }catch{return 'unknown'}
 }
 
-export type Visit={time:number;last:number;seen:string[];source?:Source;campaign?:string}
+export type Visit={time:number;last:number;seen:string[];source?:Source;campaign?:string;context?:string}
+
+// Only fixed, non-identifying categories go into a visit or a contact batch.
+export const apps={ig:'인스타그램',fb:'페이스북',kakao:'카카오톡',naver:'네이버',none:'식별 안 됨'}
+export const marks={google:'구글 광고 매개변수',meta:'메타 링크 매개변수',both:'구글·메타 동시 표시',none:'표시 없음'}
+export const modes={tag:'지정 링크',ref:'외부 참조',resume:'기존 탭 재개',internal:'사이트 내부',empty:'외부 출처 없음'}
+export const areas={g:'광교',h:'호매실',u:'공통·미지정'}
+export function target(src:string,ad:string){
+  if(ad.startsWith('gg'))return 'g'
+  if(ad.startsWith('hm'))return 'h'
+  return ['dgg','ggg','pgg'].includes(src)?'g':['dhm','ghm','phm'].includes(src)?'h':'u'
+}
+export function signals(query:string,ref:string,ua:string,resume:boolean,src:Source,ad:string){
+  const q=new URLSearchParams(resume?'':query)
+  const app=/\bKAKAOTALK\b/i.test(ua)?'kakao':/\bInstagram\b/i.test(ua)?'ig':
+    /\b(FBAN|FBAV|FB_IAB)\b/i.test(ua)?'fb':/\b(NAVER\(inapp|NAVERAPP|NAVERAPP_INAPP)\b/i.test(ua)?'naver':'none'
+  const google=['gclid','gbraid','wbraid'].some(k=>!!q.get(k)?.trim())
+  const meta=!!q.get('fbclid')?.trim()
+  const mark=google?(meta?'both':'google'):(meta?'meta':'none')
+  const mode=resume?'resume':classify(query,'')!=='unknown'?'tag':
+    src!=='unknown'?'ref':ref&&classify('',ref)==='unknown'?'internal':'empty'
+  const link=q.get('utm_content')
+  const region=target(src,ad)
+  const area=region!=='u'?region:link==='campus_gg'?'g':link==='campus_hm'?'h':'u'
+  return {app,mark,mode,area}
+}
+export function readContext(label:string){
+  const [kind,first,initial,mode,app,mark,area,...rest]=label.split('_')
+  if(kind!=='ctx'||rest.length||!/^ctx_[a-z]+_[ghu]_[a-z]+_[a-z]+_[a-z]+_[ghu]$/.test(label))return
+  if(!known(first)||!Object.hasOwn(modes,mode)||!Object.hasOwn(apps,app)||!Object.hasOwn(marks,mark))return
+  if(mode==='resume'&&mark!=='none')return
+  return {first,initial,mode,app,mark,area}
+}
 const day=(t:number)=>Math.floor((t+32400000)/86400000)
 export function recordVisit(previous:Visit,time:number,entry:Source,action:string,n=0){
   const fresh=!previous.seen.includes('visit')||time-previous.time>=1800000||day(time)!==day(previous.time)
